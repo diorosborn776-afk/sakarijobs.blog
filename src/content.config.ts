@@ -20,12 +20,24 @@ const authors = defineCollection({
 
 const jobs = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/jobs' }),
-  schema: z.object({
-    title: z.string().min(15).max(120),
-    shortTitle: z.string().min(5).max(60),
-    metaDescription: z.string().min(80).max(165),
-    conductingBody: z.string().min(2),
-    category: z.enum(['SSC', 'UPSC', 'Banking', 'Railways', 'State PSC', 'Defence', 'Teaching']),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(15).max(140),
+      shortTitle: z.string().min(5).max(80),
+      metaDescription: z.string().min(80).max(165),
+      heroImage: image().optional(),
+      heroImageAlt: z.string().min(10).optional(),
+      conductingBody: z.string().min(2),
+      category: z.enum([
+        'SSC',
+        'UPSC',
+        'Banking',
+        'Railways',
+        'State PSC',
+        'Defence',
+        'Teaching',
+        'Central Govt',
+      ]),
     level: z.enum(['Central', 'State']),
     stateName: z.string().optional(),
     qualification: z.array(z.string().min(2)).min(1),

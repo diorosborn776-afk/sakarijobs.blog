@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobCard from '@/components/JobCard.astro';
+import { INDIAN_STATES, toStateSlug } from '@/config/states';
+import { shouldNoIndexArchive } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+
+  return INDIAN_STATES.map((stateName) => {
+    const slug = toStateSlug(stateName);
+    const matched = jobs
+      .filter((j) => j.data.stateName?.toLowerCase() === stateName.toLowerCase())
+      .sort((a, b) => b.data.verifiedAt.localeCompare(a.data.verifiedAt));
+
+    return {
+      params: { state: slug },
+      props: { stateName, jobs: matched },
+    };
+  });
+}
+
+const { stateName, jobs } = Astro.props;
+const noindex = shouldNoIndexArchive(jobs.length);
+---
+
+<BaseLayout
+  title={`${stateName} Government Jobs & Recruitment Hubs (2026)`}
+  description={`Verified ${stateName} state and central-located government recruitment hubs, eligibility guides, and official notifications.`}
+  canonicalPath={`/jobs/state/${Astro.params.state}`}
+  noindex={noindex}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/jobs" class="hover:text-blue-700 hover:underline">Latest Jobs</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900">{stateName}</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold text-slate-900">
+      {stateName} Government Recruitment Hubs
+    </h1>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600">
+      Every recruitment hub posted for <strong>{stateName}</strong> automatically appears here and links directly to its single canonical recruitment page.
+    </p>
+
+    {
+      jobs.length > 0 ? (
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {jobs.map((job) => <JobCard job={job} />)}
+        </div>
+      ) : (
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 text-center">
+          <p class="text-sm font-semibold text-slate-900">
+            No active {stateName} recruitment hubs published yet.
+          </p>
+          <p class="mt-1 text-xs text-slate-600">
+            Check back soon or browse{' '}
+            <a href="/jobs" class="font-semibold text-blue-700 underline">
+              all active recruitment hubs
+            </a>.
+          </p>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
