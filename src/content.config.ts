@@ -27,6 +27,7 @@ const jobs = defineCollection({
       metaDescription: z.string().min(80).max(165),
       heroImage: image().optional(),
       heroImageAlt: z.string().min(10).optional(),
+      editorialHeading: z.string().min(10).optional(),
       conductingBody: z.string().min(2),
       category: z.enum([
         'SSC',

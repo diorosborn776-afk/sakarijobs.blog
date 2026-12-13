@@ -25,6 +25,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'nabard.org',
   'sebi.gov.in',
   'nta.ac.in',
+  'ecil.co.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
