@@ -180,7 +180,7 @@ faqs:
     answer: "Yes. ICFRE–IWST is a Central Government autonomous institution, and all Indian citizens from any state or union territory are eligible to apply. Residents of Andaman & Nicobar Islands and Lakshadweep also receive a 7-day extension until 28 December 2026."
 ---
 
-## Selection Process & Exam Pattern
+## Selection Process
 
 Selection for ICFRE IWST Bengaluru Recruitment 2026 takes place in four structured stages:
 
@@ -188,6 +188,10 @@ Selection for ICFRE IWST Bengaluru Recruitment 2026 takes place in four structur
 2. **Objective Written Examination (100 Marks | 3 Hours):** Shortlisted candidates appear for an MCQ-based written test (**+1 Mark** per correct answer, **-1/3 Mark** or `0.33` deducted per wrong attempt).
 3. **Qualifying Typewriting Test (LDC Only):** Candidates shortlisted from the LDC written examination must clear an English (35 wpm) or Hindi (30 wpm) typing test carrying **100 marks**, which is strictly **qualifying in nature**. Final merit rests on written test performance.
 4. **Document Verification & Medical Examination:** Verification of original certificates, recent photo ID match, and medical fitness.
+
+---
+
+## Exam Pattern
 
 ### Written Exam Pattern: Technical Assistant (Field/Lab)
 
