@@ -171,7 +171,7 @@ faqs:
   - question: "Is Tier-I score added to the final SSC CGL merit list?"
     answer: "No. Tier-I is strictly qualifying in nature. Final post allocation and All-India Rank are determined solely by your normalized Tier-II Paper-I score, provided you also clear the Computer Knowledge Test and DEST."
   - question: "What is the required signature file size for the SSC CGL 2026 form?"
-    answer: "SSC requires a legible signature in JPEG format between 10 KB and 20 KB with dimensions of approximately 4.0 cm x 2.0 cm. You can use SarkariPath's free client-side Photo & Signature Resizer to format it without uploading."
+    answer: "SSC requires a legible signature in JPEG format between 10 KB and 20 KB with dimensions of approximately 4.0 cm x 2.0 cm. You can use SakariJobs's free client-side Photo & Signature Resizer to format it without uploading."
   - question: "Are women candidates exempted from the ₹100 SSC CGL application fee?"
     answer: "Yes, women candidates of all categories, along with SC, ST, PwBD, and Ex-Servicemen candidates eligible for reservation, are completely exempted from paying the ₹100 application fee."
   - question: "Can I edit my SSC CGL form after final submission?"

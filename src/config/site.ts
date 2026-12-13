@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: 'SarkariPath',
+  name: 'SakariJobs',
   tagline: 'Verified Government Exam & Recruitment Guidance',
   domain: 'sakarijobs.blog',
   url: 'https://sakarijobs.blog',
@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   mission:
     'Independent, fact-checked recruitment analyses, cycle-over-cycle cutoff comparisons, and privacy-first exam utilities for Indian central and state government aspirants.',
   nonAffiliationNotice:
-    'SarkariPath is an independent educational and career guidance portal. We are not affiliated with, endorsed by, or connected to any central or state government ministry, SSC, UPSC, IBPS, RRB, or state PSC. Always verify final dates and instructions on the official .gov.in / .nic.in portal.',
+    'SakariJobs is an independent educational and career guidance portal. We are not affiliated with, endorsed by, or connected to any central or state government ministry, SSC, UPSC, IBPS, RRB, or state PSC. Always verify final dates and instructions on the official .gov.in / .nic.in portal.',
   // Set to true only after Google AdSense approval and publisher ID configuration
   adsenseEnabled: false,
   adsensePublisherId: 'ca-pub-0000000000000000',
