@@ -1,0 +1,334 @@
+---
+import { NAV_LINKS, SITE_CONFIG } from '@/config/site';
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <!-- Brand Logo -->
+    <a href="/" class="flex shrink-0 items-center gap-2.5 text-slate-900 no-underline">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-700 text-white shadow-xs"
+        aria-hidden="true"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="text-base font-bold tracking-tight text-slate-900">{SITE_CONFIG.name}</span>
+        <span class="text-[11px] font-medium text-slate-500">Verified Exam Portal</span>
+      </span>
+    </a>
+
+    <!-- Instant Client-Side Search -->
+    <div class="relative hidden flex-1 max-w-xs lg:block" id="sp-header-search-wrap">
+      <label for="sp-header-search" class="sr-only">Search exams, conducting bodies, or qualifications</label>
+      <div class="relative">
+        <svg
+          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="sp-header-search"
+          type="search"
+          placeholder="Search SSC, UPSC, Graduate..."
+          autocomplete="off"
+          class="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+        />
+      </div>
+      <div
+        id="sp-header-search-results"
+        class="absolute left-0 right-0 top-full mt-1.5 hidden max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+        role="listbox"
+        aria-label="Search results"
+      ></div>
+    </div>
+
+    <!-- Desktop Navigation (5 top-level routes + sliding zero-CLS highlight pill) -->
+    <nav
+      id="sp-desktop-nav"
+      data-is-home={isHome ? 'true' : 'false'}
+      class="relative hidden items-center gap-1 md:flex"
+      aria-label="Primary Navigation"
+    >
+      <span
+        id="sp-nav-pill"
+        aria-hidden="true"
+        class="pointer-events-none absolute left-0 top-0 h-full rounded-lg bg-blue-50 opacity-0 transition-[transform,width,opacity] duration-200 ease-out will-change-transform"
+      ></span>
+      {
+        NAV_LINKS.map((link) => {
+          const isActive =
+            !isHome && (currentPath === link.href || currentPath.startsWith(`${link.href}/`));
+          return (
+            <a
+              href={link.href}
+              data-nav-section={link.sectionId}
+              data-nav-active={isActive ? 'true' : 'false'}
+              class:list={[
+                'relative z-10 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150',
+                isActive ? 'text-blue-700' : 'text-slate-700 hover:text-slate-900',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="sp-mobile-menu-btn"
+      type="button"
+      class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+      aria-expanded="false"
+      aria-controls="sp-mobile-menu"
+      aria-label="Toggle navigation menu"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="sp-mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+    <div class="mb-3">
+      <label for="sp-mobile-search" class="sr-only">Search exams</label>
+      <input
+        id="sp-mobile-search"
+        type="search"
+        placeholder="Search exam, board, qualification..."
+        autocomplete="off"
+        class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
+      />
+      <div id="sp-mobile-search-results" class="mt-1.5 hidden max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1"></div>
+    </div>
+    <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+      {
+        NAV_LINKS.map((link) => {
+          const isActive =
+            !isHome && (currentPath === link.href || currentPath.startsWith(`${link.href}/`));
+          return (
+            <a
+              href={link.href}
+              data-nav-section={link.sectionId}
+              class:list={[
+                'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                isActive ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-100',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const menuBtn = document.getElementById('sp-mobile-menu-btn');
+    const mobileMenu = document.getElementById('sp-mobile-menu');
+    menuBtn?.addEventListener('click', function () {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu?.classList.toggle('hidden');
+    });
+
+    // Zero-CLS Sliding Nav Pill & Homepage Scrollspy
+    const nav = document.getElementById('sp-desktop-nav');
+    const pill = document.getElementById('sp-nav-pill');
+    if (nav && pill) {
+      const navLinks = Array.from(nav.querySelectorAll('a[data-nav-section]'));
+      const mobileLinks = Array.from(
+        document.querySelectorAll('#sp-mobile-menu a[data-nav-section]')
+      );
+      let currentSectionId = null;
+
+      function positionPill(targetLink) {
+        if (!targetLink) {
+          pill.style.opacity = '0';
+          return;
+        }
+        pill.style.width = targetLink.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + targetLink.offsetLeft + 'px)';
+        pill.style.opacity = '1';
+      }
+
+      function setActiveSection(sectionId) {
+        currentSectionId = sectionId;
+        let activeDesktopLink = null;
+
+        for (const a of navLinks) {
+          const match = a.getAttribute('data-nav-section') === sectionId;
+          a.setAttribute('data-nav-active', match ? 'true' : 'false');
+          a.classList.toggle('text-blue-700', match);
+          a.classList.toggle('text-slate-700', !match);
+          if (match) activeDesktopLink = a;
+        }
+
+        for (const a of mobileLinks) {
+          const match = a.getAttribute('data-nav-section') === sectionId;
+          a.classList.toggle('bg-blue-50', match);
+          a.classList.toggle('text-blue-700', match);
+          a.classList.toggle('text-slate-700', !match);
+        }
+
+        positionPill(activeDesktopLink);
+      }
+
+      const isHome = nav.getAttribute('data-is-home') === 'true';
+
+      function initNavHighlight() {
+        if (isHome) {
+          const sectionIds = navLinks
+            .map((a) => a.getAttribute('data-nav-section'))
+            .filter(Boolean);
+          const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+          if (sections.length && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                const visible = entries.find((e) => e.isIntersecting);
+                if (visible && visible.target.id) {
+                  setActiveSection(visible.target.id);
+                }
+              },
+              { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+            );
+            for (const sec of sections) observer.observe(sec);
+          }
+        } else {
+          const preActive = nav.querySelector('a[data-nav-active="true"]');
+          if (preActive) {
+            currentSectionId = preActive.getAttribute('data-nav-section');
+            positionPill(preActive);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNavHighlight);
+      } else {
+        initNavHighlight();
+      }
+
+      window.addEventListener(
+        'resize',
+        function () {
+          if (!currentSectionId) return;
+          const active = nav.querySelector(
+            'a[data-nav-section="' + currentSectionId + '"]'
+          );
+          if (active) positionPill(active);
+        },
+        { passive: true }
+      );
+    }
+
+    // Lazy client-side fuzzy search
+    let searchIndexPromise = null;
+    function getSearchIndex() {
+      if (!searchIndexPromise) {
+        searchIndexPromise = fetch('/search-index.json')
+          .then((r) => (r.ok ? r.json() : []))
+          .catch(() => []);
+      }
+      return searchIndexPromise;
+    }
+
+    function fuzzyScore(text, query) {
+      const hay = text.toLowerCase();
+      const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      if (!terms.length) return 0;
+      let score = 0;
+      for (const term of terms) {
+        if (hay.includes(term)) {
+          score += 10;
+        } else {
+          let qi = 0;
+          for (let i = 0; i < hay.length && qi < term.length; i++) {
+            if (hay[i] === term[qi]) qi++;
+          }
+          if (qi === term.length) score += 3;
+          else return 0;
+        }
+      }
+      return score;
+    }
+
+    function wireSearch(inputId, resultsId) {
+      const input = document.getElementById(inputId);
+      const box = document.getElementById(resultsId);
+      if (!input || !box) return;
+
+      input.addEventListener('focus', () => {
+        getSearchIndex();
+      });
+
+      input.addEventListener('input', async function () {
+        const q = input.value.trim();
+        if (q.length < 2) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        const items = await getSearchIndex();
+        const ranked = items
+          .map((item) => {
+            const searchable = [
+              item.title,
+              item.conductingBody || '',
+              (item.qualification || []).join(' '),
+              item.category || '',
+            ].join(' ');
+            return { item, score: fuzzyScore(searchable, q) };
+          })
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6);
+
+        if (!ranked.length) {
+          box.innerHTML =
+            '<div class="px-3 py-2 text-xs text-slate-500">No matching exams or guides found.</div>';
+          box.classList.remove('hidden');
+          return;
+        }
+
+        box.innerHTML = ranked
+          .map(
+            ({ item }) =>
+              `<a href="${item.url}" class="block rounded-lg px-3 py-2 hover:bg-slate-100">
+                <div class="text-xs font-semibold text-slate-900">${item.title}</div>
+                <div class="text-[11px] text-slate-500">${item.conductingBody || item.type} &middot; ${item.category}</div>
+              </a>`
+          )
+          .join('');
+        box.classList.remove('hidden');
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!box.contains(e.target) && e.target !== input) {
+          box.classList.add('hidden');
+        }
+      });
+    }
+
+    wireSearch('sp-header-search', 'sp-header-search-results');
+    wireSearch('sp-mobile-search', 'sp-mobile-search-results');
+  })();
+</script>

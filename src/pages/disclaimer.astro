@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout
+  title="Disclaimer & Non-Affiliation Notice"
+  description={`Official disclaimer for ${SITE_CONFIG.name} stating non-affiliation with Indian government bodies and verification guidelines.`}
+  canonicalPath="/disclaimer"
+>
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+      <h1 class="text-3xl font-extrabold text-slate-900">Disclaimer</h1>
+
+      <div class="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+          <strong>Strict Government Non-Affiliation:</strong> {SITE_CONFIG.nonAffiliationNotice}
+        </div>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Informational Purpose Only</h2>
+          <p class="mt-2">
+            All recruitment summaries, eligibility analyses, cutoff comparisons, and preparation guides published on {SITE_CONFIG.name} are provided strictly for informational and educational guidance. While our editorial team verifies every entry against official <code>.gov.in</code> and <code>.nic.in</code> notifications, official recruitment boards may issue corrigenda, date extensions, or revised vacancy tables at any time.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Mandatory Official Verification</h2>
+          <p class="mt-2">
+            Candidates must always read the complete official notification PDF and verify instructions on the respective conducting body's official website before paying application fees or submitting personal documents. {SITE_CONFIG.name} is not responsible for any application rejection, missed deadline, or typographical discrepancy arising from reliance on summary tables without consulting the official notice.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">External Links</h2>
+          <p class="mt-2">
+            External links in our "Verified Official Links" sections point to official government and statutory portals for user convenience. We do not control the availability, uptime, or content of external government websites.
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobCard from '@/components/JobCard.astro';
+
+const allJobs = await getCollection('jobs');
+const resultStatuses = new Set(['admit_card', 'answer_key', 'result']);
+const activeUpdates = allJobs
+  .filter((j) => resultStatuses.has(j.data.status))
+  .sort((a, b) => b.data.verifiedAt.localeCompare(a.data.verifiedAt));
+---
+
+<BaseLayout
+  title="Results, Answer Keys & Admit Cards"
+  description="Track official government exam admit cards, provisional answer keys, and final merit lists inside their canonical recruitment hubs."
+  canonicalPath="/results"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-extrabold text-slate-900">Results, Answer Keys &amp; Admit Cards</h1>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600">
+      Instead of fragmented link pages, SarkariPath updates each exam's canonical Recruitment Hub as soon as hall tickets, answer keys, or final results are published on official portals.
+    </p>
+
+    {
+      activeUpdates.length > 0 ? (
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {activeUpdates.map((job) => <JobCard job={job} />)}
+        </div>
+      ) : (
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 text-center">
+          <p class="text-sm font-semibold text-slate-900">
+            All currently tracked recruitment cycles are in the application or upcoming window.
+          </p>
+          <p class="mt-1 text-xs text-slate-600">
+            Browse <a href="/jobs" class="font-semibold text-blue-700 underline">Latest Recruitment Hubs</a> to view lifecycle timelines.
+          </p>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

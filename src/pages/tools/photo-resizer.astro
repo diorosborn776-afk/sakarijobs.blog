@@ -1,0 +1,367 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { SITE_CONFIG } from '@/config/site';
+
+const canonicalPath = '/tools/photo-resizer';
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+    { '@type': 'ListItem', position: 2, name: 'Student Tools', item: `${SITE_CONFIG.url}/tools` },
+    { '@type': 'ListItem', position: 3, name: 'Photo & Signature Resizer', item: `${SITE_CONFIG.url}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Exam Photo & Signature Resizer (20KB–50KB & 10KB–20KB)"
+  description="Privacy-first browser tool to resize and compress JPG/PNG passport photos (20KB–50KB) and signatures (10KB–20KB) for SSC, UPSC, IBPS, and RRB forms without uploading."
+  canonicalPath={canonicalPath}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/tools" class="hover:text-blue-700 hover:underline">Student Tools</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900">Photo &amp; Signature Resizer</li>
+      </ol>
+    </nav>
+
+    <header class="mb-6">
+      <span class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+        100% Client-Side Processing &middot; Zero Server Uploads
+      </span>
+      <h1 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        Exam Photo &amp; Signature Resizer
+      </h1>
+      <p class="mt-2 text-sm text-slate-600">
+        Resize and compress passport photographs and signatures to exact pixel dimensions and target KB limits using HTML5 Canvas directly on your device.
+      </p>
+    </header>
+
+    <!-- Interactive Tool Card (Strict Ad-Free Safe Zone around action buttons) -->
+    <section
+      aria-label="Photo and Signature Resizer Tool"
+      class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+    >
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="preset-select" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Select Official Exam Preset
+          </label>
+          <select
+            id="preset-select"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          >
+            <option value="ssc-photo">SSC / UPSC Passport Photo (350 &times; 450 px | 3.5 &times; 4.5 cm | 20–50 KB)</option>
+            <option value="ssc-sig">SSC / IBPS Signature (400 &times; 200 px | 4.0 &times; 2.0 cm | 10–20 KB)</option>
+            <option value="ibps-photo">IBPS / SBI Passport Photo (200 &times; 230 px | 20–50 KB)</option>
+            <option value="custom">Custom Dimensions &amp; Target KB</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="target-width" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Width (Pixels)
+          </label>
+          <input
+            id="target-width"
+            type="number"
+            min="50"
+            max="2000"
+            value="350"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="target-height" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Height (Pixels)
+          </label>
+          <input
+            id="target-height"
+            type="number"
+            min="50"
+            max="2000"
+            value="450"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="min-kb" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Minimum Size (KB)
+          </label>
+          <input
+            id="min-kb"
+            type="number"
+            min="2"
+            max="500"
+            value="20"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="max-kb" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Maximum Size (KB)
+          </label>
+          <input
+            id="max-kb"
+            type="number"
+            min="5"
+            max="1000"
+            value="50"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="image-upload" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Upload Photo or Signature (JPG / PNG)
+          </label>
+          <input
+            id="image-upload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="mt-1.5 block w-full cursor-pointer rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-blue-700 file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-800"
+          />
+        </div>
+
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+          <button
+            id="process-image-btn"
+            type="button"
+            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-50"
+          >
+            Resize &amp; Compress Image
+          </button>
+          <a
+            id="download-image-btn"
+            href="#"
+            download="exam-photo.jpg"
+            class="hidden rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+          >
+            Download JPG
+          </a>
+        </div>
+      </div>
+
+      <p id="resizer-status" class="mt-4 text-xs font-medium text-slate-600" aria-live="polite"></p>
+
+      <div id="preview-wrap" class="mt-5 hidden rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Processed Output Preview</p>
+        <div class="mt-3 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <img
+            id="output-preview"
+            alt="Resized exam document preview"
+            class="max-h-56 rounded-lg border border-slate-300 bg-white object-contain"
+          />
+          <dl class="space-y-1 text-xs text-slate-700">
+            <div><dt class="inline font-semibold">Dimensions:</dt> <dd id="out-dims" class="inline"></dd></div>
+            <div><dt class="inline font-semibold">File Size:</dt> <dd id="out-size" class="inline"></dd></div>
+            <div><dt class="inline font-semibold">Format:</dt> <dd class="inline">JPEG (.jpg)</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe separation (mt-12 = 48px+) before AdSlot -->
+    <div class="mt-12">
+      <AdSlot id="tool-photo-mid" format="horizontal" minHeight="100px" />
+    </div>
+
+    <!-- 500+ Word Editorial Guide -->
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold text-slate-900">
+        How to Use the Photo &amp; Signature Resizer &amp; Official Portal Guidelines
+      </h2>
+
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          Indian government recruitment portals—including the SSC One-Time Registration (OTR) portal, UPSC Online Application, IBPS, and RRB—enforce strict validation rules on uploaded photographs and signatures. Submissions that exceed the maximum kilobyte limit or fall outside the required aspect ratio are rejected immediately at upload, or worse, flagged during scrutiny if the face or signature is blurred.
+        </p>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          1. Why Browser-Based Resizing Matters for Privacy
+        </h3>
+        <p>
+          Many free online image compressors upload your passport photograph and signature to remote third-party servers. Because your signature and photograph are sensitive biometric and identity artifacts, SarkariPath processes everything inside your browser using the <strong>HTML5 Canvas API</strong>. Your files never leave your computer or smartphone, and no temporary copies are stored anywhere.
+        </p>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          2. Standard Specifications Across Major Indian Exams
+        </h3>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong>SSC (CGL, CHSL, MTS, GD):</strong> Passport photo between <strong>20 KB and 50 KB</strong> (3.5 cm &times; 4.5 cm, roughly 350 &times; 450 px at 100 DPI/254 PPI equivalent aspect ratio). Signature in black or blue ink on white paper between <strong>10 KB and 20 KB</strong> (4.0 cm &times; 2.0 cm).
+          </li>
+          <li>
+            <strong>UPSC (CSE, CDS, NDA, CAPF):</strong> Photograph between <strong>20 KB and 300 KB</strong> (minimum 350 &times; 350 px, maximum 1000 &times; 1000 px), with a plain white background and clear frontal face visibility. Signature between <strong>20 KB and 300 KB</strong> in JPEG format.
+          </li>
+          <li>
+            <strong>IBPS &amp; SBI (PO, Clerk, SO):</strong> Photograph <strong>200 &times; 230 px</strong> (20 KB to 50 KB) and signature <strong>140 &times; 60 px</strong> or <strong>400 &times; 200 px</strong> (10 KB to 20 KB). Capital-letter signatures are strictly rejected by IBPS.
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          3. Checklist to Prevent Form Rejection
+        </h3>
+        <p>
+          Before uploading your resized image to an official portal, verify these four visual rules:
+        </p>
+        <ol class="list-decimal space-y-1.5 pl-5">
+          <li>
+            <strong>Plain Light Background:</strong> Ensure your photograph was taken against a plain white or light-coloured wall without harsh shadows behind your ears or shoulders.
+          </li>
+          <li>
+            <strong>No Caps, Goggles, or Selfie Filters:</strong> Both ears and eyes must be clearly visible. Regular prescription spectacles are permitted only if there is no glare on the lenses.
+          </li>
+          <li>
+            <strong>Clean Signature Scan:</strong> Sign with a dark black ink pen on unruled white A4 paper, crop tightly around the signature, and ensure good lighting so the paper background looks white rather than grey.
+          </li>
+          <li>
+            <strong>Verify Final File Size:</strong> After clicking Download JPG, check the file properties on your device to confirm it sits comfortably inside the portal's allowed KB range (e.g., 32 KB for a 20–50 KB limit).
+          </li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PRESETS: Record<string, { w: number; h: number; minKb: number; maxKb: number; filename: string }> = {
+      'ssc-photo': { w: 350, h: 450, minKb: 20, maxKb: 50, filename: 'ssc-upsc-photo.jpg' },
+      'ssc-sig': { w: 400, h: 200, minKb: 10, maxKb: 20, filename: 'ssc-ibps-signature.jpg' },
+      'ibps-photo': { w: 200, h: 230, minKb: 20, maxKb: 50, filename: 'ibps-photo.jpg' },
+    };
+
+    const presetEl = document.getElementById('preset-select') as HTMLSelectElement | null;
+    const widthEl = document.getElementById('target-width') as HTMLInputElement | null;
+    const heightEl = document.getElementById('target-height') as HTMLInputElement | null;
+    const minKbEl = document.getElementById('min-kb') as HTMLInputElement | null;
+    const maxKbEl = document.getElementById('max-kb') as HTMLInputElement | null;
+    const uploadEl = document.getElementById('image-upload') as HTMLInputElement | null;
+    const processBtn = document.getElementById('process-image-btn') as HTMLButtonElement | null;
+    const downloadBtn = document.getElementById('download-image-btn') as HTMLAnchorElement | null;
+    const statusEl = document.getElementById('resizer-status');
+    const previewWrap = document.getElementById('preview-wrap');
+    const previewImg = document.getElementById('output-preview') as HTMLImageElement | null;
+    const outDims = document.getElementById('out-dims');
+    const outSize = document.getElementById('out-size');
+
+    let loadedImage: HTMLImageElement | null = null;
+    let currentObjectUrl: string | null = null;
+
+    presetEl?.addEventListener('change', () => {
+      const p = PRESETS[presetEl.value];
+      if (!p || !widthEl || !heightEl || !minKbEl || !maxKbEl || !downloadBtn) return;
+      widthEl.value = String(p.w);
+      heightEl.value = String(p.h);
+      minKbEl.value = String(p.minKb);
+      maxKbEl.value = String(p.maxKb);
+      downloadBtn.download = p.filename;
+    });
+
+    uploadEl?.addEventListener('change', () => {
+      const file = uploadEl.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImage = img;
+          if (statusEl) {
+            statusEl.textContent = `Loaded "${file.name}" (${img.width} × ${img.height} px, ${(file.size / 1024).toFixed(1)} KB). Click "Resize & Compress Image".`;
+          }
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function canvasToBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (blob) => (blob ? resolve(blob) : reject(new Error('Canvas export failed'))),
+          'image/jpeg',
+          quality
+        );
+      });
+    }
+
+    processBtn?.addEventListener('click', async () => {
+      if (!loadedImage) {
+        if (statusEl) statusEl.textContent = 'Please select a JPG or PNG file first.';
+        return;
+      }
+
+      const w = Math.max(50, Math.min(2000, Number(widthEl?.value) || 350));
+      const h = Math.max(50, Math.min(2000, Number(heightEl?.value) || 450));
+      const minKb = Math.max(2, Number(minKbEl?.value) || 10);
+      const maxKb = Math.max(minKb + 1, Number(maxKbEl?.value) || 50);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // White background fill for transparent PNGs
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Center-crop (cover) to preserve aspect ratio without distortion
+      const srcRatio = loadedImage.width / loadedImage.height;
+      const dstRatio = w / h;
+      let sx = 0, sy = 0, sw = loadedImage.width, sh = loadedImage.height;
+      if (srcRatio > dstRatio) {
+        sw = loadedImage.height * dstRatio;
+        sx = (loadedImage.width - sw) / 2;
+      } else {
+        sh = loadedImage.width / dstRatio;
+        sy = (loadedImage.height - sh) / 2;
+      }
+      ctx.drawImage(loadedImage, sx, sy, sw, sh, 0, 0, w, h);
+
+      // Binary search JPEG quality to hit [minKb, maxKb]
+      let low = 0.1;
+      let high = 0.98;
+      let bestBlob = await canvasToBlob(canvas, 0.85);
+
+      for (let i = 0; i < 10; i++) {
+        const mid = (low + high) / 2;
+        const blob = await canvasToBlob(canvas, mid);
+        const kb = blob.size / 1024;
+        bestBlob = blob;
+        if (kb > maxKb) {
+          high = mid;
+        } else if (kb < minKb) {
+          low = mid;
+        } else {
+          break;
+        }
+      }
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(bestBlob);
+
+      if (previewImg) previewImg.src = currentObjectUrl;
+      if (downloadBtn) {
+        downloadBtn.href = currentObjectUrl;
+        downloadBtn.classList.remove('hidden');
+      }
+      if (outDims) outDims.textContent = `${w} × ${h} px`;
+      if (outSize) outSize.textContent = `${(bestBlob.size / 1024).toFixed(1)} KB`;
+      previewWrap?.classList.remove('hidden');
+
+      if (statusEl) {
+        statusEl.textContent = `Ready! Output size is ${(bestBlob.size / 1024).toFixed(1)} KB (${w} × ${h} px).`;
+      }
+    });
+  </script>
+</BaseLayout>

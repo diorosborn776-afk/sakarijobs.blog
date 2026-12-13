@@ -1,0 +1,538 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import LifecycleTracker from '@/components/LifecycleTracker.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { SITE_CONFIG } from '@/config/site';
+import { formatDisplayDate, shouldNoIndexJob, STATUS_META } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  return jobs.map((job) => ({
+    params: { slug: job.id },
+    props: { job },
+  }));
+}
+
+const { job } = Astro.props;
+const { data } = job;
+const { Content } = await render(job);
+
+const author = await getEntry(data.authorId);
+const statusInfo = STATUS_META[data.status];
+const noindex = shouldNoIndexJob(job);
+const canonicalPath = `/jobs/${job.id}`;
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+const categorySlug = data.category.toLowerCase().replace(/\s+/g, '-');
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: SITE_CONFIG.url,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: data.category,
+      item: `${SITE_CONFIG.url}/jobs/category/${categorySlug}`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: data.shortTitle,
+      item: canonicalUrl,
+    },
+  ],
+};
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.metaDescription,
+  datePublished: data.publishedAt,
+  dateModified: data.verifiedAt,
+  mainEntityOfPage: canonicalUrl,
+  author: author
+    ? {
+        '@type': 'Person',
+        name: author.data.name,
+        url: `${SITE_CONFIG.url}/author/${author.id}`,
+      }
+    : {
+        '@type': 'Organization',
+        name: SITE_CONFIG.name,
+      },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+  },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: data.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.metaDescription}
+  canonicalPath={canonicalPath}
+  noindex={noindex}
+  ogType="article"
+  jsonLd={[breadcrumbJsonLd, articleJsonLd, faqJsonLd]}
+>
+  <article class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <!-- 1. Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a href={`/jobs/category/${categorySlug}`} class="hover:text-blue-700 hover:underline">
+            {data.category}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900" aria-current="page">{data.shortTitle}</li>
+      </ol>
+    </nav>
+
+    <!-- 2. Header & E-E-A-T Trust Bar -->
+    <header class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class={`inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold ${statusInfo.badgeClass}`}>
+          {statusInfo.label}
+        </span>
+        <span class="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-700">
+          {data.conductingBody}
+        </span>
+        <span class="rounded-full bg-slate-100 px-3 py-0.5 text-xs font-medium text-slate-700">
+          {data.level}{data.stateName ? ` (${data.stateName})` : ''}
+        </span>
+      </div>
+
+      <h1 class="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+        {data.title}
+      </h1>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-slate-100 py-3 text-xs text-slate-600">
+        {
+          author && (
+            <div>
+              Analyzed by{' '}
+              <a href={`/author/${author.id}`} class="font-semibold text-blue-700 hover:underline">
+                {author.data.name}
+              </a>
+              <span class="text-slate-400"> ({author.data.role})</span>
+            </div>
+          )
+        }
+        <div>
+          Last Verified:{' '}
+          <time datetime={data.verifiedAt} class="font-semibold text-slate-900">
+            {formatDisplayDate(data.verifiedAt)}
+          </time>
+        </div>
+        <div>
+          Official Source:{' '}
+          <a
+            href={data.officialSourceUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline"
+          >
+            {new URL(data.officialSourceUrl).hostname}
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950">
+        <strong>Non-Affiliation Notice:</strong> {SITE_CONFIG.nonAffiliationNotice}
+      </p>
+    </header>
+
+    <!-- Lifecycle Progress Tracker -->
+    <div class="mt-6">
+      <LifecycleTracker milestones={data.lifecycleTimeline} />
+    </div>
+
+    <!-- 3. Original Editorial Analysis & Cycle Comparison (Leads the page ABOVE raw data tables) -->
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold text-slate-900">Editorial Analysis &amp; Eligibility Overview</h2>
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+        {
+          data.editorialSummary
+            .split(/\n\n+/)
+            .filter(Boolean)
+            .map((para) => <p>{para}</p>)
+        }
+      </div>
+
+      <!-- Previous Cycle Comparison -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900">
+          Previous Cycle Comparison (Year-over-Year Changes)
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+          {data.previousCycleComparison.summary}
+        </p>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Metric</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Previous Cycle</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Current Cycle</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Aspirant Impact</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {
+                data.previousCycleComparison.rows.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-slate-900">{row.metric}</td>
+                    <td class="px-4 py-3 text-slate-600">{row.previousCycle}</td>
+                    <td class="px-4 py-3 font-medium text-slate-900">{row.currentCycle}</td>
+                    <td class="px-4 py-3 text-slate-700">{row.impact}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Application Mistakes to Avoid -->
+      <div class="mt-8 border-t border-slate-200 pt-6">
+        <h3 class="text-lg font-bold text-slate-900">
+          Common Application Mistakes to Avoid
+        </h3>
+        <ul class="mt-4 space-y-3">
+          {
+            data.applicationMistakesToAvoid.map((mistake, idx) => (
+              <li class="rounded-xl border border-rose-200/80 bg-rose-50/40 p-4">
+                <p class="text-sm font-bold text-rose-950">
+                  {idx + 1}. {mistake.title}
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-slate-700">{mistake.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- In-Article AdSlot (Safe distance from header & official links) -->
+    <AdSlot id={`hub-mid-${job.id}`} format="in-article" minHeight="280px" />
+
+    <!-- Extended Markdown Analysis if present -->
+    {
+      job.body && job.body.trim().length > 0 && (
+        <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+          <div class="prose prose-slate max-w-none text-sm leading-relaxed sm:text-base">
+            <Content />
+          </div>
+        </section>
+      )
+    }
+
+    <!-- 4. Mobile-Responsive Data Tables -->
+    <section class="mt-8 space-y-6">
+      <!-- Important Dates -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">Important Dates &amp; Schedule</h2>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Event / Stage</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Schedule</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {
+                data.importantDates.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-slate-900">{row.event}</td>
+                    <td class="px-4 py-3 font-medium text-blue-800">{row.date}</td>
+                    <td class="px-4 py-3 text-slate-600">{row.note ?? '—'}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Application Fees -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">Application Fee Structure</h2>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Category</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Application Fee</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Payment Mode</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {
+                data.applicationFees.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-slate-900">{row.category}</td>
+                    <td class="px-4 py-3 font-medium text-slate-900">{row.fee}</td>
+                    <td class="px-4 py-3 text-slate-600">{row.paymentMode}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Age Limit & Category Relaxation -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">Age Limit &amp; Category Relaxation</h2>
+        <p class="mt-1.5 text-sm text-slate-600">
+          Standard age window: <strong>{data.ageLimit.minAge} to {data.ageLimit.maxAge} years</strong> as of{' '}
+          <strong>{data.ageLimit.cutoffDate}</strong>. Verify your exact eligibility using our{' '}
+          <a href="/tools/age-calculator" class="font-semibold text-blue-700 underline">
+            Age Eligibility Calculator
+          </a>.
+        </p>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Category</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Upper Age Relaxation</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {
+                data.ageLimit.relaxations.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-slate-900">{row.category}</td>
+                    <td class="px-4 py-3 text-slate-700">{row.relaxation}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vacancy Distribution -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-lg font-bold text-slate-900">
+          Vacancy Distribution &amp; Post-Wise Eligibility
+        </h2>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Post Name</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Department / Cadre</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Vacancies</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Pay Level</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Essential Qualification</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {
+                data.vacancies.map((row) => (
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-slate-900">{row.postName}</td>
+                    <td class="px-4 py-3 text-slate-700">{row.department}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-900">
+                      {typeof row.total === 'number' ? row.total.toLocaleString('en-IN') : row.total}
+                    </td>
+                    <td class="px-4 py-3 text-slate-700">{row.payLevel}</td>
+                    <td class="px-4 py-3 text-slate-600">{row.eligibility}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Step-by-Step Application Guide & Document Checklist -->
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold text-slate-900">
+        Step-by-Step Application Guide &amp; Document Checklist
+      </h2>
+
+      <ol class="mt-5 space-y-4">
+        {
+          data.applicationSteps.map((item, idx) => (
+            <li class="flex gap-4">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-bold text-white">
+                {idx + 1}
+              </span>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">{item.step}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600">{item.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800">
+          Required Document Checklist
+        </h3>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {
+            data.documentChecklist.map((doc) => (
+              <li class="flex items-start gap-2 text-sm text-slate-700">
+                <span class="mt-0.5 text-emerald-600" aria-hidden="true">✓</span>
+                <span>{doc}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Official Links Box (Strict Ad-Free Safe Zone: no AdSlot adjacent) -->
+    <section
+      aria-label="Verified Official Links"
+      class="mt-12 rounded-2xl border-2 border-blue-200 bg-white p-6 shadow-xs"
+    >
+      <h2 class="text-lg font-bold text-slate-900">Verified Official Links</h2>
+      <p class="mt-1 text-xs text-slate-600">
+        All links below point directly to official government portals (<code>.gov.in</code> / <code>.nic.in</code> / statutory boards).
+      </p>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead class="bg-slate-100 text-slate-800">
+            <tr>
+              <th class="border-b border-slate-200 px-4 py-3 font-semibold">Resource Name</th>
+              <th class="border-b border-slate-200 px-4 py-3 font-semibold">Official Portal Link</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            {
+              data.officialLinks.map((link) => (
+                <tr>
+                  <td class="px-4 py-3 font-medium text-slate-900">
+                    {link.label}
+                    {link.note && <span class="block text-xs text-slate-500">{link.note}</span>}
+                  </td>
+                  <td class="px-4 py-3">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      class="inline-flex items-center gap-1.5 font-semibold text-blue-700 hover:underline"
+                    >
+                      <span>Visit Official Portal</span>
+                      <svg
+                        class="h-4 w-4 shrink-0"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                        />
+                      </svg>
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. Contextual FAQ Accordion -->
+    <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="mt-4 divide-y divide-slate-200">
+        {
+          data.faqs.map((faq) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 sm:text-base">
+                <span>{faq.question}</span>
+                <span class="shrink-0 text-slate-500 transition group-open:rotate-180" aria-hidden="true">
+                  ▾
+                </span>
+              </summary>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 8. Author Bio Card -->
+    {
+      author && (
+        <aside
+          aria-label="About the Author"
+          class="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-start"
+        >
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-700 text-lg font-bold text-white">
+            {author.data.avatarInitials}
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">
+                <a href={`/author/${author.id}`} class="hover:text-blue-700 hover:underline">
+                  {author.data.name}
+                </a>
+              </h2>
+              <span class="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800">
+                Verified Editorial Reviewer
+              </span>
+            </div>
+            <p class="mt-0.5 text-xs font-medium text-slate-500">
+              {author.data.role} &middot; {author.data.credentials}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{author.data.bio}</p>
+            <div class="mt-3 flex flex-wrap gap-4 text-xs font-semibold">
+              <a href={`/author/${author.id}`} class="text-blue-700 hover:underline">
+                View all articles by {author.data.name} &rarr;
+              </a>
+              <a href="/editorial-policy" class="text-slate-600 hover:text-slate-900 hover:underline">
+                Read our Editorial &amp; Fact-Checking Policy
+              </a>
+            </div>
+          </div>
+        </aside>
+      )
+    }
+  </article>
+</BaseLayout>

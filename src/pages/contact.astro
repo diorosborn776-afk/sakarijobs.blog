@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+---
+
+<BaseLayout
+  title="Contact Us"
+  description={`Contact the ${SITE_CONFIG.name} editorial desk for notification corrections, feedback, or compliance inquiries.`}
+  canonicalPath="/contact"
+>
+  <section class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
+      <h1 class="text-3xl font-extrabold text-slate-900">Contact {SITE_CONFIG.name}</h1>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        Have a question about an exam guide, want to report an official corrigendum, or need to reach our compliance team? Use the form below or email us directly.
+      </p>
+
+      <div class="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:grid-cols-2">
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Editorial &amp; Corrections</h2>
+          <p class="mt-1 text-sm font-semibold text-blue-700">
+            <a href={`mailto:${SITE_CONFIG.email}`} class="hover:underline">{SITE_CONFIG.email}</a>
+          </p>
+          <p class="mt-1 text-xs text-slate-500">Typical response time: Within 24–48 business hours.</p>
+        </div>
+        <div>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Privacy &amp; Compliance</h2>
+          <p class="mt-1 text-sm font-semibold text-blue-700">
+            <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} class="hover:underline">{SITE_CONFIG.grievanceEmail}</a>
+          </p>
+          <p class="mt-1 text-xs text-slate-500">For DMCA, privacy, or AdSense compliance inquiries.</p>
+        </div>
+      </div>
+
+      <form id="contact-form" class="mt-8 space-y-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Your Name
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              required
+              placeholder="e.g. Priya Sharma"
+              class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Email Address
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="contact-topic" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Topic
+          </label>
+          <select
+            id="contact-topic"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          >
+            <option>Report a Correction / Corrigendum</option>
+            <option>Exam Guide or Tool Feedback</option>
+            <option>Privacy / Data Inquiry</option>
+            <option>General Question</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            rows="4"
+            required
+            placeholder="Include the exam name and official .gov.in reference URL if reporting an update..."
+            class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <button
+          id="contact-submit-btn"
+          type="submit"
+          class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+        >
+          Send Message
+        </button>
+        <p id="contact-feedback" class="hidden text-xs font-medium text-emerald-700" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.getElementById('contact-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const fb = document.getElementById('contact-feedback');
+      if (fb) {
+        fb.textContent =
+          'Thank you. Your message has been prepared for our editorial desk. For urgent corrections, please email editorial@sakarijobs.blog directly.';
+        fb.classList.remove('hidden');
+      }
+    });
+  </script>
+</BaseLayout>

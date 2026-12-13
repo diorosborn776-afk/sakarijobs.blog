@@ -1,0 +1,42 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+
+interface Props {
+  id: string;
+  format: 'horizontal' | 'in-article' | 'rectangle';
+  minHeight: string;
+  slotId?: string;
+}
+
+const { id, format, minHeight, slotId = '0000000000' } = Astro.props;
+
+const adFormatMap = {
+  horizontal: 'horizontal',
+  'in-article': 'fluid',
+  rectangle: 'rectangle',
+} as const;
+---
+
+{
+  SITE_CONFIG.adsenseEnabled ? (
+    <aside
+      id={`ad-container-${id}`}
+      class="ad-safe-container flex w-full items-center justify-center overflow-hidden rounded-lg border border-slate-200/70 bg-slate-50/50"
+      style={`min-height: ${minHeight}; margin: 24px 0;`}
+      aria-label="Advertisement"
+    >
+      <ins
+        class="adsbygoogle block w-full"
+        style={`display:block; min-height: ${minHeight};`}
+        data-ad-client={SITE_CONFIG.adsensePublisherId}
+        data-ad-slot={slotId}
+        data-ad-format={adFormatMap[format]}
+        data-full-width-responsive="true"
+      />
+    </aside>
+  ) : (
+    <Fragment
+      set:html={`<!-- AdSlot [${id}] | format=${format} | minHeight=${minHeight} | margin=24px 0 | AdSense disabled in pre-approval mode -->`}
+    />
+  )
+}

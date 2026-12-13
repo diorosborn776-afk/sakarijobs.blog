@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobCard from '@/components/JobCard.astro';
+
+const jobs = (await getCollection('jobs')).sort((a, b) =>
+  b.data.verifiedAt.localeCompare(a.data.verifiedAt)
+);
+
+const categories = Array.from(new Set(jobs.map((j) => j.data.category)));
+---
+
+<BaseLayout
+  title="Latest Government Recruitment Hubs"
+  description="Browse verified central and state government recruitment hubs with lifecycle tracking, cycle-over-cycle cutoff comparisons, and official .gov.in links."
+  canonicalPath="/jobs"
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h1 class="text-3xl font-extrabold text-slate-900">Latest Recruitment Hubs</h1>
+    <p class="mt-2 max-w-2xl text-sm text-slate-600">
+      Each hub consolidates notification analysis, important dates, eligibility criteria, admit cards, and final results into a single canonical guide.
+    </p>
+
+    <div class="mt-6 flex flex-wrap gap-2">
+      <a
+        href="/jobs"
+        class="rounded-full bg-blue-700 px-3.5 py-1.5 text-xs font-semibold text-white"
+      >
+        All Categories ({jobs.length})
+      </a>
+      {
+        categories.map((cat) => {
+          const slug = cat.toLowerCase().replace(/\s+/g, '-');
+          const count = jobs.filter((j) => j.data.category === cat).length;
+          return (
+            <a
+              href={`/jobs/category/${slug}`}
+              class="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-400 hover:text-blue-700"
+            >
+              {cat} ({count})
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {jobs.map((job) => <JobCard job={job} />)}
+    </div>
+  </section>
+</BaseLayout>

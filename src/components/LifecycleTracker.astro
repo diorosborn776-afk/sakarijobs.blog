@@ -1,0 +1,52 @@
+---
+interface Milestone {
+  stage: string;
+  dateLabel: string;
+  state: 'completed' | 'current' | 'upcoming';
+}
+
+interface Props {
+  milestones: Milestone[];
+}
+
+const { milestones } = Astro.props;
+---
+
+<section aria-label="Recruitment Lifecycle Progress" class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+  <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800">
+    Recruitment Lifecycle Tracker
+  </h2>
+  <ol class="mt-4 grid gap-3 sm:grid-cols-5">
+    {
+      milestones.map((item, idx) => {
+        const isDone = item.state === 'completed';
+        const isCurrent = item.state === 'current';
+        return (
+          <li
+            class:list={[
+              'relative rounded-lg border p-3',
+              isDone && 'border-emerald-200 bg-emerald-50/60',
+              isCurrent && 'border-blue-400 bg-blue-50/70 ring-1 ring-blue-200',
+              !isDone && !isCurrent && 'border-slate-200 bg-slate-50',
+            ]}
+          >
+            <div class="flex items-center gap-2">
+              <span
+                class:list={[
+                  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold',
+                  isDone && 'bg-emerald-600 text-white',
+                  isCurrent && 'bg-blue-700 text-white',
+                  !isDone && !isCurrent && 'bg-slate-300 text-slate-700',
+                ]}
+              >
+                {isDone ? '✓' : idx + 1}
+              </span>
+              <span class="text-xs font-semibold text-slate-900">{item.stage}</span>
+            </div>
+            <p class="mt-1.5 pl-7 text-xs text-slate-600">{item.dateLabel}</p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

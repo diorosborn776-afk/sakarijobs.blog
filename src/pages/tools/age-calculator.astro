@@ -1,0 +1,301 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import { SITE_CONFIG } from '@/config/site';
+
+const canonicalPath = '/tools/age-calculator';
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+    { '@type': 'ListItem', position: 2, name: 'Student Tools', item: `${SITE_CONFIG.url}/tools` },
+    { '@type': 'ListItem', position: 3, name: 'Age Eligibility Calculator', item: `${SITE_CONFIG.url}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Government Exam Age Eligibility Calculator (2026)"
+  description="Calculate your exact age in Years, Months, and Days as of any official exam cutoff date with Central Government category relaxations for General, OBC-NCL, SC/ST, PwD, and Ex-Servicemen."
+  canonicalPath={canonicalPath}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/tools" class="hover:text-blue-700 hover:underline">Student Tools</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900">Age Eligibility Calculator</li>
+      </ol>
+    </nav>
+
+    <header class="mb-6">
+      <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+        Government Exam Age Eligibility Calculator
+      </h1>
+      <p class="mt-2 text-sm text-slate-600">
+        Check your exact age in Years, Months, and Days against any official recruitment cutoff date, including DoPT-standard category relaxations.
+      </p>
+    </header>
+
+    <!-- Interactive Tool Card (Strict Ad-Free Safe Zone around action buttons) -->
+    <section
+      aria-label="Age Calculator Tool"
+      class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8"
+    >
+      <form id="age-calc-form" class="grid gap-5 sm:grid-cols-2" onsubmit="return false;">
+        <div>
+          <label for="dob-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Date of Birth (As per Class 10 Certificate)
+          </label>
+          <input
+            id="dob-input"
+            type="date"
+            required
+            value="2000-05-15"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="cutoff-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Official Exam Cutoff Date
+          </label>
+          <input
+            id="cutoff-input"
+            type="date"
+            required
+            value="2026-08-01"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="min-age-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Post Minimum Age (Years)
+          </label>
+          <input
+            id="min-age-input"
+            type="number"
+            min="16"
+            max="50"
+            value="18"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="max-age-input" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Post Maximum Unreserved Age (Years)
+          </label>
+          <input
+            id="max-age-input"
+            type="number"
+            min="18"
+            max="65"
+            value="30"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="category-select" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Reservation Category (Central Govt. Standard)
+          </label>
+          <select
+            id="category-select"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
+          >
+            <option value="0" data-label="General / EWS">General / UR / EWS (0 years relaxation)</option>
+            <option value="3" data-label="OBC-NCL">OBC (Non-Creamy Layer) (+3 years)</option>
+            <option value="5" data-label="SC / ST">SC / ST (+5 years)</option>
+            <option value="10" data-label="PwD (General)">PwD — General / EWS (+10 years)</option>
+            <option value="13" data-label="PwD (OBC-NCL)">PwD — OBC-NCL (+13 years)</option>
+            <option value="15" data-label="PwD (SC/ST)">PwD — SC / ST (+15 years)</option>
+            <option value="3" data-label="Ex-Servicemen">Ex-Servicemen (ESM) (+3 years after service deduction)</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 flex flex-wrap gap-3 pt-1">
+          <button
+            id="calc-age-btn"
+            type="button"
+            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+          >
+            Calculate Exact Age &amp; Eligibility
+          </button>
+          <button
+            id="reset-age-btn"
+            type="reset"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+
+      <div
+        id="age-result-box"
+        aria-live="polite"
+        class="mt-6 hidden rounded-xl border p-5"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+            Exact Age on Cutoff Date
+          </span>
+          <span id="age-status-badge" class="rounded-full px-3 py-0.5 text-xs font-bold"></span>
+        </div>
+        <p id="age-exact-output" class="mt-2 text-2xl font-extrabold text-slate-900"></p>
+        <p id="age-detail-output" class="mt-1.5 text-sm text-slate-700"></p>
+      </div>
+    </section>
+
+    <!-- Safe separation (mt-12 = 48px+) before AdSlot -->
+    <div class="mt-12">
+      <AdSlot id="tool-age-mid" format="horizontal" minHeight="100px" />
+    </div>
+
+    <!-- 500+ Word Editorial Guide: How to Use & Official Rules -->
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-xl font-bold text-slate-900">
+        How to Use the Age Eligibility Calculator &amp; Official DoPT Rules
+      </h2>
+
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          Age eligibility is one of the most common reasons for application rejection or disqualification during document verification in Indian central and state government recruitments. Unlike casual age calculations that divide days by 365, examination bodies such as the Staff Selection Commission (SSC), Union Public Service Commission (UPSC), Institute of Banking Personnel Selection (IBPS), and Railway Recruitment Boards (RRBs) evaluate your exact chronological age in completed years, months, and days against a notified <strong>reckoning date (cutoff date)</strong>.
+        </p>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          1. Understanding the Official Cutoff Date (Reckoning Date)
+        </h3>
+        <p>
+          Every recruitment notification specifies a fixed date on which the candidate must satisfy both the minimum and maximum age limits. For example, SSC Combined Graduate Level (CGL) cycles traditionally use either <strong>January 1</strong> or <strong>August 1</strong> of the exam year depending on when the notification is published, whereas UPSC Civil Services uses <strong>August 1</strong> of the examination year. Always copy the exact cutoff date from the official notification PDF rather than assuming the application closing date is the cutoff.
+        </p>
+        <p>
+          Additionally, notifications often publish a "born not earlier than" and "born not later than" date range. Both boundary dates are inclusive in almost all Central Government notifications, meaning a candidate born on the exact boundary date remains eligible.
+        </p>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          2. Central Government Age Relaxation Rules (DoPT Guidelines)
+        </h3>
+        <p>
+          Under Department of Personnel and Training (DoPT) norms, upper age relaxation is granted over the prescribed unreserved maximum age limit for specific categories:
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong>OBC (Non-Creamy Layer):</strong> Up to <strong>3 years</strong> of upper age relaxation. Candidates must hold a valid OBC-NCL certificate issued in the prescribed Central Government format within the crucial date window.
+          </li>
+          <li>
+            <strong>Scheduled Caste (SC) &amp; Scheduled Tribe (ST):</strong> Up to <strong>5 years</strong> of upper age relaxation across Group A, B, and C posts.
+          </li>
+          <li>
+            <strong>Persons with Benchmark Disabilities (PwD):</strong> <strong>10 years</strong> for General/EWS, <strong>13 years</strong> for OBC-NCL, and <strong>15 years</strong> for SC/ST candidates with 40% or more disability.
+          </li>
+          <li>
+            <strong>Ex-Servicemen (ESM):</strong> Typically <strong>3 years</strong> after deducting the period of actual military service rendered from the candidate's actual age on the closing date.
+          </li>
+          <li>
+            <strong>EWS (Economically Weaker Sections):</strong> EWS candidates receive 10% reservation in vacancies, but <strong>no upper age relaxation</strong> is provided under Central Government rules unless explicitly notified.
+          </li>
+        </ul>
+
+        <h3 class="pt-2 text-lg font-bold text-slate-900">
+          3. Crucial Certificate &amp; Verification Tips
+        </h3>
+        <p>
+          Your Date of Birth entered in the online form must match your <strong>Matriculation / Class 10th Board Certificate</strong> character-for-character. Aadhaar cards, PAN cards, or passports with mismatched birth dates are not accepted as primary proof of age by SSC or UPSC during document verification. Furthermore, if you are claiming OBC-NCL or SC/ST age relaxation and apply against an unreserved vacancy, remember that you cannot switch back to reserved age relaxation after the form closes—and conversely, availing age relaxation generally restricts you to your reserved category merit list.
+        </p>
+        <p>
+          If you are preparing for State PSC exams (such as UPPSC, BPSC, or MPPSC), note that upper age limits (often 35 to 40 years) and domicile-based relaxations differ from Central Government rules. Enter the exact minimum and maximum age from your state notification into the fields above to verify your eligibility accurately.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function calculateExactAge(dobStr: string, cutoffStr: string) {
+      const dob = new Date(`${dobStr}T00:00:00`);
+      const cutoff = new Date(`${cutoffStr}T00:00:00`);
+      if (Number.isNaN(dob.getTime()) || Number.isNaN(cutoff.getTime()) || cutoff < dob) {
+        return null;
+      }
+
+      let years = cutoff.getFullYear() - dob.getFullYear();
+      let months = cutoff.getMonth() - dob.getMonth();
+      let days = cutoff.getDate() - dob.getDate();
+
+      if (days < 0) {
+        const prevMonth = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0);
+        days += prevMonth.getDate();
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      return { years, months, days };
+    }
+
+    function runCalculation() {
+      const dobEl = document.getElementById('dob-input') as HTMLInputElement | null;
+      const cutoffEl = document.getElementById('cutoff-input') as HTMLInputElement | null;
+      const minEl = document.getElementById('min-age-input') as HTMLInputElement | null;
+      const maxEl = document.getElementById('max-age-input') as HTMLInputElement | null;
+      const catEl = document.getElementById('category-select') as HTMLSelectElement | null;
+      const box = document.getElementById('age-result-box');
+      const exactOut = document.getElementById('age-exact-output');
+      const detailOut = document.getElementById('age-detail-output');
+      const badge = document.getElementById('age-status-badge');
+
+      if (!dobEl || !cutoffEl || !minEl || !maxEl || !catEl || !box || !exactOut || !detailOut || !badge) return;
+
+      const age = calculateExactAge(dobEl.value, cutoffEl.value);
+      box.classList.remove('hidden', 'border-emerald-300', 'bg-emerald-50/60', 'border-rose-300', 'bg-rose-50/60');
+
+      if (!age) {
+        box.classList.add('border-rose-300', 'bg-rose-50/60');
+        badge.className = 'rounded-full bg-rose-100 px-3 py-0.5 text-xs font-bold text-rose-800';
+        badge.textContent = 'Invalid Dates';
+        exactOut.textContent = 'Cutoff date must be after Date of Birth.';
+        detailOut.textContent = 'Please check both date fields and try again.';
+        return;
+      }
+
+      const minAge = Number(minEl.value) || 18;
+      const baseMax = Number(maxEl.value) || 30;
+      const relaxation = Number(catEl.value) || 0;
+      const effectiveMax = baseMax + relaxation;
+      const selectedLabel = catEl.options[catEl.selectedIndex]?.getAttribute('data-label') ?? 'Selected Category';
+
+      const meetsMin = age.years >= minAge;
+      const meetsMax =
+        age.years < effectiveMax ||
+        (age.years === effectiveMax && age.months === 0 && age.days === 0);
+      const isEligible = meetsMin && meetsMax;
+
+      exactOut.textContent = `${age.years} Years, ${age.months} Months, ${age.days} Days`;
+
+      if (isEligible) {
+        box.classList.add('border-emerald-300', 'bg-emerald-50/60');
+        badge.className = 'rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-bold text-emerald-800';
+        badge.textContent = 'Eligible';
+        detailOut.textContent = `You meet the age requirement (${minAge} to ${effectiveMax} years including +${relaxation} yrs for ${selectedLabel}) as of ${cutoffEl.value}.`;
+      } else {
+        box.classList.add('border-rose-300', 'bg-rose-50/60');
+        badge.className = 'rounded-full bg-rose-100 px-3 py-0.5 text-xs font-bold text-rose-800';
+        badge.textContent = 'Not Eligible';
+        detailOut.textContent = !meetsMin
+          ? `Your age is below the minimum requirement of ${minAge} years as of ${cutoffEl.value}.`
+          : `Your age exceeds the upper limit of ${effectiveMax} years (including +${relaxation} yrs relaxation for ${selectedLabel}).`;
+      }
+    }
+
+    document.getElementById('calc-age-btn')?.addEventListener('click', runCalculation);
+    runCalculation();
+  </script>
+</BaseLayout>

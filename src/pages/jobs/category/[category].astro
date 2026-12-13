@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobCard from '@/components/JobCard.astro';
+import { shouldNoIndexArchive } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  const categories = Array.from(new Set(jobs.map((j) => j.data.category)));
+
+  return categories.map((category) => {
+    const slug = category.toLowerCase().replace(/\s+/g, '-');
+    const filtered = jobs
+      .filter((j) => j.data.category === category)
+      .sort((a, b) => b.data.verifiedAt.localeCompare(a.data.verifiedAt));
+
+    return {
+      params: { category: slug },
+      props: { category, jobs: filtered },
+    };
+  });
+}
+
+const { category, jobs } = Astro.props;
+const noindex = shouldNoIndexArchive(jobs.length);
+---
+
+<BaseLayout
+  title={`${category} Recruitment Hubs & Exam Updates`}
+  description={`Verified ${category} government recruitment notifications, eligibility analyses, and official exam timelines.`}
+  canonicalPath={`/jobs/category/${Astro.params.category}`}
+  noindex={noindex}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-slate-600">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/jobs" class="hover:text-blue-700 hover:underline">Latest Jobs</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900">{category}</li>
+      </ol>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold text-slate-900">{category} Recruitment Hubs</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      Showing {jobs.length} verified recruitment {jobs.length === 1 ? 'hub' : 'hubs'} in {category}.
+    </p>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {jobs.map((job) => <JobCard job={job} />)}
+    </div>
+  </section>
+</BaseLayout>
