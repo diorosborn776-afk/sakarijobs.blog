@@ -3,7 +3,6 @@ import { getCollection, getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { SITE_CONFIG } from '@/config/site';
-import { formatDisplayDate } from '@/utils/seo';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
@@ -97,22 +96,6 @@ const faqJsonLd = {
       <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
         {data.metaDescription}
       </p>
-
-      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
-        {
-          author && (
-            <div>
-              Written by{' '}
-              <a href={`/author/${author.id}`} class="font-semibold text-blue-700 hover:underline">
-                {author.data.name}
-              </a>
-            </div>
-          )
-        }
-        <div>
-          Updated: <time datetime={data.updatedAt} class="font-semibold text-slate-900">{formatDisplayDate(data.updatedAt)}</time>
-        </div>
-      </div>
 
       <div class="mt-6 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
         <h2 class="text-xs font-bold uppercase tracking-wider text-blue-900">Key Takeaways</h2>
