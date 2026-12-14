@@ -38,6 +38,7 @@ const jobs = defineCollection({
         'Defence',
         'Teaching',
         'Central Govt',
+        'State Govt',
       ]),
     level: z.enum(['Central', 'State']),
     stateName: z.string().optional(),
