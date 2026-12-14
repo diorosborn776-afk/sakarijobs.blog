@@ -29,6 +29,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'pgimer.edu.in',
   'cup.edu.in',
   'samarth.edu.in',
+  'nplindia.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
