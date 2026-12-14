@@ -3,6 +3,7 @@ export const INDIAN_STATES = [
   'Arunachal Pradesh',
   'Assam',
   'Bihar',
+  'Chandigarh',
   'Chhattisgarh',
   'Delhi',
   'Goa',

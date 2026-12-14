@@ -26,6 +26,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'sebi.gov.in',
   'nta.ac.in',
   'ecil.co.in',
+  'pgimer.edu.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
