@@ -27,6 +27,8 @@ const VERIFIED_BOARD_DOMAINS = [
   'nta.ac.in',
   'ecil.co.in',
   'pgimer.edu.in',
+  'cup.edu.in',
+  'samarth.edu.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
