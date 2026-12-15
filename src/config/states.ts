@@ -39,3 +39,99 @@ export function toStateSlug(stateName: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+export interface StateProfile {
+  summary: string;
+  keyBodies: string[];
+  payContext: string;
+}
+
+const CUSTOM_STATE_PROFILES: Record<string, StateProfile> = {
+  Chandigarh: {
+    summary:
+      'Chandigarh serves as the joint capital of Punjab and Haryana and hosts several premier Union Territory and Central Government institutions. Candidates applying for government jobs in Chandigarh compete across medical institutes, UT administration departments, police, teaching, and technical cadres.',
+    keyBodies: [
+      'PGIMER Chandigarh (Group A, B & C Medical/Technical/Admin)',
+      'Chandigarh Administration & Chandigarh Police',
+      'Samagra Shiksha Chandigarh (TGT, PRT, JBT Teaching)',
+      'Punjab & Haryana High Court (Chandigarh Bench)',
+    ],
+    payContext:
+      'Most regular Central and UT posts in Chandigarh follow 7th CPC pay matrices with Y-Class city HRA (20%) and Central Dearness Allowance.',
+  },
+  Delhi: {
+    summary:
+      'As the national capital, New Delhi offers the highest concentration of Central Government ministries, CSIR research laboratories, defence cantonment schools, AIIMS, and Delhi Subordinate Services Selection Board (DSSSB) recruitments across 10th-pass, 12th-pass, and graduate levels.',
+    keyBodies: [
+      'DSSSB (Delhi Govt. Teaching, Clerical & Technical)',
+      'CSIR Laboratories (CSIR-NPL, IGIB, CRRI, NIScPR)',
+      'Army Public Schools (AWES Delhi Cantt) & KVS/NVS',
+      'Delhi Police, AIIMS New Delhi & Central Ministries (SSC)',
+    ],
+    payContext:
+      'Regular Central Government postings in New Delhi qualify for Class "X" metropolitan allowances, including 30% HRA and higher Transport Allowance.',
+  },
+  'Jammu & Kashmir': {
+    summary:
+      'Government recruitment in the Union Territory of Jammu & Kashmir spans UT, Divisional (Jammu & Kashmir), and District Cadres across Health, Transport, Agriculture, Home/Prisons, and Administrative services, with mandatory UT Domicile eligibility for state/UT notifications.',
+    keyBodies: [
+      'Jammu & Kashmir Services Selection Board (JKSSB)',
+      'Jammu & Kashmir Public Service Commission (JKPSC)',
+      'SKIMS Soura & SKIMS Medical College Bemina',
+      'J&K Police & High Court of J&K and Ladakh',
+    ],
+    payContext:
+      'UT Government employees receive 7th CPC pay levels with J&K UT Dearness Allowance and Z/Y-class HRA depending on municipal or district posting.',
+  },
+  Karnataka: {
+    summary:
+      'Karnataka combines state-level administrative recruitments with major Central Government research, aerospace, and scientific campuses headquartered in Bengaluru—offering regular 7th CPC opportunities for science graduates, diploma holders, and Group C staff.',
+    keyBodies: [
+      'Karnataka Public Service Commission (KPSC) & KEA',
+      'ICFRE–Institute of Wood Science & Technology (IWST), Bengaluru',
+      'ISRO, DRDO, HAL & Central Research Institutes in Bengaluru',
+      'Karnataka State Police & High Court of Karnataka',
+    ],
+    payContext:
+      'Central Government postings in Bengaluru qualify for Class "X" city HRA (30%) alongside full 7th CPC central pay and allowances.',
+  },
+  Punjab: {
+    summary:
+      'Government job seekers in Punjab have access to both Punjab State Subordinate Services recruitments and premier Central institutions located across Bathinda, Mohali, Patiala, and Amritsar—spanning technical, clerical, university non-teaching, and teaching cadres.',
+    keyBodies: [
+      'Punjab Subordinate Services Selection Board (PSSSB)',
+      'Punjab Public Service Commission (PPSC)',
+      'Central University of Punjab (Bathinda) & IIT Ropar / IISER Mohali',
+      'Punjab Police & PSPCL Technical Cadres',
+    ],
+    payContext:
+      'Central University and Central institute postings in Punjab follow 7th CPC central pay scales, while state departments follow Punjab Pay Commission norms.',
+  },
+  Telangana: {
+    summary:
+      'Telangana—led by Hyderabad—is a major hub for Department of Atomic Energy (DAE) PSUs, defence electronics, DRDO laboratories, and state public sector recruitments for engineering graduates, diploma holders, and general degree aspirants.',
+    keyBodies: [
+      'Electronics Corporation of India Limited (ECIL), Hyderabad',
+      'Telangana State Public Service Commission (TGPSC)',
+      'DRDO, BDL, MIDHANI & Central Research Labs (Hyderabad)',
+      'TGSRTC, TSLPRB & State Health/Medical Boards',
+    ],
+    payContext:
+      'Regular Central/CPSE postings in Hyderabad receive Class "X" city allowances, while apprenticeship drives offer fixed tax-exempt monthly stipends.',
+  },
+};
+
+export function getStateProfile(stateName: string): StateProfile {
+  return (
+    CUSTOM_STATE_PROFILES[stateName] ?? {
+      summary: `Government job opportunities in ${stateName} include both state-level public service commissions and Central Government offices, PSUs, railways, banking branches, and autonomous institutes operating across the state.`,
+      keyBodies: [
+        `${stateName} Public Service Commission / State Selection Boards`,
+        `${stateName} State Police, Teaching & Health Departments`,
+        'Central Government Regional Offices (SSC, RRB, IBPS)',
+        'Central PSUs, Research Institutes & Universities',
+      ],
+      payContext: `Verify whether a notification falls under ${stateName} State Pay Rules or Central 7th CPC scales, and always check domicile and local language requirements in the official PDF.`,
+    }
+  );
+}
