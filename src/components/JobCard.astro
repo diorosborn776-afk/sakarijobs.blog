@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { STATUS_META } from '@/utils/seo';
 
 interface Props {
   job: CollectionEntry<'jobs'>;
@@ -9,7 +8,6 @@ interface Props {
 
 const { job } = Astro.props;
 const { data, id } = job;
-const statusInfo = STATUS_META[data.status];
 ---
 
 <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs transition hover:border-blue-300 hover:shadow-sm">
@@ -33,13 +31,8 @@ const statusInfo = STATUS_META[data.status];
     }
 
     <div class="p-5 pb-0">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-semibold uppercase tracking-wide text-blue-700">
-          {data.conductingBody}
-        </span>
-        <span class={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${statusInfo.badgeClass}`}>
-          {statusInfo.label}
-        </span>
+      <div class="text-xs font-semibold uppercase tracking-wide text-blue-700">
+        {data.conductingBody}
       </div>
 
       <h3 class="mt-2.5 text-base font-bold leading-snug text-slate-900">
