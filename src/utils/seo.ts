@@ -32,6 +32,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'nplindia.in',
   'bankofmaharashtra.bank.in',
   'upprpb.in',
+  'mahatransco.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
