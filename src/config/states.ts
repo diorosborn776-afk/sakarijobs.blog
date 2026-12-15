@@ -119,6 +119,18 @@ const CUSTOM_STATE_PROFILES: Record<string, StateProfile> = {
     payContext:
       'Regular Central/CPSE postings in Hyderabad receive Class "X" city allowances, while apprenticeship drives offer fixed tax-exempt monthly stipends.',
   },
+  'Uttar Pradesh': {
+    summary:
+      'Uttar Pradesh offers some of India’s largest state-level recruitment drives across UP Police (SI, Constable, PAC, SSF), UPPSC, UPSSSC (PET-based Group C), and state teaching boards—requiring UP Domicile and UP-format certificates for reservation benefits.',
+    keyBodies: [
+      'Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)',
+      'Uttar Pradesh Public Service Commission (UPPSC)',
+      'Uttar Pradesh Subordinate Services Selection Commission (UPSSSC)',
+      'UP Basic & Secondary Education Service Selection Boards',
+    ],
+    payContext:
+      'Regular UP State Government appointments follow 7th CPC pay levels with UP State Dearness Allowance (63% effective July 2026) and city-tier HRA.',
+  },
 };
 
 export function getStateProfile(stateName: string): StateProfile {
