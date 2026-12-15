@@ -30,6 +30,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'cup.edu.in',
   'samarth.edu.in',
   'nplindia.in',
+  'bankofmaharashtra.bank.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
