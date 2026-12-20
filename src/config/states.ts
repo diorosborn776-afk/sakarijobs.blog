@@ -131,6 +131,18 @@ const CUSTOM_STATE_PROFILES: Record<string, StateProfile> = {
     payContext:
       'Regular UP State Government appointments follow 7th CPC pay levels with UP State Dearness Allowance (63% effective July 2026) and city-tier HRA.',
   },
+  Uttarakhand: {
+    summary:
+      'Uttarakhand offers both state-level recruitments through UKPSC and UKSSSC as well as premier Central Government research laboratories and institutes headquartered in Roorkee and Dehradun—such as CSIR-CBRI, CSIR-IIP, IIT Roorkee, and Survey of India.',
+    keyBodies: [
+      'CSIR–Central Building Research Institute (CSIR-CBRI), Roorkee',
+      'Uttarakhand Public Service Commission (UKPSC), Haridwar',
+      'Uttarakhand Subordinate Service Selection Commission (UKSSSC)',
+      'CSIR-IIP Dehradun, FRI Dehradun & IIT Roorkee',
+    ],
+    payContext:
+      'Central CSIR and autonomous institute postings in Roorkee and Dehradun follow full 7th CPC Central pay matrices with 63% DA and Z/Y-class HRA.',
+  },
 };
 
 export function getStateProfile(stateName: string): StateProfile {

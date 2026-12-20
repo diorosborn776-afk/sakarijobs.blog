@@ -33,6 +33,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'bankofmaharashtra.bank.in',
   'upprpb.in',
   'mahatransco.in',
+  'cbri.res.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
