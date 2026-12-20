@@ -33,6 +33,14 @@ For 10th-pass and ITI aspirants preparing for Indian Railways, this approval mar
 
 Below is a complete, original editorial breakdown of the approved 35,600 vacancy position, the exact indenting timeline pointing to when online forms are expected to open, how this drive compares with the last four Group D recruitments, and what a long-term career in Indian Railways actually looks like once you clear Level-1.
 
+## Official Railway Board Approval Notice (Letter No. E(MPP)/2026/20/8)
+
+Below are both pages of the official **Ministry of Railways (Railway Board)** circular dated **18 December 2026** approving 35,600 Level-1 vacancies and fixing the OIRMS indenting schedule:
+
+![Official Railway Board Letter No. E(MPP)/2026/20/8 Page 1 — Approval of 35,600 Level-1 Vacancies across 15 Categories](../../assets/images/rrb-board-letter-2026-page-1.jpg)
+
+![Official Railway Board Letter No. E(MPP)/2026/20/8 Page 2 — OIRMS Indenting Timeline and IRRT Directives](../../assets/images/rrb-board-letter-2026-page-2.jpg)
+
 ## Approved Vacancy Position: 35,600 Posts Across 15 Categories & 27 Zones
 
 Unlike generalized estimates circulating on social media, Railway Board Letter `E(MPP)/2026/20/8` lays out the exact department-wise, post-wise, and zone-wise distribution of all **35,600 tentative vacancies** (which also factor in inter-railway transfer adjustments). Two frontline operational cadres—**Track Maintainer (14,000)** and **Pointsman (12,000)**—alone account for **73% (26,000 posts)** of the entire recruitment.
