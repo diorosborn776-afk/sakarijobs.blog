@@ -176,25 +176,30 @@ const jobs = defineCollection({
 
 const guides = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
-  schema: z.object({
-    title: z.string().min(15).max(120),
-    metaDescription: z.string().min(80).max(165),
-    category: z.enum(['SSC', 'UPSC', 'Banking', 'Railways', 'State PSC', 'Strategy & Cutoffs']),
-    examCycle: z.string().min(4),
-    readingTimeMinutes: z.number().int().min(3),
-    publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    authorId: reference('authors'),
-    keyTakeaways: z.array(z.string().min(15)).min(3).max(6),
-    faqs: z
-      .array(
-        z.object({
-          question: z.string().min(10),
-          answer: z.string().min(25),
-        })
-      )
-      .min(3),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(15).max(120),
+      seoTitle: z.string().min(15).max(140).optional(),
+      editorialHeading: z.string().min(10).optional(),
+      metaDescription: z.string().min(80).max(220),
+      heroImage: image().optional(),
+      heroImageAlt: z.string().min(10).optional(),
+      category: z.enum(['SSC', 'UPSC', 'Banking', 'Railways', 'State PSC', 'Strategy & Cutoffs']),
+      examCycle: z.string().min(4),
+      readingTimeMinutes: z.number().int().min(3),
+      publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      authorId: reference('authors'),
+      keyTakeaways: z.array(z.string().min(15)).min(3).max(6),
+      faqs: z
+        .array(
+          z.object({
+            question: z.string().min(10),
+            answer: z.string().min(25),
+          })
+        )
+        .min(3),
+    }),
 });
 
 export const collections = { authors, jobs, guides };
