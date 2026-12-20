@@ -23,6 +23,7 @@ const jobs = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(15).max(140),
+      seoTitle: z.string().min(15).max(100).optional(),
       shortTitle: z.string().min(5).max(80),
       metaDescription: z.string().min(80).max(165),
       heroImage: image().optional(),

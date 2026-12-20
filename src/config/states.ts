@@ -143,6 +143,18 @@ const CUSTOM_STATE_PROFILES: Record<string, StateProfile> = {
     payContext:
       'Central CSIR and autonomous institute postings in Roorkee and Dehradun follow full 7th CPC Central pay matrices with 63% DA and Z/Y-class HRA.',
   },
+  Goa: {
+    summary:
+      'Government recruitment in Goa is centralized through the Goa Staff Selection Commission (GSSC) and Goa Public Service Commission (GPSC), offering Group C, technical, and Group B roles across 47+ state departments—generally requiring a 15-year Goa Residence Certificate, active Employment Exchange registration, and Knowledge of Konkani.',
+    keyBodies: [
+      'Goa Staff Selection Commission (GSSC), Panaji',
+      'Goa Public Service Commission (GPSC)',
+      'Directorate of Food & Drugs Administration (FDA) & Animal Husbandry',
+      'Goa Police, River Navigation & State Public Works Departments',
+    ],
+    payContext:
+      'Goa Government employees draw 7th CPC pay scales with Goa State Dearness Allowance (63% effective 01 July 2026) and 10%–20% HRA.',
+  },
 };
 
 export function getStateProfile(stateName: string): StateProfile {
