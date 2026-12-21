@@ -20,10 +20,6 @@ const sortedGuides = [...allGuides].sort((a, b) =>
   b.data.updatedAt.localeCompare(a.data.updatedAt)
 );
 
-const qualifications = Array.from(
-  new Set(allJobs.flatMap((j) => j.data.qualification))
-).sort();
-
 const stateCounts = new Map<string, number>();
 for (const job of allJobs) {
   if (job.data.stateName) {
@@ -57,126 +53,14 @@ const homeJsonLd = [
   canonicalPath="/"
   jsonLd={homeJsonLd}
 >
-  <!-- Above the fold: Mission Statement + Clean Search/Filter Bar -->
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <div class="max-w-3xl">
-        <span class="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-          Independent &amp; Official-Source Verified
-        </span>
-        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Verified Government Recruitment Hubs &amp; Exam Guidance
-        </h1>
-        <p class="mt-3 text-base leading-relaxed text-slate-600">
-          {SITE_CONFIG.mission} Every recruitment hub tracks the full exam lifecycle from notification to final result, paired with cycle-over-cycle cutoff comparisons and official <code>.gov.in</code> references.
-        </p>
-      </div>
-
-      <!-- Filter Bar -->
-      <form
-        id="home-filter-form"
-        class="mt-7 grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-4"
-      >
-        <div>
-          <label for="filter-search" class="block text-xs font-semibold text-slate-700">
-            Keyword
-          </label>
-          <input
-            id="filter-search"
-            type="search"
-            placeholder="e.g. SSC, UPSC, Banking"
-            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-          />
-        </div>
-
-        <div>
-          <label for="filter-qualification" class="block text-xs font-semibold text-slate-700">
-            Qualification
-          </label>
-          <select
-            id="filter-qualification"
-            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-          >
-            <option value="all">All Qualifications</option>
-            {qualifications.map((q) => <option value={q}>{q}</option>)}
-          </select>
-        </div>
-
-        <div>
-          <label for="filter-level" class="block text-xs font-semibold text-slate-700">
-            Central / State
-          </label>
-          <select
-            id="filter-level"
-            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-          >
-            <option value="all">All (Central &amp; State)</option>
-            <option value="Central">Central Government</option>
-            <option value="State">State Government</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="filter-status" class="block text-xs font-semibold text-slate-700">
-            Lifecycle Status
-          </label>
-          <select
-            id="filter-status"
-            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-          >
-            <option value="all">All Statuses</option>
-            <option value="active">Applications Open</option>
-            <option value="upcoming">Upcoming Notice</option>
-            <option value="admit_card">Admit Card Out</option>
-            <option value="answer_key">Answer Key Released</option>
-            <option value="result">Result Declared</option>
-          </select>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- Section 1: Active Recruitment Hubs -->
-  <section id="latest-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-bold text-slate-900">Active Recruitment Hubs</h2>
-        <p class="mt-1 text-sm text-slate-600">
-          Single canonical pages tracking notification, dates, eligibility, and official links.
-        </p>
-      </div>
-      <a href="/jobs" class="text-sm font-semibold text-blue-700 hover:underline">
-        View all hubs &rarr;
-      </a>
-    </div>
-
-    <div id="home-jobs-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        sortedJobs.map((job) => (
-          <div
-            class="job-filter-item"
-            data-title={`${job.data.title} ${job.data.conductingBody} ${job.data.category}`.toLowerCase()}
-            data-qual={job.data.qualification.join('|')}
-            data-level={job.data.level}
-            data-status={job.data.status}
-          >
-            <JobCard job={job} />
-          </div>
-        ))
-      }
-    </div>
-
-    <p id="home-jobs-empty" class="mt-6 hidden rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
-      No recruitment hubs match the selected filters. Try clearing your filter selection.
-    </p>
-  </section>
-
-  <!-- State-Wise Jobs Section -->
-  <section id="state-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+  <!-- Above the fold: State-Wise Government Jobs -->
+  <section id="state-jobs" class="scroll-mt-20 border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">State-Wise Government Jobs</h2>
+          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            State-Wise Government Jobs
+          </h1>
           <p class="mt-1 text-sm text-slate-600">
             Select a state to view all active notifications for that state—each job opens its single canonical recruitment hub.
           </p>
@@ -207,6 +91,31 @@ const homeJsonLd = [
           })
         }
       </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Active Recruitment Hubs -->
+  <section id="latest-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Active Recruitment Hubs</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Single canonical pages tracking notification, dates, eligibility, and official links.
+        </p>
+      </div>
+      <a href="/jobs" class="text-sm font-semibold text-blue-700 hover:underline">
+        View all hubs &rarr;
+      </a>
+    </div>
+
+    <div id="home-jobs-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        sortedJobs.map((job) => (
+          <div>
+            <JobCard job={job} />
+          </div>
+        ))
+      }
     </div>
   </section>
 
@@ -382,45 +291,3 @@ const homeJsonLd = [
     </div>
   </section>
 </BaseLayout>
-
-<script is:inline>
-  (function () {
-    const searchEl = document.getElementById('filter-search');
-    const qualEl = document.getElementById('filter-qualification');
-    const levelEl = document.getElementById('filter-level');
-    const statusEl = document.getElementById('filter-status');
-    const items = Array.from(document.querySelectorAll('.job-filter-item'));
-    const emptyMsg = document.getElementById('home-jobs-empty');
-
-    function applyFilters() {
-      const q = (searchEl?.value || '').trim().toLowerCase();
-      const qual = qualEl?.value || 'all';
-      const level = levelEl?.value || 'all';
-      const status = statusEl?.value || 'all';
-
-      let visible = 0;
-      for (const el of items) {
-        const title = el.getAttribute('data-title') || '';
-        const itemQual = (el.getAttribute('data-qual') || '').split('|');
-        const itemLevel = el.getAttribute('data-level') || '';
-        const itemStatus = el.getAttribute('data-status') || '';
-
-        const matchQ = !q || title.includes(q);
-        const matchQual = qual === 'all' || itemQual.includes(qual);
-        const matchLevel = level === 'all' || itemLevel === level;
-        const matchStatus = status === 'all' || itemStatus === status;
-
-        const show = matchQ && matchQual && matchLevel && matchStatus;
-        el.classList.toggle('hidden', !show);
-        if (show) visible++;
-      }
-
-      emptyMsg?.classList.toggle('hidden', visible > 0);
-    }
-
-    searchEl?.addEventListener('input', applyFilters);
-    qualEl?.addEventListener('change', applyFilters);
-    levelEl?.addEventListener('change', applyFilters);
-    statusEl?.addEventListener('change', applyFilters);
-  })();
-</script>
