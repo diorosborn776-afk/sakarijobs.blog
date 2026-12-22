@@ -20,6 +20,16 @@ const sortedGuides = [...allGuides].sort((a, b) =>
   b.data.updatedAt.localeCompare(a.data.updatedAt)
 );
 
+const govtJobs = sortedJobs.filter((j) =>
+  (j.data.sections ?? ['government-jobs']).includes('government-jobs')
+);
+const privateJobs = sortedJobs.filter((j) =>
+  (j.data.sections ?? ['government-jobs']).includes('private-jobs')
+);
+const internshipJobs = sortedJobs.filter((j) =>
+  (j.data.sections ?? ['government-jobs']).includes('internships')
+);
+
 const stateCounts = new Map<string, number>();
 for (const job of allJobs) {
   if (job.data.stateName) {
@@ -94,28 +104,71 @@ const homeJsonLd = [
     </div>
   </section>
 
-  <!-- Section 1: Active Recruitment Hubs -->
-  <section id="latest-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+  <!-- Section 1: Government Jobs -->
+  <section id="government-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-10 sm:px-6">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-2xl font-bold text-slate-900">Active Recruitment Hubs</h2>
+        <h2 class="text-2xl font-bold text-slate-900">Government Jobs</h2>
         <p class="mt-1 text-sm text-slate-600">
-          Single canonical pages tracking notification, dates, eligibility, and official links.
+          Verified central and state recruitment hubs tracking dates, eligibility, and official <code>.gov.in</code> links.
         </p>
       </div>
-      <a href="/jobs" class="text-sm font-semibold text-blue-700 hover:underline">
-        View all hubs &rarr;
+      <a href="/government-jobs" class="text-sm font-semibold text-blue-700 hover:underline">
+        View all Govt Jobs &rarr;
       </a>
     </div>
 
-    <div id="home-jobs-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        sortedJobs.map((job) => (
-          <div>
-            <JobCard job={job} />
-          </div>
-        ))
-      }
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {govtJobs.map((job) => <JobCard job={job} />)}
+    </div>
+  </section>
+
+  <!-- Section 2: Private Sector Jobs -->
+  <section id="private-jobs" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Private Sector Jobs</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Verified corporate, IT, and private-sector career opportunities with direct company career links.
+        </p>
+      </div>
+      <a href="/private-jobs" class="text-sm font-semibold text-blue-700 hover:underline">
+        View Private Jobs &rarr;
+      </a>
+    </div>
+
+    {
+      privateJobs.length > 0 ? (
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {privateJobs.map((job) => <JobCard job={job} />)}
+        </div>
+      ) : (
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
+          <h3 class="text-base font-bold text-slate-900">New Private Sector Openings Coming Soon</h3>
+          <p class="mx-auto mt-1.5 max-w-xl text-sm text-slate-600">
+            We are verifying upcoming corporate and tech recruitment drives. Explore active central and state hubs above in Govt Jobs.
+          </p>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- Section 3: Internships & Apprenticeships -->
+  <section id="internships" class="scroll-mt-20 mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">Internships &amp; Apprenticeships</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Structured graduate, diploma, and research apprenticeship and internship cohorts.
+        </p>
+      </div>
+      <a href="/internships" class="text-sm font-semibold text-blue-700 hover:underline">
+        View all Internships &rarr;
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {internshipJobs.map((job) => <JobCard job={job} />)}
     </div>
   </section>
 
