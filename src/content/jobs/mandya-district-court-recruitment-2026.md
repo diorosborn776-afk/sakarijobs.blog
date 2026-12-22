@@ -10,6 +10,8 @@ conductingBody: "Office of the Principal District and Sessions Judge, Mandya (Ka
 category: "State Govt"
 level: "State"
 stateName: "Karnataka"
+sections:
+  - "government-jobs"
 qualification:
   - "SSLC (10th Pass)"
   - "2nd PUC (12th Pass)"

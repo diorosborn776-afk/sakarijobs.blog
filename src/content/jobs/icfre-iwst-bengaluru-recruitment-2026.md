@@ -8,6 +8,8 @@ conductingBody: "ICFRE–Institute of Wood Science & Technology (IWST), Bengalur
 category: "Central Govt"
 level: "Central"
 stateName: "Karnataka"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass"

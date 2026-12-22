@@ -9,6 +9,8 @@ conductingBody: "Maharashtra State Electricity Transmission Co. Ltd. (MAHATRANSC
 category: "State Govt"
 level: "State"
 stateName: "Maharashtra"
+sections:
+  - "government-jobs"
 qualification:
   - "B.E. / B.Tech (Electrical / Telecom / Civil)"
   - "MBA / PG in HR"

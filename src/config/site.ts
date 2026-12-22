@@ -22,8 +22,11 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { label: 'Latest Jobs', href: '/jobs', sectionId: 'latest-jobs' },
+  { label: 'Govt Jobs', href: '/government-jobs', sectionId: 'government-jobs' },
+  { label: 'Private Jobs', href: '/private-jobs', sectionId: 'private-jobs' },
+  { label: 'Internships', href: '/internships', sectionId: 'internships' },
   { label: 'Exam Guides', href: '/guides', sectionId: 'exam-guides' },
-  { label: 'Results & Admit Cards', href: '/results', sectionId: 'results-admit-cards' },
+  { label: 'Results & Admit', href: '/results', sectionId: 'results-admit-cards' },
   { label: 'Student Tools', href: '/tools', sectionId: 'student-tools' },
   { label: 'About', href: '/about', sectionId: 'about' },
 ] as const;

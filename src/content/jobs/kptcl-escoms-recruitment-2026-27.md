@@ -9,6 +9,8 @@ conductingBody: "KPTCL & 5 Karnataka State ESCOMs"
 category: "State Govt"
 level: "State"
 stateName: "Karnataka"
+sections:
+  - "government-jobs"
 qualification:
   - "SSLC / 10th Pass (Karnataka Institutions)"
   - "Kannada Reading & Writing"

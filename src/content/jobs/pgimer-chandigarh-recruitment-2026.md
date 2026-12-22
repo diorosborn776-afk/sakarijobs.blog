@@ -9,6 +9,8 @@ conductingBody: "PGIMER, Chandigarh"
 category: "Central Govt"
 level: "Central"
 stateName: "Chandigarh"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass"

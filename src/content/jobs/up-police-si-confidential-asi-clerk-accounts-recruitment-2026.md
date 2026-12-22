@@ -10,6 +10,8 @@ conductingBody: "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)"
 category: "State Govt"
 level: "State"
 stateName: "Uttar Pradesh"
+sections:
+  - "government-jobs"
 qualification:
   - "Graduate"
   - "B.Com"

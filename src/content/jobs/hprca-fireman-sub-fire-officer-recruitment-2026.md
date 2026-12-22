@@ -10,6 +10,8 @@ conductingBody: "Himachal Pradesh Rajya Chayan Aayog (HPRCA), Hamirpur"
 category: "State Govt"
 level: "State"
 stateName: "Himachal Pradesh"
+sections:
+  - "government-jobs"
 qualification:
   - "12th Pass (Home Guard / Ex-Serviceman)"
   - "B.Sc. / B.E."

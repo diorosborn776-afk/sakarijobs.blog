@@ -9,6 +9,8 @@ conductingBody: "CSIR–Central Building Research Institute (CSIR-CBRI), Roorkee
 category: "Central Govt"
 level: "Central"
 stateName: "Uttarakhand"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass (55% Science) + ITI"
   - "10th Pass (MTS)"

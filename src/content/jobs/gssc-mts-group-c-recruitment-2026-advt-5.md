@@ -10,6 +10,8 @@ conductingBody: "Goa Staff Selection Commission (GSSC), Panaji"
 category: "State Govt"
 level: "State"
 stateName: "Goa"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass (SSC)"
   - "ITI (Relevant Trade)"

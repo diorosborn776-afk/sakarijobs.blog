@@ -43,6 +43,9 @@ const jobs = defineCollection({
       ]),
     level: z.enum(['Central', 'State']),
     stateName: z.string().optional(),
+    sections: z
+      .array(z.enum(['government-jobs', 'private-jobs', 'internships']))
+      .default(['government-jobs']),
     qualification: z.array(z.string().min(2)).min(1),
     totalVacancies: z.number().int().nonnegative(),
     applicationDeadline: z.string().min(4),

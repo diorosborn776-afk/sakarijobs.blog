@@ -13,6 +13,9 @@ export const GET: APIRoute = async () => {
   const staticRoutes = [
     { path: '/', priority: '1.0' },
     { path: '/jobs', priority: '0.9' },
+    { path: '/government-jobs', priority: '0.9' },
+    { path: '/private-jobs', priority: '0.8' },
+    { path: '/internships', priority: '0.8' },
     { path: '/guides', priority: '0.9' },
     { path: '/results', priority: '0.8' },
     { path: '/tools', priority: '0.8' },

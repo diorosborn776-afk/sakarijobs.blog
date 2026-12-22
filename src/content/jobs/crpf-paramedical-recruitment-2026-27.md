@@ -9,6 +9,8 @@ editorialHeading: "CRPF Paramedical Recruitment 2026–27 & CRPF Staff Nurse Rec
 conductingBody: "Central Reserve Police Force (CRPF)"
 category: "Defence"
 level: "Central"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass"

@@ -10,6 +10,8 @@ conductingBody: "Goa Staff Selection Commission (GSSC), Panaji"
 category: "State Govt"
 level: "State"
 stateName: "Goa"
+sections:
+  - "government-jobs"
 qualification:
   - "Degree in Food/Dairy/Agri/Vet/Biotech/Chemistry/Medicine (FSO)"
   - "12th + Stockmen Certificate (Vet Asst)"

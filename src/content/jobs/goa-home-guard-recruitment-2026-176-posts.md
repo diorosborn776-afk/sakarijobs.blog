@@ -10,6 +10,8 @@ conductingBody: "Home Guards and Civil Defence Organisation (HG&CD), Government 
 category: "State Govt"
 level: "State"
 stateName: "Goa"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass (S.S.C.E.)"
 totalVacancies: 176

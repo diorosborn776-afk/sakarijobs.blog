@@ -9,6 +9,8 @@ conductingBody: "Army Public School (APS), Shankar Vihar, Delhi Cantt"
 category: "Teaching"
 level: "Central"
 stateName: "Delhi"
+sections:
+  - "government-jobs"
 qualification:
   - "12th Pass"
   - "Graduate / B.Ed."

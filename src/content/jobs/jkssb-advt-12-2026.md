@@ -9,6 +9,8 @@ conductingBody: "Jammu and Kashmir Services Selection Board (JKSSB)"
 category: "State Govt"
 level: "State"
 stateName: "Jammu & Kashmir"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass"

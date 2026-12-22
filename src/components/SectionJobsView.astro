@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import JobCard from '@/components/JobCard.astro';
+
+export interface Props {
+  section: 'government-jobs' | 'private-jobs' | 'internships';
+  seoTitle: string;
+  description: string;
+  canonicalPath: string;
+  heading: string;
+  subheading: string;
+  sectionLabel: string;
+  emptyTitle: string;
+  emptyDescription: string;
+}
+
+const {
+  section,
+  seoTitle,
+  description,
+  canonicalPath,
+  heading,
+  subheading,
+  sectionLabel,
+  emptyTitle,
+  emptyDescription,
+} = Astro.props;
+
+const allJobs = await getCollection('jobs');
+const matchingJobs = allJobs
+  .filter((job) => (job.data.sections ?? ['government-jobs']).includes(section))
+  .sort((a, b) => b.data.verifiedAt.localeCompare(a.data.verifiedAt));
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  canonicalPath={canonicalPath}
+  activeSection={section}
+>
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">{heading}</h1>
+        <h2 class="mt-2 text-base font-medium text-slate-700">{sectionLabel}</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{subheading}</p>
+      </div>
+      <a href="/jobs" class="text-sm font-semibold text-blue-700 hover:underline">
+        View all Latest Jobs &rarr;
+      </a>
+    </div>
+
+    {
+      matchingJobs.length > 0 ? (
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {matchingJobs.map((job) => (
+            <JobCard job={job} />
+          ))}
+        </div>
+      ) : (
+        <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs sm:p-12">
+          <h3 class="text-xl font-bold text-slate-900">{emptyTitle}</h3>
+          <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
+            {emptyDescription}
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/jobs"
+              class="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+            >
+              Browse Latest Jobs
+            </a>
+            <a
+              href="/government-jobs"
+              class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-blue-400 hover:text-blue-700"
+            >
+              Explore Govt Jobs
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

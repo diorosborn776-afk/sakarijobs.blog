@@ -9,6 +9,8 @@ conductingBody: "Bank of Maharashtra (Corporate Office, Pune)"
 category: "Banking"
 level: "Central"
 stateName: "Maharashtra"
+sections:
+  - "government-jobs"
 qualification:
   - "Graduate (Any Discipline)"
   - "CA / CMA / CFA (Desirable)"

@@ -9,6 +9,9 @@ conductingBody: "Electronics Corporation of India Limited (ECIL)"
 category: "Central Govt"
 level: "Central"
 stateName: "Telangana"
+sections:
+  - "internships"
+  - "government-jobs"
 qualification:
   - "Graduate (B.E. / B.Tech)"
   - "Diploma (Engineering)"

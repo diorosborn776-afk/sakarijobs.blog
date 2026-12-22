@@ -9,6 +9,8 @@ conductingBody: "The Indian Navy (Naval Headquarters)"
 category: "Defence"
 level: "Central"
 stateName: "Kerala"
+sections:
+  - "government-jobs"
 qualification:
   - "10+2 (70% PCM, 50% English)"
   - "JEE (Main) – 2026 Appeared"

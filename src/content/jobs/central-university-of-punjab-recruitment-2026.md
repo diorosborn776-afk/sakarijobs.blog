@@ -9,6 +9,8 @@ conductingBody: "Central University of Punjab (CUPB), Bathinda"
 category: "Central Govt"
 level: "Central"
 stateName: "Punjab"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass"

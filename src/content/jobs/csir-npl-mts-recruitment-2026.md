@@ -9,6 +9,8 @@ conductingBody: "CSIR–National Physical Laboratory (CSIR-NPL), New Delhi"
 category: "Central Govt"
 level: "Central"
 stateName: "Delhi"
+sections:
+  - "government-jobs"
 qualification:
   - "10th Pass"
   - "12th Pass (Desirable)"

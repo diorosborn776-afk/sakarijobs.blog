@@ -12,6 +12,7 @@ interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  activeSection?: string;
   jsonLd?: Array<Record<string, unknown>>;
 }
 
@@ -21,6 +22,7 @@ const {
   canonicalPath = Astro.url.pathname,
   noindex = false,
   ogType = 'website',
+  activeSection,
   jsonLd = [],
 } = Astro.props;
 
@@ -87,7 +89,7 @@ const fullTitle = title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_
       Skip to main content
     </a>
 
-    <Header />
+    <Header activeSection={activeSection} />
 
     <main id="main-content" class="flex-1">
       <slot />
