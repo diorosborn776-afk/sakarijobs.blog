@@ -4,48 +4,188 @@ import { SITE_CONFIG } from '@/config/site';
 ---
 
 <BaseLayout
-  title="Editorial & Fact-Checking Policy"
-  description={`Read ${SITE_CONFIG.name}'s editorial standards, official .gov.in source verification rules, update frequency, and correction policy.`}
+  title={`Editorial Policy — ${SITE_CONFIG.name}`}
+  description={`Read the official Editorial Policy for ${SITE_CONFIG.name} covering primary-source verification, active vs. upcoming labeling, originality, corrections, and editorial independence.`}
   canonicalPath="/editorial-policy"
 >
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
-      <h1 class="text-3xl font-extrabold text-slate-900">
-        Editorial &amp; Fact-Checking Policy
-      </h1>
-      <p class="mt-3 text-sm text-slate-500">Last Reviewed: December 2026</p>
+      <h1 class="text-3xl font-extrabold text-slate-900">Editorial Policy</h1>
 
-      <div class="mt-6 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base">
+      <div class="mt-3 space-y-1 text-sm text-slate-600">
+        <p><strong class="text-slate-900">Effective Date:</strong> December 23, 2026</p>
+        <p><strong class="text-slate-900">Last Updated:</strong> December 23, 2026</p>
+        <p>
+          <strong class="text-slate-900">Website:</strong>{' '}
+          <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+        </p>
+        <p><strong class="text-slate-900">Brand Name:</strong> {SITE_CONFIG.name} (<em>A Career Guide for the Deserving</em>)</p>
+      </div>
+
+      <div class="mt-6 space-y-7 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          At <strong>{SITE_CONFIG.name}</strong> (<a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>), our goal is to make career, recruitment, and examination information clear, verifiable, and easy to act upon. Competitive recruitment notifications across India are often spread across dozens of dense pages, regional-language circulars, and scattered addenda—causing eligible candidates to miss crucial rules or lose non-refundable fees. This Editorial Policy explains how our team researches, verifies, writes, updates, and maintains every article and utility published across our platform.
+        </p>
+
         <section>
-          <h2 class="text-xl font-bold text-slate-900">1. Primary Source Mandate</h2>
+          <h2 class="text-xl font-bold text-slate-900">1. Our Editorial Mission and Coverage Scope</h2>
           <p class="mt-2">
-            Every recruitment date, vacancy count, fee structure, and eligibility rule published on {SITE_CONFIG.name} must be backed by an official government notification PDF or press release hosted on a <code>.gov.in</code>, <code>.nic.in</code>, <code>.ac.in</code>, or statutory recruitment board domain (e.g., <code>ibps.in</code>, <code>sbi.co.in</code>). Unverified "expected" dates are clearly labeled as provisional or omitted until officially notified.
+            Guided by our core principle—<strong>"A Career Guide for the Deserving"</strong>—{SITE_CONFIG.name} serves students, fresh graduates, diploma holders, and working professionals seeking legitimate career pathways across India. Our editorial coverage spans six primary pillars:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong><a href="/government-jobs" class="text-blue-700 underline hover:text-blue-800">Govt Jobs</a>:</strong> Central and state government recruitments, public-sector undertakings (PSUs), police and paramilitary forces, railways, courts, teaching cadres, and state commissions.
+            </li>
+            <li>
+              <strong><a href="/private-jobs" class="text-blue-700 underline hover:text-blue-800">Private Jobs</a>:</strong> Verified openings across established private-sector employers, IT firms, and corporate hiring drives.
+            </li>
+            <li>
+              <strong><a href="/internships" class="text-blue-700 underline hover:text-blue-800">Internships</a>:</strong> Structured student internships, apprenticeships, and early-career fellowships.
+            </li>
+            <li>
+              <strong><a href="/guides" class="text-blue-700 underline hover:text-blue-800">Exam Guides</a>:</strong> Syllabus breakdowns, selection-stage explanations, physical and skill-test standards, and structured preparation strategies.
+            </li>
+            <li>
+              <strong><a href="/results-admit-cards" class="text-blue-700 underline hover:text-blue-800">Results &amp; Admit Cards</a>:</strong> Timely updates on hall tickets, answer keys, shortlists, and final merit lists.
+            </li>
+            <li>
+              <strong>Student Tools:</strong> Practical browser-based utilities—including our{' '}
+              <a href="/tools/age-calculator" class="text-blue-700 underline hover:text-blue-800">Government Exam Age Eligibility Calculator</a>{' '}
+              and{' '}
+              <a href="/tools/photo-resizer" class="text-blue-700 underline hover:text-blue-800">Exam Photo &amp; Signature Resizer Tool</a>—built to help applicants avoid routine technical errors.
+            </li>
+          </ul>
+          <p class="mt-3">
+            We publish strictly for public informational benefit. {SITE_CONFIG.name} is an independent editorial website and is not affiliated with any government department, statutory board, court, commission, or private employer.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">2. Original Editorial Value</h2>
+          <h2 class="text-xl font-bold text-slate-900">2. Primary-Source Verification Standards</h2>
           <p class="mt-2">
-            We never republish raw notification PDFs or scrape government tables without context. Each Recruitment Hub requires a minimum of 250 words of original eligibility analysis, a year-over-year comparison with the previous exam cycle, and practical application warnings to help candidates avoid preventable form rejections.
+            Accuracy starts with going directly to the source. Whenever our editorial desk prepares a recruitment guide or exam update, we prioritize primary official documentation over secondary news blogs or social-media summaries:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Government &amp; Statutory Drives:</strong> Official advertisement PDFs, employment gazettes, corrigenda, addenda, and authorized portals (such as <code>.gov.in</code>, <code>.nic.in</code>, <code>.dcourts.gov.in</code>, and official PSU domains).
+            </li>
+            <li>
+              <strong>Private Sector &amp; Internships:</strong> Official corporate career portals, verified employer job boards, and direct institutional announcements.
+            </li>
+          </ul>
+          <p class="mt-3">
+            Before publishing any active recruitment post, our team cross-checks core applicant-deciding fields directly against the primary notice—including advertisement number, post-wise and category-wise vacancies, age cutoff date, essential qualifications, equivalence rules, fee structure, examination pattern, and exact submission mode. Whenever an official document contains an unusual clause, clerical printing typo, or high-risk disqualification trap (such as mandatory date-printed photographs, split age cutoffs, or state-specific schooling conditions), we highlight it prominently at the top of the guide so readers see it before paying a fee.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">3. Update Frequency &amp; Lifecycle Hygiene</h2>
+          <h2 class="text-xl font-bold text-slate-900">3. Distinguishing Active Drives From Upcoming Announcements</h2>
           <p class="mt-2">
-            Active Recruitment Hubs are reviewed weekly during open application windows and within 24 hours whenever a conducting body issues a corrigendum, date extension, admit card, answer key, or result. Every page displays a <strong>Last Verified</strong> date alongside the responsible editor's byline. Concluded cycles that lack long-form historical value are automatically excluded from search indexing.
+            Misleading headlines claiming that applications are "live" when no official link exists waste students' time and fuel recruitment scams. {SITE_CONFIG.name} enforces a strict editorial separation between:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Active Recruitments:</strong> Opportunities backed by a published official advertisement with verified opening and closing dates and a working application process.
+            </li>
+            <li>
+              <strong>Upcoming or Pre-Notification Updates:</strong> Announcements based on cabinet approvals, departmental roster letters, or official public statements where the final notification is still awaited.
+            </li>
+          </ul>
+          <p class="mt-3">
+            Whenever we cover an upcoming drive or address a viral recruitment rumour, we explicitly label its status as <strong>awaiting official notification</strong> and caution readers against unverified third-party links until the recruiting authority releases its formal advertisement.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">4. Correction Policy</h2>
+          <h2 class="text-xl font-bold text-slate-900">4. Originality, Clarity, and Value-Added Reporting</h2>
           <p class="mt-2">
-            If you spot a clerical discrepancy, broken official link, or newly issued corrigendum, please email{' '}
-            <a href={`mailto:${SITE_CONFIG.email}`} class="font-semibold text-blue-700 underline">
-              {SITE_CONFIG.email}
-            </a>{' '}
-            with the official notification reference. Verified corrections are applied within 24 hours and the page's verification timestamp is updated accordingly.
+            {SITE_CONFIG.name} does not copy-paste press releases or scrape competing portals. Every article is drafted in original, plain, structured language tailored for fast mobile and desktop reading. Our editorial value lies in translating lengthy bureaucratic PDFs—including state notices issued in regional languages—into clean, actionable formats:
           </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Scannable vacancy, eligibility, and fee comparison tables;</li>
+            <li>Step-by-step online or offline application walkthroughs with exact photo, signature, and PDF upload specifications;</li>
+            <li>Practical preparation outlines matched to the actual exam pattern, negative-marking rules, and physical or trade-test benchmarks;</li>
+            <li>Direct outbound links to the official notification PDF and authorized application portal so every reader can verify primary terms firsthand.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">5. Salary Illustrations, Exam Guides, and Student Tools</h2>
+          <p class="mt-2">
+            When articles explain compensation packages, we clearly distinguish between <strong>official pay scales</strong> stated in the recruitment notification and <strong>illustrative monthly gross or in-hand salary estimates</strong> calculated using prevailing Dearness Allowance (DA/VDA), House Rent Allowance (HRA) slabs, and standard deductions. Illustrative tables are always labeled as approximate estimates so readers understand that exact take-home pay depends on posting city, quarters allotment, and official pay orders.
+          </p>
+          <p class="mt-3">
+            Similarly, exam preparation guides and outputs from our <strong>Student Tools</strong> are authored as practical guidance aids. Where any technical nuance arises—such as an unstated negative-marking figure or degree-equivalence interpretation—we explicitly note the limitation and advise candidates to confirm directly with the recruiting authority's helpline or official portal.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">6. Date-Stamping, Ongoing Monitoring, and Lifecycle Updates</h2>
+          <p class="mt-2">Recruitment details evolve rapidly. To keep our archive trustworthy:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Active recruitment guides display a <strong>Last Verified</strong> date indicating when our editorial desk last confirmed the notification terms and deadlines.</li>
+            <li>When a recruiting board releases an <strong>addendum, corrigendum, vacancy revision, date extension, or exam timetable</strong>, we update the existing article promptly without changing its URL so bookmarked readers and search visitors always land on current information.</li>
+            <li>After an application window closes, guides remain available for reference (such as syllabus, exam pattern, and admit card tracking) with clear date context so candidates are not misled into thinking registration is still open.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">7. Corrections Policy and Reader Accountability</h2>
+          <p class="mt-2">
+            Despite rigorous checks, human errors or sudden mid-cycle official changes can occur. We welcome reader scrutiny and treat accuracy reports seriously:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              Anyone who spots an outdated deadline, broken official link, calculation slip, or revised addendum can alert our editorial desk via our{' '}
+              <a href="/contact" class="text-blue-700 underline hover:text-blue-800">Contact page</a> or support email.
+            </li>
+            <li>Reported issues are verified against the primary official portal or PDF.</li>
+            <li>Confirmed factual errors, date changes, or material updates are corrected promptly on the live page, and the article's <strong>Last Verified</strong> date is updated to reflect the revision.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">8. Editorial Independence and Advertising Separation</h2>
+          <p class="mt-2">Editorial integrity is non-negotiable at {SITE_CONFIG.name}:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Zero Pay-for-Coverage:</strong> We do not accept money to list unverified jobs, promote coaching guarantees, or alter our assessment of a recruitment drive's eligibility rules or risks.
+            </li>
+            <li>
+              <strong>Current Advertising Status:</strong> As of the Effective Date above (<strong>December 23, 2026</strong>), {SITE_CONFIG.name} operates <strong>without</strong> Google AdSense or third-party display advertising.
+            </li>
+            <li>
+              <strong>Future Monetization Wall:</strong> If we introduce display advertising networks (such as Google AdSense) in the future to help cover hosting, domain, and editorial operating costs, all advertisements will remain visually distinct from editorial content. Advertising partners will never influence which openings we cover, how we present eligibility warnings, or what guidance we publish for students.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">9. Responsible Use of Technology and Human Oversight</h2>
+          <p class="mt-2">
+            To deliver timely, well-structured career guides across dozens of central and state boards, our editorial workflow may utilize modern digital research, translation, and formatting software alongside manual review. However, technology never replaces editorial accountability: every published guide is reviewed for alignment with primary official documents, verified dates, clear formatting, and reader usefulness before going live.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">10. Contact the Editorial Desk</h2>
+          <p class="mt-2">
+            If you have feedback on our reporting standards, want to submit an official corrigendum or updated notification link, or need to flag a factual correction on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>, reach out to our editorial team:
+          </p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Website:</strong>{' '}
+              <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+            </li>
+            <li>
+              <strong>Contact Page:</strong>{' '}
+              <a href="/contact" class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}/contact</a>
+            </li>
+            <li>
+              <strong>Editorial &amp; Corrections Email:</strong>{' '}
+              <a href={`mailto:${SITE_CONFIG.email}`} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.email}</a>
+            </li>
+          </ul>
         </section>
       </div>
     </div>
