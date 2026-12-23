@@ -4,35 +4,162 @@ import { SITE_CONFIG } from '@/config/site';
 ---
 
 <BaseLayout
-  title="Terms of Use"
-  description={`Terms of Use governing access to ${SITE_CONFIG.name}'s editorial guides and free student utilities.`}
+  title="Terms and Conditions"
+  description={`Terms and Conditions governing the use of ${SITE_CONFIG.name} (${SITE_CONFIG.url}), including editorial independence, intellectual property, Student Tools, and Indian governing law.`}
   canonicalPath="/terms"
 >
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
-      <h1 class="text-3xl font-extrabold text-slate-900">Terms of Use</h1>
-      <p class="mt-2 text-sm text-slate-500">Last Updated: December 13, 2026</p>
+      <h1 class="text-3xl font-extrabold text-slate-900">Terms and Conditions</h1>
+      <div class="mt-3 space-y-1 text-sm text-slate-600">
+        <p><strong class="font-semibold text-slate-800">Effective Date:</strong> December 23, 2026</p>
+        <p><strong class="font-semibold text-slate-800">Last Updated:</strong> December 23, 2026</p>
+        <p>
+          <strong class="font-semibold text-slate-800">Website:</strong>{' '}
+          <a href={SITE_CONFIG.url} class="font-medium text-blue-700 underline">{SITE_CONFIG.url}</a>
+        </p>
+        <p>
+          <strong class="font-semibold text-slate-800">Brand Name:</strong> {SITE_CONFIG.name}{' '}
+          (<em>A Career Guide for the Deserving</em>)
+        </p>
+      </div>
 
-      <div class="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+      <div class="mt-6 space-y-7 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          Welcome to <strong>{SITE_CONFIG.name}</strong> (<code>{SITE_CONFIG.url}</code>). These Terms and Conditions ("Terms") govern your access to and use of our website, articles, recruitment guides, and interactive utilities. By visiting, browsing, or using any part of <code>{SITE_CONFIG.url}</code>, you confirm that you have read, understood, and agreed to be bound by these Terms, together with our <a href="/privacy-policy" class="font-medium text-blue-700 underline">Privacy Policy</a> and <a href="/disclaimer" class="font-medium text-blue-700 underline">Disclaimer</a>. If you do not agree with any provision stated here, please discontinue using the website immediately.
+        </p>
+
         <section>
-          <h2 class="text-xl font-bold text-slate-900">1. Acceptance of Terms</h2>
+          <h2 class="text-xl font-bold text-slate-900">1. Nature and Scope of Services</h2>
           <p class="mt-2">
-            By accessing {SITE_CONFIG.name} ({SITE_CONFIG.url}), you agree to comply with these Terms of Use and all applicable laws. If you do not agree, please discontinue use of the site.
+            {SITE_CONFIG.name} operates as a free, open-access career information and guidance platform serving students, graduates, and job seekers across India. Our published content spans multiple informational categories, including <strong>Latest Jobs</strong>, <strong>Govt Jobs</strong>, <strong>Private Jobs</strong>, <strong>Internships</strong>, <strong>Exam Guides</strong>, <strong>Results &amp; Admit Cards</strong>, and browser-based <strong>Student Tools</strong>.
+          </p>
+          <p class="mt-2">
+            All guides, tables, checklists, and utilities on <code>{SITE_CONFIG.url}</code> are provided strictly for general informational and personal reference purposes. {SITE_CONFIG.name} does not conduct recruitment examinations, collect job applications, process examination fees, issue admit cards, or make hiring decisions for any organization.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">2. Intellectual Property</h2>
+          <h2 class="text-xl font-bold text-slate-900">2. Independent Status (Not a Government Portal or Employer)</h2>
           <p class="mt-2">
-            All original editorial analyses, cycle-over-cycle comparisons, preparation guides, and tool interfaces on {SITE_CONFIG.name} are protected by copyright. You may link to our pages and use our student utilities for personal, non-commercial exam preparation. Automated scraping, bulk republishing, or mirror cloning of our editorial content without written permission is prohibited.
+            {SITE_CONFIG.name} (<code>{SITE_CONFIG.url}</code>) is an independent, privately managed publishing website. We are <strong>not</strong> affiliated with, authorized by, sponsored by, or endorsed by the Government of India, any State Government, Union Territory, Ministry, Public Sector Undertaking (PSU), recruitment commission, police board, judicial court, educational authority, or private-sector employer referenced on this website.
+          </p>
+          <p class="mt-2">
+            Similarly, we are not a placement consultancy or recruitment agency. We never charge visitors money for job alerts, exam registration assistance, interview scheduling, or guaranteed selection.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">3. Limitation of Liability</h2>
+          <h2 class="text-xl font-bold text-slate-900">3. Permitted Use and Prohibited Conduct</h2>
           <p class="mt-2">
-            {SITE_CONFIG.name} provides guidance and browser utilities on an "as-is" basis. We do not guarantee exam selection, portal uptime, or eligibility outcomes. Always confirm final eligibility criteria on the official conducting body's portal.
+            You are granted a limited, revocable, non-exclusive, and non-transferable license to access and read content on <code>{SITE_CONFIG.url}</code> solely for personal, non-commercial educational and career-research purposes. While using the website, you agree <strong>not</strong> to:
           </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Unauthorized Copying or Scraping:</strong> Reproduce, republish, mirror, frame, resell, or systematically scrape articles, custom comparison tables, hero graphics, metadata, or tool code using bots, crawlers, or automated extraction scripts without prior written consent from {SITE_CONFIG.name}.
+            </li>
+            <li>
+              <strong>Technical Interference:</strong> Attempt to probe, scan, disrupt, overload, or bypass server security, hosting infrastructure, or website functionality, or introduce viruses, trojans, or malicious scripts.
+            </li>
+            <li>
+              <strong>Interference With Future Monetization:</strong> Tamper with page layouts, scripts, or third-party advertising delivery (if advertising networks are enabled in the future).
+            </li>
+            <li>
+              <strong>Misrepresentation and Impersonation:</strong> Impersonate {SITE_CONFIG.name}, its editorial staff, or any government or private recruiting authority, or falsely claim official affiliation using our name or branding.
+            </li>
+            <li>
+              <strong>Abusive Communications:</strong> Send spam, fraudulent job offers, defamatory remarks, unlawful material, or automated bulk messages through our <a href="/contact" class="font-medium text-blue-700 underline">Contact page</a> or support email.
+            </li>
+          </ul>
+          <p class="mt-2">
+            We reserve the right to restrict, block, or terminate access for any IP address or user found violating these rules.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">4. Intellectual Property Rights</h2>
+          <p class="mt-2">
+            Unless explicitly stated otherwise, all original written content published on <code>{SITE_CONFIG.url}</code>—including recruitment breakdowns, structured eligibility and salary tables, exam preparation strategies, website layout, custom hero banners, brand logos, favicons, and custom Student Tools—is the intellectual property of {SITE_CONFIG.name} and is protected under applicable Indian copyright and trademark laws.
+          </p>
+          <p class="mt-2">
+            Brief non-commercial excerpts may be shared with clear attribution and a direct link back to the original page on <code>{SITE_CONFIG.url}</code>. All official government notices, PDFs, statutory seals, department names, examination titles, and third-party corporate logos referenced or linked in our articles remain the exclusive property of their respective owners and are cited solely for accurate informational reporting.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">5. Accuracy of Information and Mandatory Official Verification</h2>
+          <p class="mt-2">
+            Our editorial desk strives to verify recruitment notifications, vacancy counts, category rosters, age limits, fee structures, and deadlines directly from primary official sources before publishing. However, recruiting authorities frequently issue corrigenda, addenda, reservation revisions, date extensions, or cancellation notices without prior warning.
+          </p>
+          <p class="mt-2">
+            Accordingly, {SITE_CONFIG.name} makes no guarantee that every detail on the site is free from typographical errors, omissions, or sudden changes made after our <strong>Last Verified</strong> timestamp. Before applying for any job, internship, or examination—or paying any non-refundable fee—you are solely responsible for reading and confirming every requirement directly on the official notification PDF and authorized application portal.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">6. Use of Interactive Student Tools</h2>
+          <p class="mt-2">
+            {SITE_CONFIG.name} offers free online <strong>Student Tools</strong>—such as our <a href="/tools/age-calculator" class="font-medium text-blue-700 underline">Government Exam Age Eligibility Calculator</a> and <a href="/tools/photo-resizer" class="font-medium text-blue-700 underline">Exam Photo &amp; Signature Resizer Tool</a>—to help applicants prepare application inputs more easily. These tools are provided purely as convenience aids.
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Calculations and resized files depend entirely on the accuracy of the dates, cutoffs, and parameters you enter.</li>
+            <li>Recruiting portals may enforce specific DPI, background, date-stamp, or file-validation rules that supersede generic formatting outputs.</li>
+            <li>You remain responsible for inspecting every calculated figure and resized image against the official portal's preview screen before final submission.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">7. Third-Party Links and Future Advertising</h2>
+          <p class="mt-2">
+            Articles on <code>{SITE_CONFIG.url}</code> contain outbound links to external websites, including <code>.gov.in</code>, <code>.nic.in</code>, <code>.dcourts.gov.in</code>, PSU portals, corporate career pages, and educational resources. These links are provided strictly for reader convenience. {SITE_CONFIG.name} does not control, endorse, or assume responsibility for the availability, accuracy, security, payment gateways, or privacy practices of any external website.
+          </p>
+          <p class="mt-2">
+            As of the Effective Date above, {SITE_CONFIG.name} does <strong>not</strong> display third-party advertisements. If third-party advertising networks (such as Google AdSense) are introduced in the future, any interactions, clicks, or transactions between you and third-party advertisers occur solely between you and those advertisers, and {SITE_CONFIG.name} bears no liability for third-party products, courses, or services advertised.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">8. Disclaimer of Warranties and Limitation of Liability</h2>
+          <p class="mt-2">
+            <code>{SITE_CONFIG.url}</code> and all content and tools hosted on it are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, or uninterrupted server uptime.
+          </p>
+          <p class="mt-2">
+            To the fullest extent permitted under Indian law, {SITE_CONFIG.name} and its editorial operators shall not be liable for any direct, indirect, incidental, special, or consequential damages arising out of or connected to your use of—or inability to use—this website. This includes, without limitation, missed registration deadlines, rejected application forms, failed online fee payments, portal server outages, cancelled or modified recruitments, loss of data, or adverse hiring or examination outcomes.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">9. Indemnification</h2>
+          <p class="mt-2">
+            You agree to indemnify, defend, and hold harmless {SITE_CONFIG.name} and its operators from and against any claims, liabilities, damages, losses, or reasonable legal expenses arising out of your misuse of <code>{SITE_CONFIG.url}</code>, your violation of these Terms, or your infringement of any intellectual property or third-party rights.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">10. Severability, Modifications, and Governing Law</h2>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Severability:</strong> If any clause of these Terms is held invalid or unenforceable by a competent court, the remaining provisions shall continue in full force and effect.
+            </li>
+            <li>
+              <strong>Updates to Terms:</strong> {SITE_CONFIG.name} may revise these Terms at any time to reflect new site sections, tools, legal requirements, or monetization updates. Changes take effect once published on this page with an updated <strong>Last Updated</strong> date. Continued use of the website constitutes acceptance of the revised Terms.
+            </li>
+            <li>
+              <strong>Governing Law and Jurisdiction:</strong> These Terms are governed by and construed in accordance with the laws of <strong>India</strong>, without regard to conflict-of-law principles. Any legal dispute arising out of your use of <code>{SITE_CONFIG.url}</code> shall be subject to the exclusive jurisdiction of the competent courts in India.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">11. Contact Information</h2>
+          <p class="mt-2">
+            For questions regarding these Terms and Conditions, copyright inquiries, or correction requests, please contact us through our official Contact page or email:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li><strong>Website:</strong> <a href={SITE_CONFIG.url} class="font-medium text-blue-700 underline">{SITE_CONFIG.url}</a></li>
+            <li><strong>Contact Page:</strong> <a href="/contact" class="font-medium text-blue-700 underline">{SITE_CONFIG.url}/contact</a></li>
+            <li><strong>Email:</strong> <a href={`mailto:${SITE_CONFIG.email}`} class="font-medium text-blue-700 underline">{SITE_CONFIG.email}</a></li>
+          </ul>
         </section>
       </div>
     </div>
