@@ -25,7 +25,7 @@ const jobs = defineCollection({
       title: z.string().min(15).max(140),
       seoTitle: z.string().min(15).max(140).optional(),
       shortTitle: z.string().min(5).max(80),
-      metaDescription: z.string().min(80).max(230),
+      metaDescription: z.string().min(80).max(250),
       heroImage: image().optional(),
       heroImageAlt: z.string().min(10).optional(),
       editorialHeading: z.string().min(10).optional(),

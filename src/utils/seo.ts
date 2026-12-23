@@ -34,6 +34,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'upprpb.in',
   'mahatransco.in',
   'cbri.res.in',
+  'rcfltd.com',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
