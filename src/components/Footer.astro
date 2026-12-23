@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import siteLogo from '@/assets/images/sakarijobs-logo.png';
 import { FOOTER_TRUST_LINKS, NAV_LINKS, SITE_CONFIG } from '@/config/site';
 ---
 
@@ -6,8 +8,18 @@ import { FOOTER_TRUST_LINKS, NAV_LINKS, SITE_CONFIG } from '@/config/site';
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="grid gap-8 md:grid-cols-4">
       <div class="md:col-span-2">
-        <a href="/" class="text-lg font-bold tracking-tight text-slate-900">
-          {SITE_CONFIG.name}
+        <a href="/" class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900">
+          <Image
+            src={siteLogo}
+            alt={`${SITE_CONFIG.name} Logo`}
+            width={36}
+            height={36}
+            format="webp"
+            quality={90}
+            loading="lazy"
+            class="h-9 w-9 shrink-0 object-contain"
+          />
+          <span>{SITE_CONFIG.name}</span>
         </a>
         <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
           {SITE_CONFIG.mission}
