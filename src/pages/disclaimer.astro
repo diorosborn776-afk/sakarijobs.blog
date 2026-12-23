@@ -4,38 +4,155 @@ import { SITE_CONFIG } from '@/config/site';
 ---
 
 <BaseLayout
-  title="Disclaimer & Non-Affiliation Notice"
-  description={`Official disclaimer for ${SITE_CONFIG.name} stating non-affiliation with Indian government bodies and verification guidelines.`}
+  title={`Disclaimer — ${SITE_CONFIG.name}`}
+  description={`Read the official Disclaimer for ${SITE_CONFIG.name} covering our independent non-government status, mandatory official verification, salary estimates, Student Tools, anti-fraud warnings, and liability limits.`}
   canonicalPath="/disclaimer"
 >
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
       <h1 class="text-3xl font-extrabold text-slate-900">Disclaimer</h1>
 
-      <div class="mt-6 space-y-5 text-sm leading-relaxed text-slate-700 sm:text-base">
-        <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
-          <strong>Strict Government Non-Affiliation:</strong> {SITE_CONFIG.nonAffiliationNotice}
-        </div>
+      <div class="mt-3 space-y-1 text-sm text-slate-600">
+        <p><strong class="text-slate-900">Effective Date:</strong> December 23, 2026</p>
+        <p><strong class="text-slate-900">Last Updated:</strong> December 23, 2026</p>
+        <p>
+          <strong class="text-slate-900">Website:</strong>{' '}
+          <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+        </p>
+        <p><strong class="text-slate-900">Brand Name:</strong> {SITE_CONFIG.name} (<em>A Career Guide for the Deserving</em>)</p>
+      </div>
+
+      <div class="mt-6 space-y-7 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          The information published on <strong>{SITE_CONFIG.name}</strong> (<a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>)—across <strong>Latest Jobs</strong>, <strong>Govt Jobs</strong>, <strong>Private Jobs</strong>, <strong>Internships</strong>, <strong>Exam Guides</strong>, <strong>Results &amp; Admit Cards</strong>, and <strong>Student Tools</strong>—is provided in good faith strictly for general informational and educational purposes. By reading, browsing, or relying upon any content on this website, you acknowledge and agree to the terms of this Disclaimer.
+        </p>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">Informational Purpose Only</h2>
+          <h2 class="text-xl font-bold text-slate-900">1. Independent Non-Government and Non-Employer Status</h2>
           <p class="mt-2">
-            All recruitment summaries, eligibility analyses, cutoff comparisons, and preparation guides published on {SITE_CONFIG.name} are provided strictly for informational and educational guidance. While our editorial team verifies every entry against official <code>.gov.in</code> and <code>.nic.in</code> notifications, official recruitment boards may issue corrigenda, date extensions, or revised vacancy tables at any time.
+            {SITE_CONFIG.name} (<a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>) is an independent, privately operated career information website. We are <strong>not</strong> a government website, statutory authority, public recruitment commission, employment exchange, or hiring organization.
+          </p>
+          <p class="mt-3">
+            {SITE_CONFIG.name} is not affiliated with, authorized by, sponsored by, associated with, or endorsed by:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>The Government of India, any State Government, or any Union Territory Administration;</li>
+            <li>Any Union or State Ministry, Public Sector Undertaking (PSU), or autonomous body;</li>
+            <li>Recruiting boards and commissions such as UPSC, SSC, Railway Recruitment Boards (RRBs), state staff selection commissions, police recruitment boards, judicial or district courts, defence/paramilitary forces, or banking bodies;</li>
+            <li>Any private-sector corporation, startup, or organization whose job openings or internships are covered on our platform.</li>
+          </ul>
+          <p class="mt-3">
+            All official department names, notification numbers, examination titles, and organizational trademarks mentioned on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a> belong solely to their respective authorities and are referenced strictly for factual reporting and identification.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">Mandatory Official Verification</h2>
+          <h2 class="text-xl font-bold text-slate-900">2. Informational Purpose and Mandatory Official Verification</h2>
           <p class="mt-2">
-            Candidates must always read the complete official notification PDF and verify instructions on the respective conducting body's official website before paying application fees or submitting personal documents. {SITE_CONFIG.name} is not responsible for any application rejection, missed deadline, or typographical discrepancy arising from reliance on summary tables without consulting the official notice.
+            Our editorial desk works carefully to summarize primary recruitment notices, eligibility standards, category-wise vacancy rosters, examination patterns, and application timelines into clear, readable guides. However, recruitment processes in both the public and private sectors change frequently. Recruiting authorities may publish addenda, corrigenda, revised reservation splits, syllabus updates, deadline extensions, fee revisions, exam postponements, or cancellation notices at any time without prior notice.
+          </p>
+          <p class="mt-3">
+            Because of these ongoing changes and the inherent possibility of human transcription or formatting errors, {SITE_CONFIG.name} makes no representation or warranty—express or implied—regarding the absolute completeness, real-time accuracy, or suitability of any article published here.
+          </p>
+          <p class="mt-3">
+            <strong>Mandatory Reader Action:</strong> Before registering for any examination, submitting an online or offline application form, travelling to an examination or submission venue, or paying any non-refundable application fee, you must independently download and verify every condition directly from the official notification PDF and the authorized recruiting portal (such as <code>.gov.in</code>, <code>.nic.in</code>, <code>.dcourts.gov.in</code>, official PSU domains, or verified company career portals). In every instance of conflict or ambiguity, the official advertisement and official portal instructions shall take absolute precedence.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">External Links</h2>
+          <h2 class="text-xl font-bold text-slate-900">3. Pre-Notification, Upcoming, and Tentative Recruitment Coverage</h2>
           <p class="mt-2">
-            External links in our "Verified Official Links" sections point to official government and statutory portals for user convenience. We do not control the availability, uptime, or content of external government websites.
+            From time to time, {SITE_CONFIG.name} publishes informational updates about announced recruitment drives, cabinet approvals, departmental roster clearances, or upcoming vacancies where a formal advertisement has not yet been released. Such updates are clearly distinguished from active application windows and rely on publicly available orders, press releases, or official statements at the time of writing.
           </p>
+          <p class="mt-3">
+            Readers should treat projected vacancy figures, tentative timelines, and anticipated eligibility criteria for upcoming drives as strictly provisional until the concerned board or employer releases the final official notification.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">4. Illustrative Salary, Allowance, and Preparation Information</h2>
+          <p class="mt-2">
+            Many recruitment guides on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a> include estimated monthly gross or in-hand salary tables—incorporating entry-cell basic pay, prevailing Dearness Allowance (DA/VDA) rates, House Rent Allowance (HRA) city slabs, perks, and approximate statutory deductions (such as NPS, PF, or professional tax).
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>All salary calculations are illustrative estimates only meant to help candidates understand general pay structures.</li>
+            <li>Actual monthly take-home pay varies based on exact posting city/tier, departmental allowances, official quarter allotment, tax regime, pay-commission revisions, and appointment terms.</li>
+            <li>Similarly, preparation guides, cutoff expectations, and study strategies reflect general editorial guidance and do not represent official syllabus interpretations or guaranteed qualifying scores.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">5. Interactive Student Tools and Utilities</h2>
+          <p class="mt-2">
+            {SITE_CONFIG.name} offers free browser-based <strong>Student Tools</strong>, including our{' '}
+            <a href="/tools/age-calculator" class="text-blue-700 underline hover:text-blue-800">Government Exam Age Eligibility Calculator</a>{' '}
+            and{' '}
+            <a href="/tools/photo-resizer" class="text-blue-700 underline hover:text-blue-800">Exam Photo &amp; Signature Resizer Tool</a>, designed to help applicants check cutoff dates and format uploads quickly.
+          </p>
+          <p class="mt-3">These utilities are provided solely as general convenience aids:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Output accuracy depends entirely on the dates, cutoffs, relaxation rules, and file inputs entered by the user.</li>
+            <li>Individual recruitment portals frequently enforce strict proprietary validation criteria—such as exact DPI, aspect ratio, white-background checks, printed photograph dates, or live webcam capture—that may differ from standard file resizing.</li>
+            <li>Candidates must verify all age calculations against the official advertisement and visually inspect every uploaded photo, signature, or PDF on the recruiting portal's preview screen before final submission.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">6. External Links and Third-Party Websites</h2>
+          <p class="mt-2">
+            For reader convenience, articles on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a> link directly to external official websites, downloadable government PDFs, career portals, and informational video resources. Once you click an external link and leave our domain, {SITE_CONFIG.name} has no control over the content, uptime, server stability, security practices, payment gateways, or privacy policies of those third-party websites.
+          </p>
+          <p class="mt-3">
+            The inclusion of any external link does not imply endorsement, partnership, or ongoing verification of changes made on the destination site after publication.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">7. Anti-Fraud Warning and No Guarantee of Employment</h2>
+          <p class="mt-2">{SITE_CONFIG.name} operates exclusively as a free informational publication:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>We never charge fees for job alerts, exam news, application assistance, interview calls, or selection.</li>
+            <li>We do not accept applications on behalf of any government department or private company, and we do not guarantee shortlisting, interview calls, or final employment.</li>
+            <li>Readers are strongly cautioned against touts, middlemen, fake WhatsApp/Telegram groups, or unauthorized agencies demanding money in exchange for guaranteed selection or falsely using the {SITE_CONFIG.name} name. Report suspected recruitment fraud immediately to the concerned recruitment board or local law enforcement authorities.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">8. Advertising, Sponsorship, and Affiliate Disclosure</h2>
+          <p class="mt-2">
+            <strong>Current Status:</strong> As of December 23, 2026, {SITE_CONFIG.name} does not currently run Google AdSense ads, sponsored job placements, or third-party display advertisements on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>.
+          </p>
+          <p class="mt-3">
+            If display advertising networks (such as Google AdSense) or affiliate links are introduced in the future to support hosting and editorial operations, any third-party ads or sponsored links will be clearly distinguished from editorial content. {SITE_CONFIG.name} does not endorse and is not responsible for the claims, pricing, quality, or policies of third-party products, coaching services, or external advertisers.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">9. Limitation of Liability</h2>
+          <p class="mt-2">
+            Any action you take upon the information or tools found on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a> is strictly at your own risk. To the fullest extent permitted by applicable Indian law, {SITE_CONFIG.name} and its editorial operators shall not be liable for any direct, indirect, incidental, or consequential losses or damages—including missed deadlines, application rejections, non-refundable fee losses, incorrect document uploads, portal downtime, cancelled drives, or hiring outcomes—arising from reliance on material published on this website.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">10. Reporting Errors and Contact Information</h2>
+          <p class="mt-2">
+            We value accuracy and promptly review reader feedback. If you notice an outdated application deadline, revised addendum, broken official link, or factual discrepancy anywhere on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>, please alert our editorial desk:
+          </p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Website:</strong>{' '}
+              <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+            </li>
+            <li>
+              <strong>Contact Page:</strong>{' '}
+              <a href="/contact" class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}/contact</a>
+            </li>
+            <li>
+              <strong>Email:</strong>{' '}
+              <a href={`mailto:${SITE_CONFIG.email}`} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.email}</a>
+            </li>
+          </ul>
         </section>
       </div>
     </div>
