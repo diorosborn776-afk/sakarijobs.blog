@@ -4,9 +4,10 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   job: CollectionEntry<'jobs'>;
+  eager?: boolean;
 }
 
-const { job } = Astro.props;
+const { job, eager = false } = Astro.props;
 const { data, id } = job;
 ---
 
@@ -18,11 +19,12 @@ const { data, id } = job;
           <Image
             src={data.heroImage}
             alt={data.heroImageAlt ?? data.title}
-            width={640}
-            height={360}
+            width={480}
+            height={270}
             format="webp"
-            quality={82}
-            loading="lazy"
+            quality={72}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : 'auto'}
             decoding="async"
             class="aspect-video w-full object-cover transition duration-300 hover:scale-[1.02]"
           />
