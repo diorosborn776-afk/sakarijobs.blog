@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   name: 'SakariJobs',
   tagline: 'Verified Government Exam & Recruitment Guidance',
-  domain: 'sakarijobs.blog',
-  url: 'https://sakarijobs.blog',
+  domain: 'www.sakarijobs.blog',
+  url: 'https://www.sakarijobs.blog',
   email: 'editorial@sakarijobs.blog',
   grievanceEmail: 'compliance@sakarijobs.blog',
   language: 'en-IN',

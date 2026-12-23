@@ -5,83 +5,199 @@ import { SITE_CONFIG } from '@/config/site';
 
 <BaseLayout
   title="Privacy Policy"
-  description={`Privacy Policy for ${SITE_CONFIG.name}, covering Google AdSense cookies, third-party ad serving, Consent Mode v2, and client-side student utilities.`}
+  description={`Privacy Policy for ${SITE_CONFIG.name} (${SITE_CONFIG.url}), explaining data collection, technical logs, Student Tools, cookies, future advertising disclosures, and DPDP Act rights.`}
   canonicalPath="/privacy-policy"
 >
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
       <h1 class="text-3xl font-extrabold text-slate-900">Privacy Policy</h1>
-      <p class="mt-2 text-sm text-slate-500">Effective Date: December 13, 2026</p>
+      <div class="mt-3 space-y-1 text-sm text-slate-600">
+        <p><strong class="font-semibold text-slate-800">Effective Date:</strong> December 23, 2026</p>
+        <p><strong class="font-semibold text-slate-800">Last Updated:</strong> December 23, 2026</p>
+        <p>
+          <strong class="font-semibold text-slate-800">Website:</strong>{' '}
+          <a href={SITE_CONFIG.url} class="font-medium text-blue-700 underline">{SITE_CONFIG.url}</a>
+        </p>
+        <p>
+          <strong class="font-semibold text-slate-800">Brand Name:</strong> {SITE_CONFIG.name}{' '}
+          (<em>A Career Guide for the Deserving</em>)
+        </p>
+      </div>
 
-      <div class="mt-6 space-y-6 text-sm leading-relaxed text-slate-700 sm:text-base">
+      <div class="mt-6 space-y-7 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          Welcome to <strong>{SITE_CONFIG.name}</strong> (<code>{SITE_CONFIG.url}</code>). Your privacy matters to us. This Privacy Policy explains how {SITE_CONFIG.name} collects, uses, processes, stores, and protects information when you visit our website and use our informational sections—including <strong>Latest Jobs</strong>, <strong>Govt Jobs</strong>, <strong>Private Jobs</strong>, <strong>Internships</strong>, <strong>Exam Guides</strong>, <strong>Results &amp; Admit Cards</strong>, and interactive <strong>Student Tools</strong>.
+        </p>
+        <p>
+          By accessing or browsing <code>{SITE_CONFIG.url}</code>, you acknowledge that you have read and understood this Privacy Policy. If you do not agree with the practices described here, please discontinue using the website.
+        </p>
+
         <section>
-          <h2 class="text-xl font-bold text-slate-900">1. Overview &amp; Zero-Upload Tools</h2>
+          <h2 class="text-xl font-bold text-slate-900">1. Information We Collect</h2>
           <p class="mt-2">
-            {SITE_CONFIG.name} ({SITE_CONFIG.url}) respects your privacy. Our interactive utilities—including the Age Eligibility Calculator and the Photo &amp; Signature Resizer—execute entirely inside your web browser. Photographs, signatures, and dates of birth entered into these tools are never transmitted to or stored on our servers.
+            {SITE_CONFIG.name} is designed as an open, free-to-read informational portal. You do <strong>not</strong> need to create a user account, submit recruitment application forms, or make payments on our website to read articles or use our guides. Depending on how you interact with the site, information falls into three limited categories:
+          </p>
+
+          <h3 class="mt-4 text-base font-bold text-slate-900">A. Information You Voluntarily Provide</h3>
+          <p class="mt-1.5">
+            If you contact our editorial team through our <a href="/contact" class="font-medium text-blue-700 underline">Contact page</a> or official support email—for example, to report an outdated notification deadline, flag a broken link, or ask a general question—we collect only the information you choose to share, such as:
+          </p>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li>Your name or display name</li>
+            <li>Your email address</li>
+            <li>The subject and contents of your message or feedback</li>
+          </ul>
+          <p class="mt-2">
+            We do not ask you to send official recruitment documents, financial account numbers, passwords, or confidential government identity records via our Contact form.
+          </p>
+
+          <h3 class="mt-4 text-base font-bold text-slate-900">B. Automatically Collected Technical and Log Information</h3>
+          <p class="mt-1.5">
+            Like standard websites, our web hosting and infrastructure providers automatically record limited technical log files when your browser loads pages on <code>{SITE_CONFIG.url}</code>. These logs may include:
+          </p>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li>Internet Protocol (IP) address and approximate geographic region (city/state/country level)</li>
+            <li>Browser type, browser version, and preferred language</li>
+            <li>Device category (mobile, tablet, desktop) and operating system</li>
+            <li>Referring and exit URLs, pages visited, date/time stamps, and page load metrics</li>
+          </ul>
+          <p class="mt-2">
+            This technical information is non-personal in nature and is used strictly to monitor uptime, protect against automated abuse, optimize mobile speed, and analyze broad site performance.
+          </p>
+
+          <h3 class="mt-4 text-base font-bold text-slate-900">C. Information Handled by Interactive Student Tools</h3>
+          <p class="mt-1.5">
+            {SITE_CONFIG.name} provides utility features under <strong>Student Tools</strong>, such as our <a href="/tools/age-calculator" class="font-medium text-blue-700 underline">Government Exam Age Eligibility Calculator</a> and <a href="/tools/photo-resizer" class="font-medium text-blue-700 underline">Exam Photo &amp; Signature Resizer Tool</a>. Any dates, dimensions, or image files you enter or select inside these tools are processed solely to generate your requested calculation or resized file output. We do not permanently store, index, or distribute user-uploaded images or tool inputs on public servers. As a standard safety habit, we advise visitors not to upload sensitive identification documents, financial records, or confidential personal files into any online utility.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
+          <h2 class="text-xl font-bold text-slate-900">2. How We Use Collected Information</h2>
           <p class="mt-2">
-            We partner with Google AdSense to display advertisements that keep our editorial guides and student utilities free. When advertising is active:
+            We use the limited information described above exclusively for legitimate operational and editorial purposes:
           </p>
           <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li><strong>Delivering and Improving Content:</strong> Maintaining a fast, mobile-friendly reading experience across Govt Jobs, Private Jobs, Internships, Exam Guides, and Results &amp; Admit Cards.</li>
+            <li><strong>Responding to Readers:</strong> Answering questions, reviewing reader-submitted correction notices, and updating articles when official authorities issue addenda or date extensions.</li>
+            <li><strong>Security and Abuse Prevention:</strong> Detecting spam submissions, automated scraping, denial-of-service attempts, malware, or unauthorized access to our servers.</li>
+            <li><strong>Performance Diagnostics:</strong> Identifying broken links, slow pages, or layout issues across different screen sizes and browsers.</li>
+          </ul>
+          <p class="mt-2">
+            <strong>No Sale of Personal Data:</strong> {SITE_CONFIG.name} does <strong>not</strong> sell, rent, trade, or lease your personal contact details to third-party data brokers, coaching institutes, or marketing lists.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">3. Cookies and Analytics Technologies</h2>
+          <p class="mt-2">
+            Cookies are small text files placed on your device by your web browser to help websites operate smoothly. {SITE_CONFIG.name} uses essential cookies and similar browser storage technologies where needed to support core navigation, remember basic display preferences, and safeguard website stability.
+          </p>
+          <p class="mt-2">
+            If we use privacy-focused or standard web analytics tools (such as Google Analytics or server-level traffic metrics), those tools may place cookies or read anonymized aggregate signals to help us understand which job notifications and exam guides are most helpful to students.
+          </p>
+          <p class="mt-2">
+            You remain in full control of cookies through your browser settings. Most modern browsers (Chrome, Safari, Firefox, Edge) allow you to view, block, or delete stored cookies at any time. Disabling essential cookies may affect how certain interactive tools or display preferences behave.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">4. Advertising Status and Future Third-Party Ad Networks</h2>
+          <p class="mt-2">
+            <strong>Current Status:</strong> As of the Effective Date above (<strong>December 23, 2026</strong>), {SITE_CONFIG.name} does <strong>not</strong> currently serve Google AdSense or third-party display advertisements on <code>{SITE_CONFIG.url}</code>.
+          </p>
+          <p class="mt-2">
+            <strong>Future Advertising Disclosure:</strong> To keep all recruitment guides, notifications, and Student Tools completely free for students, {SITE_CONFIG.name} may introduce third-party display advertising—including <strong>Google AdSense</strong>—in the future. If third-party advertising networks are enabled on this site:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Third-party vendors, including Google, may use cookies to serve advertisements based on a visitor's prior visits to <code>{SITE_CONFIG.url}</code> or other websites across the internet.</li>
+            <li>Google's use of advertising cookies enables it and its partners to serve personalized ads based on browsing activity.</li>
             <li>
-              Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.
+              Visitors can learn how Google uses information from sites that use its services at{' '}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-700 underline">
+                policies.google.com/technologies/partner-sites
+              </a>.
             </li>
             <li>
-              Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to {SITE_CONFIG.name} and/or other sites on the Internet.
-            </li>
-            <li>
-              We implement <strong>Google Consent Mode v2</strong>. Non-essential advertising storage (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) remains denied by default until you explicitly grant consent via our cookie notice.
+              Visitors can manage ad personalization or opt out of personalized Google advertising at any time via{' '}
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-700 underline">
+                Google Ads Settings
+              </a>{' '}
+              or{' '}
+              <a href="https://myadcenter.google.com" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-700 underline">
+                My Ad Center
+              </a>, and can review broader third-party ad opt-out controls at{' '}
+              <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-700 underline">
+                www.aboutads.info
+              </a>.
             </li>
           </ul>
-        </section>
-
-        <section>
-          <h2 class="text-xl font-bold text-slate-900">3. Opting Out of Personalized Advertising</h2>
           <p class="mt-2">
-            You may opt out of personalized advertising at any time by visiting Google's{' '}
-            <a
-              href="https://adssettings.google.com/"
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              class="font-semibold text-blue-700 underline"
-            >
-              Ads Settings
-            </a>{' '}
-            or by visiting{' '}
-            <a
-              href="https://www.aboutads.info/choices/"
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              class="font-semibold text-blue-700 underline"
-            >
-              www.aboutads.info/choices
-            </a>{' '}
-            to opt out of third-party vendor cookies for personalized ads. You may also choose "Essential Only" in our Consent Banner or clear site storage in your browser settings.
+            When display advertising is activated on {SITE_CONFIG.name}, we will update this Privacy Policy and its <strong>Last Updated</strong> date accordingly.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">4. Server Logs &amp; Contact Data</h2>
+          <h2 class="text-xl font-bold text-slate-900">5. Third-Party Websites and Official Recruitment Portals</h2>
           <p class="mt-2">
-            Like standard web servers, our hosting infrastructure may temporarily record anonymized technical metadata (such as HTTP status codes and user-agent strings) for security and uptime monitoring. If you email us at{' '}
-            <a href={`mailto:${SITE_CONFIG.email}`} class="font-semibold text-blue-700 underline">
-              {SITE_CONFIG.email}
-            </a>, your email address is used solely to respond to your inquiry.
+            Our articles routinely contain outbound links to external websites so readers can verify notifications and apply directly at the source. These include official Government of India portals (<code>.gov.in</code>, <code>.nic.in</code>), state commissions, district court portals (<code>.dcourts.gov.in</code>), public-sector undertakings (PSUs), banking portals, and private-sector corporate career pages.
+          </p>
+          <p class="mt-2">
+            Once you leave <code>{SITE_CONFIG.url}</code> via an external link, this Privacy Policy no longer applies. {SITE_CONFIG.name} has no control over the content, uptime, payment gateways, or data-collection practices of external websites. Always read the privacy notice and official instructions on the destination portal before submitting personal details, certificates, or examination fees.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-slate-900">5. Contact for Privacy Inquiries</h2>
+          <h2 class="text-xl font-bold text-slate-900">6. Data Retention and Security</h2>
           <p class="mt-2">
-            For data access, deletion, or privacy questions, contact our compliance desk at{' '}
-            <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} class="font-semibold text-blue-700 underline">
-              {SITE_CONFIG.grievanceEmail}
-            </a>.
+            We retain contact messages and email correspondence only for as long as reasonably necessary to respond to your inquiry, verify editorial corrections, or comply with applicable legal obligations. Server log files rotate periodically according to standard hosting retention cycles.
           </p>
+          <p class="mt-2">
+            We implement reasonable administrative and technical safeguards—including <strong>HTTPS (SSL/TLS) encryption</strong> in transit and restricted administrative access—to protect information against unauthorized access, alteration, or disclosure. However, no method of electronic storage or transmission over the internet can guarantee absolute security, and visitors share information online at their own discretion.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">7. Children's Privacy</h2>
+          <p class="mt-2">
+            {SITE_CONFIG.name} publishes career, competitive examination, and employment information intended for students, graduates, and job seekers who meet lawful eligibility criteria for recruitment drives and internships. We do not knowingly collect personal information from children under the age of 13 (or under the applicable age of digital consent under Indian law without verifiable parental consent). If a parent or guardian believes a child has voluntarily submitted personal contact information through our Contact page, please notify us immediately so we can delete those records promptly.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">8. Your Privacy Rights and Indian Data Protection Compliance</h2>
+          <p class="mt-2">
+            Consistent with applicable Indian laws—including the <strong>Information Technology Act, 2000</strong> (and associated rules) and the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>—as well as general international privacy principles, you have the right to:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Request confirmation of whether we hold any personal contact data you voluntarily submitted.</li>
+            <li>Request correction or updating of inaccurate contact details you shared with us.</li>
+            <li>Request deletion/erasure of your email correspondence where retention is no longer legally required.</li>
+            <li>Withdraw consent for future communication at any time.</li>
+            <li>Lodge a privacy-related grievance directly with our editorial and privacy contact.</li>
+          </ul>
+          <p class="mt-2">
+            To exercise any of these rights, write to us via our <a href="/contact" class="font-medium text-blue-700 underline">Contact page</a> with sufficient details for us to locate your prior correspondence.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">9. Changes to This Privacy Policy</h2>
+          <p class="mt-2">
+            {SITE_CONFIG.name} may revise this Privacy Policy periodically to reflect new website features, updated Student Tools, the introduction of advertising partners, or changes in applicable Indian data-protection regulations. Any updates will be published directly on this page with a revised <strong>Last Updated</strong> date at the top. Reviewing this page occasionally keeps you informed about how we protect your privacy.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">10. Contact Us and Grievance Redressal</h2>
+          <p class="mt-2">
+            If you have questions about this Privacy Policy, wish to exercise your data rights, or need to submit a privacy grievance regarding <code>{SITE_CONFIG.url}</code>, please contact us through our official Contact page or email:
+          </p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li><strong>Website:</strong> <a href={SITE_CONFIG.url} class="font-medium text-blue-700 underline">{SITE_CONFIG.url}</a></li>
+            <li><strong>Contact Page:</strong> <a href="/contact" class="font-medium text-blue-700 underline">{SITE_CONFIG.url}/contact</a></li>
+            <li><strong>Privacy &amp; Grievance Email:</strong> <a href={`mailto:${SITE_CONFIG.grievanceEmail}`} class="font-medium text-blue-700 underline">{SITE_CONFIG.grievanceEmail}</a></li>
+            <li><strong>Response Timeline:</strong> We aim to acknowledge and respond to legitimate privacy inquiries promptly in accordance with applicable Indian rules.</li>
+          </ul>
         </section>
       </div>
     </div>
