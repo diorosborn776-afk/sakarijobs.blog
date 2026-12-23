@@ -7,62 +7,167 @@ const authors = await getCollection('authors');
 ---
 
 <BaseLayout
-  title={`About ${SITE_CONFIG.name}`}
-  description={`Learn how ${SITE_CONFIG.name} verifies official .gov.in notifications, conducts cycle-over-cycle cutoff analyses, and maintains editorial independence.`}
+  title={`About Us — ${SITE_CONFIG.name}`}
+  description={`Learn about ${SITE_CONFIG.name} — A Career Guide for the Deserving. Explore our mission, primary-source verification standards, coverage scope, and editorial independence.`}
   canonicalPath="/about"
+  activeSection="about"
 >
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">
-      <h1 class="text-3xl font-extrabold text-slate-900">About {SITE_CONFIG.name}</h1>
-      <p class="mt-3 text-base leading-relaxed text-slate-700">
-        {SITE_CONFIG.name} is an independent educational and career guidance portal built for Indian central and state government exam aspirants. We started {SITE_CONFIG.name} to solve a widespread problem in the recruitment information ecosystem: fragmented, copy-pasted link farms that bury aspirants under clickbait headlines and outdated dates.
-      </p>
+      <h1 class="text-3xl font-extrabold text-slate-900">About Us</h1>
 
-      <h2 class="mt-8 text-xl font-bold text-slate-900">Our Verification Workflow</h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-        Every Recruitment Hub on {SITE_CONFIG.name} follows a strict three-step verification pipeline before publication:
-      </p>
-      <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
-        <li>
-          <strong>Primary Source Retrieval:</strong> Our editors download and read the complete official notification PDF directly from <code>.gov.in</code>, <code>.nic.in</code>, or statutory board portals (such as SSC, UPSC, IBPS, and RRB). We never rely on third-party aggregators or social media rumours.
-        </li>
-        <li>
-          <strong>Cycle-over-Cycle Comparison:</strong> We cross-reference current vacancies, pay levels, syllabus revisions, and eligibility cutoffs against the previous recruitment cycle so aspirants immediately understand what changed.
-        </li>
-        <li>
-          <strong>Single Canonical Lifecycle Tracking:</strong> Rather than creating separate thin pages for notifications, admit cards, answer keys, and results, we update one canonical hub per exam cycle with a dated verification timestamp.
-        </li>
-      </ol>
-
-      <h2 class="mt-8 text-xl font-bold text-slate-900">Editorial &amp; Review Team</h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        {
-          authors.map((author) => (
-            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
-                  {author.data.avatarInitials}
-                </div>
-                <div>
-                  <h3 class="text-base font-bold text-slate-900">
-                    <a href={`/author/${author.id}`} class="hover:text-blue-700 hover:underline">
-                      {author.data.name}
-                    </a>
-                  </h3>
-                  <p class="text-xs text-slate-600">{author.data.role}</p>
-                </div>
-              </div>
-              <p class="mt-3 text-xs leading-relaxed text-slate-700">{author.data.bio}</p>
-              <a href={`/author/${author.id}`} class="mt-3 inline-block text-xs font-semibold text-blue-700 hover:underline">
-                View Author Profile &rarr;
-              </a>
-            </div>
-          ))
-        }
+      <div class="mt-3 space-y-1 text-sm text-slate-600">
+        <p>
+          <strong class="text-slate-900">Website:</strong>{' '}
+          <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+        </p>
+        <p><strong class="text-slate-900">Tagline:</strong> <em>{SITE_CONFIG.tagline}</em></p>
+        <p><strong class="text-slate-900">Last Updated:</strong> December 23, 2026</p>
       </div>
 
-      <div class="mt-8 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
-        <strong>Government Non-Affiliation:</strong> {SITE_CONFIG.nonAffiliationNotice}
+      <div class="mt-6 space-y-7 text-sm leading-relaxed text-slate-700 sm:text-base">
+        <p>
+          Welcome to <strong>{SITE_CONFIG.name}</strong> (<a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>)—an independent career information and exam-guidance platform built for students, fresh graduates, diploma holders, and working professionals across India. Guided by our motto, <strong>"A Career Guide for the Deserving,"</strong> we break down complex public-sector recruitments, verified private-sector openings, internships, and competitive exam updates into clear, reliable, and actionable guides.
+        </p>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Why We Built {SITE_CONFIG.name}</h2>
+          <p class="mt-2">
+            Preparing for a career or competitive examination in India is demanding enough on its own. Yet every year, thousands of capable candidates lose out—not because they lack preparation, but because critical eligibility details are buried inside 30-page official PDFs, regional-language circulars, or late-issued addenda.
+          </p>
+          <p class="mt-3">Candidates regularly face avoidable roadblocks:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>Unnoticed technical rules—such as split age cutoff dates across posts, mandatory date-printed photographs, single-file PDF upload caps, or specific certificate formats;</li>
+            <li>Cluttered job websites packed with confusing redirects, outdated deadlines, or recycled copy-paste notices;</li>
+            <li>Viral social-media rumours that blur the line between live application windows and unconfirmed upcoming announcements.</li>
+          </ul>
+          <p class="mt-3">
+            {SITE_CONFIG.name} was created to fix that gap. Our focus is straightforward: read the primary official notice carefully, catch the details that actually determine eligibility, organize the facts cleanly for mobile and desktop readers, and link straight back to the official portal so every applicant can verify and apply with confidence.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">What We Cover</h2>
+          <p class="mt-2">{SITE_CONFIG.name} organizes career opportunities and exam preparation into clear, easy-to-navigate sections:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong><a href="/jobs" class="text-blue-700 underline hover:text-blue-800">Latest Jobs</a>:</strong> A unified feed of currently active, verified recruitment notifications and career opportunities across sectors.
+            </li>
+            <li>
+              <strong><a href="/government-jobs" class="text-blue-700 underline hover:text-blue-800">Govt Jobs</a>:</strong> Detailed breakdowns of central and state government recruitments—spanning ministries, Public Sector Undertakings (PSUs), police and paramilitary forces, railways, district and high courts, state commissions, banking, and public teaching cadres.
+            </li>
+            <li>
+              <strong><a href="/private-jobs" class="text-blue-700 underline hover:text-blue-800">Private Jobs</a>:</strong> Legitimate openings from established private-sector companies, IT firms, and corporate hiring drives.
+            </li>
+            <li>
+              <strong><a href="/internships" class="text-blue-700 underline hover:text-blue-800">Internships</a>:</strong> Structured internship, apprenticeship, and early-career fellowship opportunities designed to help college students and recent graduates build practical experience.
+            </li>
+            <li>
+              <strong><a href="/guides" class="text-blue-700 underline hover:text-blue-800">Exam Guides</a>:</strong> Practical syllabus summaries, OMR/CBT marking schemes, physical and trade-test standards, and focused study strategies matched to actual selection stages.
+            </li>
+            <li>
+              <strong><a href="/results" class="text-blue-700 underline hover:text-blue-800">Results &amp; Admit Cards</a>:</strong> Timely updates tracking hall ticket releases, answer keys, shortlists, and final merit lists.
+            </li>
+            <li>
+              <strong>Student Tools:</strong> Free, browser-based utilities built specifically for Indian job applicants—including our{' '}
+              <a href="/tools/age-calculator" class="text-blue-700 underline hover:text-blue-800">Government Exam Age Eligibility Calculator</a>{' '}
+              and{' '}
+              <a href="/tools/photo-resizer" class="text-blue-700 underline hover:text-blue-800">Exam Photo &amp; Signature Resizer Tool</a>—so candidates can check cutoffs and format upload files without hunting across untrusted apps.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">How We Work: Our Standards</h2>
+          <p class="mt-2">Every guide published on <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a> follows four core principles:</p>
+          <ol class="mt-2 list-decimal space-y-2 pl-5">
+            <li>
+              <strong>Primary-Source Verification:</strong> We prioritize official advertisement PDFs, gazettes, corrigenda, addenda, and authorized government or corporate portals (<code>.gov.in</code>, <code>.nic.in</code>, <code>.dcourts.gov.in</code>, PSU sites, and verified employer career pages). Every active notification guide includes direct links to the primary source and displays a <strong>Last Verified</strong> date.
+            </li>
+            <li>
+              <strong>Honest Status Labeling:</strong> We never dress up unconfirmed news as a live application. Active drives with open registration dates are clearly separated from tentative or pre-notification updates awaiting formal release.
+            </li>
+            <li>
+              <strong>Practical Clarity Over Clutter:</strong> Instead of dumping raw official text onto a page, we structure vacancy splits, reservation rules, pay scales, illustrative salary estimates, upload specifications, and disqualification traps into clean tables and step-by-step checklists.
+            </li>
+            <li>
+              <strong>Fast, Distraction-Free Reading:</strong> Many aspirants access job alerts on mobile data and mid-range smartphones. We build <code>sakarijobs.blog</code> to load fast, stay readable on small screens, and keep navigation simple.
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Our Independent Status and Commitment to Readers</h2>
+          <p class="mt-2">Transparency is central to earning your trust:</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Not a Government Website:</strong> {SITE_CONFIG.name} (<a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>) is a privately operated, independent informational publication. We are <strong>not</strong> affiliated with, endorsed by, sponsored by, or authorized by the Government of India, any State Government, Union Territory, Ministry, recruitment board, court, PSU, or private employer.
+            </li>
+            <li>
+              <strong>Always Free for Students:</strong> We do not charge fees for job alerts, exam guides, or Student Tools. We never collect job applications on behalf of any employer and never promise shortlisting or selection.
+            </li>
+            <li>
+              <strong>Editorial Independence:</strong> As of December 23, 2026, {SITE_CONFIG.name} operates without third-party display ads. If display advertising is introduced in the future to support hosting and editorial operations, advertisements will remain clearly separated from our editorial content and will never influence which openings we cover or how we highlight eligibility rules.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Editorial &amp; Review Team</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            {
+              authors.map((author) => (
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
+                      {author.data.avatarInitials}
+                    </div>
+                    <div>
+                      <h3 class="text-base font-bold text-slate-900">
+                        <a href={`/author/${author.id}`} class="hover:text-blue-700 hover:underline">
+                          {author.data.name}
+                        </a>
+                      </h3>
+                      <p class="text-xs text-slate-600">{author.data.role}</p>
+                    </div>
+                  </div>
+                  <p class="mt-3 text-xs leading-relaxed text-slate-700">{author.data.bio}</p>
+                  <a href={`/author/${author.id}`} class="mt-3 inline-block text-xs font-semibold text-blue-700 hover:underline">
+                    View Author Profile &rarr;
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">Stay Connected and Help Us Stay Accurate</h2>
+          <p class="mt-2">
+            Recruitment rules change quickly—authorities issue extensions, revised rosters, and corrigenda throughout the year. If you spot an updated addendum, a broken official portal link, or a career drive you would like our editorial desk to break down, we want to hear from you.
+          </p>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5">
+            <li>
+              <strong>Website:</strong>{' '}
+              <a href={SITE_CONFIG.url} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}</a>
+            </li>
+            <li>
+              <strong>Contact Page:</strong>{' '}
+              <a href="/contact" class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.url}/contact</a>
+            </li>
+            <li>
+              <strong>Editorial &amp; Reader Support Email:</strong>{' '}
+              <a href={`mailto:${SITE_CONFIG.email}`} class="text-blue-700 underline hover:text-blue-800">{SITE_CONFIG.email}</a>
+            </li>
+          </ul>
+          <p class="mt-4">
+            For full details on how we verify updates, protect reader privacy, and outline site terms, review our{' '}
+            <a href="/editorial-policy" class="font-semibold text-blue-700 underline hover:text-blue-800">Editorial Policy</a>,{' '}
+            <a href="/privacy-policy" class="font-semibold text-blue-700 underline hover:text-blue-800">Privacy Policy</a>,{' '}
+            <a href="/terms" class="font-semibold text-blue-700 underline hover:text-blue-800">Terms and Conditions</a>, and{' '}
+            <a href="/disclaimer" class="font-semibold text-blue-700 underline hover:text-blue-800">Disclaimer</a>.
+          </p>
+        </section>
       </div>
     </div>
   </article>
