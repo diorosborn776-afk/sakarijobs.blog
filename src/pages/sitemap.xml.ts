@@ -17,7 +17,6 @@ export const GET: APIRoute = async () => {
     { path: '/private-jobs', priority: '0.8' },
     { path: '/internships', priority: '0.8' },
     { path: '/guides', priority: '0.9' },
-    { path: '/results', priority: '0.8' },
     { path: '/tools', priority: '0.8' },
     { path: '/tools/age-calculator', priority: '0.8' },
     { path: '/tools/photo-resizer', priority: '0.8' },

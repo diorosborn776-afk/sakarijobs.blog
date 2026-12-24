@@ -25,7 +25,6 @@ export const NAV_LINKS = [
   { label: 'Private Jobs', href: '/private-jobs', sectionId: 'private-jobs' },
   { label: 'Internships', href: '/internships', sectionId: 'internships' },
   { label: 'Exam Guides', href: '/guides', sectionId: 'exam-guides' },
-  { label: 'Results & Admit', href: '/results', sectionId: 'results-admit-cards' },
   { label: 'Student Tools', href: '/tools', sectionId: 'student-tools' },
   { label: 'About', href: '/about', sectionId: 'about' },
 ] as const;
