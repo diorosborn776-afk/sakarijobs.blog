@@ -31,6 +31,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'samarth.edu.in',
   'nplindia.in',
   'bankofmaharashtra.bank.in',
+  'ippbonline.bank.in',
   'upprpb.in',
   'mahatransco.in',
   'cbri.res.in',
