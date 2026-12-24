@@ -1,129 +1,21 @@
 ---
 title: "Jharkhand Kakshpal Running Date 2027"
 seoTitle: "Jharkhand Kakshpal Running Date 2027 Out: PET Starts 27 Jan for 4.30 Lakh Candidates — 8 Boards, Process & Physical Guide"
-shortTitle: "Jharkhand Kakshpal PET/PMT 2027 (1,733 Posts)"
-metaDescription: "JSSC Jharkhand Kakshpal (Jail Warder) JKCE-2025 PET/PMT begins 27 Jan 2027 across 8 boards for 4.30 lakh candidates. Check 1600m run (6 min men / 10 min women), height-chest rules, 3-paper pattern & 30-day prep plan."
+editorialHeading: "Jharkhand Kakshpal Running Date 2027 Announced (JKCE-2025 | 1,733 Posts): PET/PMT Begins January 27 Across 8 Selection Boards for 4.30 Lakh Candidates — Complete Recruitment Process, Written Exam Pattern & 30-Day Physical Preparation Guide"
+metaDescription: "JSSC Jharkhand Kakshpal (Jail Warder) JKCE-2025 PET/PMT begins 27 Jan 2027 across 8 boards for 4.30 lakh candidates. Check 1600m run (6 min men / 10 min women), 3-paper pattern & 30-day prep plan."
 heroImage: "../../assets/images/jharkhand-kakshpal-pet-2027.webp"
 heroImageAlt: "Jharkhand Kakshpal Running Date 2027 PET PMT 1600m Physical Test Preparation Guide"
-editorialHeading: "Jharkhand Kakshpal Running Date 2027 Announced (JKCE-2025 | 1,733 Posts): PET/PMT Begins January 27 Across 8 Selection Boards for 4.30 Lakh Candidates — Complete Recruitment Process, Written Exam Pattern & 30-Day Physical Preparation Guide"
-conductingBody: "Jharkhand Staff Selection Commission (JSSC)"
-category: "State Govt"
-level: "State"
-stateName: "Jharkhand"
-sections:
-  - "government-jobs"
-qualification:
-  - "10th Pass (Matriculation)"
-totalVacancies: 1733
-applicationDeadline: "2027-01-27"
-status: "admit_card"
-lifecycleTimeline:
-  - stage: "Notification Issued (Advt. 07/2025)"
-    dateLabel: "25–26 Sep 2025"
-    state: "completed"
-  - stage: "Registration Windows Completed"
-    dateLabel: "Jan–Feb & May–Jun 2026"
-    state: "completed"
-  - stage: "PET/PMT Begins (8 Selection Boards)"
-    dateLabel: "27 Jan 2027 (4.30 Lakh Candidates)"
-    state: "current"
-  - stage: "OMR Written Exam (3 Papers)"
-    dateLabel: "Post PET/PMT (Paper 2+3: 660 Marks)"
-    state: "upcoming"
-  - stage: "Medical Examination & DV"
-    dateLabel: "Final Merit List Selection"
-    state: "upcoming"
-editorialSummary: |
-  Following directions from the Director General of Police (DGP) Office, Jharkhand Police Headquarters, the Physical Efficiency Test (PET) and Physical Measurement Test (PMT) for the Jharkhand Staff Selection Commission (JSSC) Kakshpal (Jail Warder) Competitive Examination-2025 (JKCE-2025, Advertisement No. 07/2025) is scheduled to begin on 27 January 2027. A total of 4,30,700 candidates from Jharkhand and neighbouring states will participate in the physical screening across eight regional selection boards.
-
-  With just over one month left before the tracks open on 27 January 2027, aspirants must focus on five crucial facts confirmed under the 2025 Joint Recruitment Rules. First, the running event is 1 mile (1,600 metres)—not 10 km—requiring men to finish in 6 minutes and women to finish in 10 minutes. Second, all eight boards will deploy modern digital timing and measurement equipment supplied through the IG (Provision), Jharkhand, Ranchi, leaving zero room for manual leniency. Third, each board plans at least 20 batches of 100 candidates daily (~2,000 per day), spreading individual running dates from late January into February–March 2027 depending on your admit card. Fourth, PET/PMT is strictly qualifying with zero merit marks—final selection for the 1,733 Pay Level-2 posts rests on the 660-mark OMR Written Examination (Paper 2 + Paper 3), with a mandatory 30% gate in Paper 1. Fifth, JSSC will release the formal PET/PMT notice, ground venues, and individual admit cards on jssc.jharkhand.gov.in. Candidates from outside Jharkhand (62,349 applicants) are assigned to Board-02 under SP ATS Ranchi, while South Chotanagpur (Board-01) handles the highest pool of 76,119 applicants. Because morning temperatures in Jharkhand regularly drop to 7°C–11°C in late January, preparing with dynamic warm-ups, progressive 400m lap-split workouts, and daily revision of Jharkhand State GK and your Paper 2 regional language gives you a decisive edge across both the running ground and the written exam.
-previousCycleComparison:
-  summary: "Key rule comparison for Jharkhand Kakshpal (Jail Warder) JKCE-2025 PET/PMT beginning 27 January 2027 across 8 regional selection boards."
-  rows:
-    - metric: "Running Test Distance"
-      previousCycle: "Older 10 km endurance format (constable confusion)"
-      currentCycle: "1 Mile (1,600m) — 6 Min Men / 10 Min Women"
-      impact: "Speed & aerobic pacing matter far more than slow jogging"
-    - metric: "Measurement & Timing"
-      previousCycle: "Manual / mixed ground recording"
-      currentCycle: "Automated digital timing & measurement equipment"
-      impact: "Strict digital enforcement on every second & centimetre"
-    - metric: "Merit Structure"
-      previousCycle: "Physical + Written norms"
-      currentCycle: "PET/PMT Qualifying Only → Written Paper 2+3 (660 Marks)"
-      impact: "Clearing the run unlocks the exam; Written Exam decides final rank"
-applicationMistakesToAvoid:
-  - title: "Training for 10 km Instead of 1,600m Speed"
-    detail: "JKCE-2025 requires 1 mile (1,600m) in 6 minutes for men and 10 minutes for women—train with 400m lap splits and speed endurance, not only slow distance jogs."
-  - title: "Running Max-Effort 1,600m Time Trials Every Morning"
-    detail: "Daily all-out trials lead directly to shin splints and knee injuries before January 27. Follow a progressive 4-week workout plan with rest days and a final taper."
-  - title: "Sprinting Lap 1 in 65–70 Seconds"
-    detail: "Starting too fast floods your legs with lactic acid by 800m; aim for steady ~1:22–1:25 laps (men) or ~2:15 laps (women) inside the 100-runner batch."
-  - title: "Skipping Warm-Ups in January Winter Cold"
-    detail: "Ranchi, Hazaribagh, Palamu, Dhanbad, and Dumka mornings drop to 7°C–11°C—arrive in layered warm-ups and complete 10 minutes of dynamic warm-up before your batch."
-officialSourceUrl: "https://jssc.jharkhand.gov.in"
-officialLinks:
-  - label: "JSSC Official Website (Notices & PET Admit Cards)"
-    url: "https://jssc.jharkhand.gov.in"
-  - label: "JSSC Kakshpal (Advt. 07/2025) Official Brochure"
-    url: "https://jharkhand.gov.in/Home/ViewDoc?id=D012DO005SD001406102025052217445"
-verifiedAt: "2026-12-24"
+category: "State PSC"
+examCycle: "JSSC JKCE-2025 (1,733 Posts)"
+readingTimeMinutes: 10
 publishedAt: "2026-12-24"
+updatedAt: "2026-12-24"
 authorId: "editorial-desk"
-importantDates:
-  - event: "Notification (Advt. 07/2025) Published"
-    date: "25–26 September 2025"
-  - event: "First Registration Window"
-    date: "09 January 2026 – 08 February 2026"
-  - event: "Reopened Registration Window"
-    date: "20 May 2026 – 19 June 2026"
-    note: "Correction: 22–24 June 2026"
-  - event: "PET/PMT Commencement Date"
-    date: "27 January 2027"
-    note: "Across 8 regional selection boards"
-  - event: "PET/PMT Admit Card Release"
-    date: "Expected 1–2 weeks prior"
-    note: "jssc.jharkhand.gov.in"
-applicationFees:
-  - category: "UR / OBC / EWS / Other States"
-    fee: "₹100"
-    paymentMode: "Registration closed in June 2026"
-  - category: "Jharkhand SC / ST"
-    fee: "₹50"
-    paymentMode: "Registration closed in June 2026"
-ageLimit:
-  minAge: 18
-  maxAge: 30
-  cutoffDate: "01 August 2025"
-  relaxations:
-    - category: "UR / EWS Male"
-      relaxation: "18 – 25 Years"
-    - category: "EBC-I / BC-II Male"
-      relaxation: "18 – 27 Years"
-    - category: "UR / EBC-I / BC-II Female"
-      relaxation: "18 – 28 Years"
-    - category: "SC / ST (Male & Female)"
-      relaxation: "18 – 30 Years"
-vacancies:
-  - postName: "Kakshpal / Jail Warder (Male & Female)"
-    department: "Directorate of Prisons & Correctional Services, Jharkhand"
-    total: 1733
-    payLevel: "Pay Level-2 (₹19,900 – ₹63,200)"
-    eligibility: "10th Pass (Matriculation) — 1,698 Regular + 35 Backlog"
-applicationSteps:
-  - step: "Visit JSSC Official Website"
-    detail: "Open jssc.jharkhand.gov.in and navigate to the Admit Card or What's New / Important Notices section."
-  - step: "Select JKCE-2025 PET/PMT Admit Card Link"
-    detail: "Click on 'Admit Card for Physical Efficiency & Measurement Test — Jharkhand Kakshpal Competitive Examination-2025 (JKCE-2025)'."
-  - step: "Log In & Print Two Copies"
-    detail: "Sign in using your Registration Number and Date of Birth, verify your board/ground date, and print two clear copies."
-  - step: "Carry Original ID & Documents to the Ground"
-    detail: "Bring your printed Admit Card, original valid Photo ID (Aadhaar/Voter ID/DL/PAN/Passport) + photocopies, 2–4 passport photos, and Matriculation/category certificates."
-documentChecklist:
-  - "Printed JKCE-2025 PET/PMT Admit Card (2 copies)"
-  - "Original Valid Photo ID Proof (Aadhaar, Voter ID, DL, PAN, or Passport) + photocopies"
-  - "2–4 Recent Passport-Size Colour Photographs"
-  - "Matriculation (10th) Certificate & Jharkhand Domicile/Category Certificates (as required)"
+keyTakeaways:
+  - "JSSC Jharkhand Kakshpal (Jail Warder) JKCE-2025 PET/PMT begins 27 January 2027 across 8 regional selection boards for 4,30,700 candidates (~2,000 candidates per board daily)."
+  - "Under 2025 Joint Recruitment Rules, the run is 1 mile (1,600m)—6 minutes for men and 10 minutes for women—with digital timing and measurement equipment."
+  - "PET/PMT is strictly qualifying (zero merit marks); final selection for 1,733 Pay Level-2 posts depends on the 660-mark OMR Written Exam (Paper 2 + Paper 3), with a mandatory 30% gate in Paper 1."
+  - "Candidates from outside Jharkhand (62,349 applicants) are assigned to Selection Board-02 headed by SP ATS Raj Kumar Mehta."
 faqs:
   - question: "When does the Jharkhand Kakshpal (JKCE-2025) physical running test start?"
     answer: "As per Jharkhand Police Headquarters preparations directed by the DGP Office, the Jharkhand Kakshpal PET/PMT is scheduled to begin on 27 January 2027 across eight selection boards for 4,30,700 candidates."
@@ -135,8 +27,10 @@ faqs:
     answer: "Candidates from outside Jharkhand (62,349 applicants) have been assigned to Selection Board-02, headed by SP ATS Raj Kumar Mehta."
   - question: "What is the minimum height and chest requirement for Jharkhand Kakshpal 2025?"
     answer: "Minimum height is 160 cm (UR/EWS/EBC-I/BC-II men), 155 cm (SC/ST men), and 148 cm (all women). Minimum chest for men is 81 cm (UR/EWS/EBC-I/BC-II) and 79 cm (SC/ST)."
-  - question: "What is the salary and written exam marking scheme for JSSC Kakshpal?"
-    answer: "Selected Jail Warders receive Pay Level-2 (₹19,900 – ₹63,200) plus allowances. In all three OMR papers, each right answer awards +3 marks and each wrong answer deducts −1 mark, with 30% minimum required in Paper 1."
+  - question: "What is the salary of a Jharkhand Kakshpal (Jail Warder)?"
+    answer: "Selected Jail Warders are appointed in Pay Level-2 (₹19,900 – ₹63,200) under the 7th Pay Matrix, plus admissible Jharkhand Government allowances."
+  - question: "Is there negative marking in the JSSC Kakshpal Written Examination?"
+    answer: "Yes. Across all three OMR papers, each correct answer awards +3 marks and each wrong answer deducts −1 mark. Scoring at least 30% in Paper 1 is mandatory for Papers 2 and 3 to be checked."
 ---
 
 The long wait for lakhs of **Jharkhand Kakshpal (Jail Warder)** aspirants is finally over. Following directions from the **Director General of Police (DGP) Office, Jharkhand Police Headquarters**, the **Physical Efficiency Test (PET) and Physical Measurement Test (PMT)** for the **Jharkhand Staff Selection Commission (JSSC) Kakshpal Competitive Examination-2025 (`JKCE-2025`, Advertisement No. `07/2025`)** is scheduled to begin on **27 January 2027**. More than **4.30 lakh candidates (`4,30,700` exact)** from Jharkhand and neighbouring states will participate in the physical screening across **eight regional selection boards**.
