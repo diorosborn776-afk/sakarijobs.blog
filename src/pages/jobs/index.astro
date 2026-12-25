@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import JobCard from '@/components/JobCard.astro';
+import PaginatedJobGrid from '@/components/PaginatedJobGrid.astro';
 
 const jobs = (await getCollection('jobs')).sort((a, b) =>
   b.data.verifiedAt.localeCompare(a.data.verifiedAt)
@@ -44,8 +44,6 @@ const categories = Array.from(new Set(jobs.map((j) => j.data.category)));
       }
     </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {jobs.map((job) => <JobCard job={job} />)}
-    </div>
+    <PaginatedJobGrid id="all-jobs" jobs={jobs} pageSize={9} mtClass="mt-8" />
   </section>
 </BaseLayout>

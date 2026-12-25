@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import JobCard from '@/components/JobCard.astro';
+import PaginatedJobGrid from '@/components/PaginatedJobGrid.astro';
 import AdSlot from '@/components/AdSlot.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { INDIAN_STATES, toStateSlug } from '@/config/states';
@@ -118,9 +118,7 @@ const homeJsonLd = [
       </a>
     </div>
 
-    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {govtJobs.map((job, idx) => <JobCard job={job} eager={idx < 6} />)}
-    </div>
+    <PaginatedJobGrid id="home-govt-jobs" jobs={govtJobs} pageSize={9} eagerCount={6} />
   </section>
 
   <!-- Section 2: Private Sector Jobs -->
@@ -139,9 +137,7 @@ const homeJsonLd = [
 
     {
       privateJobs.length > 0 ? (
-        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {privateJobs.map((job) => <JobCard job={job} />)}
-        </div>
+        <PaginatedJobGrid id="home-private-jobs" jobs={privateJobs} pageSize={9} />
       ) : (
         <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs sm:p-8">
           <h3 class="text-base font-bold text-slate-900">New Private Sector Openings Coming Soon</h3>
@@ -167,9 +163,7 @@ const homeJsonLd = [
       </a>
     </div>
 
-    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {internshipJobs.map((job) => <JobCard job={job} />)}
-    </div>
+    <PaginatedJobGrid id="home-internships" jobs={internshipJobs} pageSize={9} />
   </section>
 
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
