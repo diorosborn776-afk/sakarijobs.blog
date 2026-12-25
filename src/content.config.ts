@@ -119,7 +119,7 @@ const jobs = defineCollection({
       )
       .min(2),
     ageLimit: z.object({
-      minAge: z.number().int().min(16),
+      minAge: z.number().int().min(15),
       maxAge: z.number().int().max(65),
       cutoffDate: z.string().min(4),
       relaxations: z

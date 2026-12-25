@@ -36,6 +36,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'bhel.com',
   'uiic.co.in',
   'orientalinsurance.org.in',
+  'rrc-wr.com',
   'upprpb.in',
   'mahatransco.in',
   'cbri.res.in',
