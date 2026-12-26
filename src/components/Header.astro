@@ -12,7 +12,7 @@ const currentPath = Astro.url.pathname;
 const isHome = currentPath === '/';
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+<header id="sp-site-header" class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <!-- Brand Logo (+ Back button on subpages) -->
     <div class="flex shrink-0 items-center gap-2.5">
@@ -83,21 +83,81 @@ const isHome = currentPath === '/';
           );
         })
       }
+      <button
+        id="sp-search-toggle-desktop"
+        type="button"
+        aria-label="Search jobs and guides"
+        aria-expanded="false"
+        aria-controls="sp-search-drawer"
+        title="Search"
+        class="relative z-10 ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-transparent text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-100 hover:text-blue-700"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </button>
     </nav>
 
-    <!-- Mobile Menu Toggle -->
-    <button
-      id="sp-mobile-menu-btn"
-      type="button"
-      class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
-      aria-expanded="false"
-      aria-controls="sp-mobile-menu"
-      aria-label="Toggle navigation menu"
-    >
-      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
+    <!-- Mobile Search + Menu Toggle -->
+    <div class="flex items-center gap-1.5 lg:hidden">
+      <button
+        id="sp-search-toggle-mobile"
+        type="button"
+        aria-label="Search jobs and guides"
+        aria-expanded="false"
+        aria-controls="sp-search-drawer"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-blue-700"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </button>
+      <button
+        id="sp-mobile-menu-btn"
+        type="button"
+        class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
+        aria-expanded="false"
+        aria-controls="sp-mobile-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-down Search Drawer (overlay — CLS = 0) -->
+  <div
+    id="sp-search-drawer"
+    aria-hidden="true"
+    class="pointer-events-none absolute left-0 right-0 top-full z-50 -translate-y-2 border-b border-slate-200 bg-white opacity-0 shadow-lg transition-all duration-200 ease-out"
+  >
+    <div class="mx-auto max-w-3xl px-4 py-4 sm:px-6">
+      <div class="relative flex items-center">
+        <svg class="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+        <input
+          id="sp-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search jobs, exams, states, or departments (e.g., RBI, BHEL, Railway, J&K)..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+        />
+        <button
+          id="sp-search-close"
+          type="button"
+          aria-label="Close search"
+          class="absolute right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-800"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="sp-search-results" class="mt-3 max-h-80 overflow-y-auto"></div>
+    </div>
   </div>
 
   <!-- Mobile Drawer -->
@@ -245,5 +305,167 @@ const isHome = currentPath === '/';
         }
       });
     }
+
+    // Slide-down Search Drawer (lazy-loads /search-index.json)
+    const header = document.getElementById('sp-site-header');
+    const drawer = document.getElementById('sp-search-drawer');
+    const input = document.getElementById('sp-search-input');
+    const resultsBox = document.getElementById('sp-search-results');
+    const closeBtn = document.getElementById('sp-search-close');
+    const toggles = [
+      document.getElementById('sp-search-toggle-desktop'),
+      document.getElementById('sp-search-toggle-mobile'),
+    ].filter(Boolean);
+
+    let indexData = null;
+    let loadingIndex = false;
+    let isOpen = false;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setDrawerOpen(open) {
+      if (!drawer) return;
+      isOpen = open;
+      drawer.setAttribute('aria-hidden', String(!open));
+      toggles.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      if (open) {
+        mobileMenu?.classList.add('hidden');
+        menuBtn?.setAttribute('aria-expanded', 'false');
+        drawer.classList.remove('pointer-events-none', '-translate-y-2', 'opacity-0');
+        drawer.classList.add('pointer-events-auto', 'translate-y-0', 'opacity-100');
+        setTimeout(function () {
+          input?.focus();
+        }, 50);
+        loadIndex();
+      } else {
+        drawer.classList.add('pointer-events-none', '-translate-y-2', 'opacity-0');
+        drawer.classList.remove('pointer-events-auto', 'translate-y-0', 'opacity-100');
+      }
+    }
+
+    function renderResults(query) {
+      if (!resultsBox) return;
+      const q = query.trim().toLowerCase();
+      if (!indexData) {
+        resultsBox.innerHTML =
+          '<p class="px-2 py-3 text-center text-xs text-slate-500">Loading search index…</p>';
+        return;
+      }
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const matches = tokens.length
+        ? indexData.filter(function (item) {
+            return tokens.every(function (t) {
+              return item.keywords.indexOf(t) !== -1;
+            });
+          })
+        : indexData.slice(0, 6);
+
+      if (!matches.length) {
+        resultsBox.innerHTML =
+          '<p class="px-2 py-4 text-center text-sm text-slate-500">No matching jobs or guides found for &ldquo;' +
+          escapeHtml(query) +
+          '&rdquo;.</p>';
+        return;
+      }
+
+      const heading = tokens.length
+        ? '<p class="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">' +
+          matches.length +
+          ' match' +
+          (matches.length === 1 ? '' : 'es') +
+          '</p>'
+        : '<p class="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recent Updates</p>';
+
+      const rows = matches
+        .slice(0, 8)
+        .map(function (item) {
+          const badgeClass =
+            item.type === 'Guide'
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-blue-50 text-blue-700 border-blue-200';
+          return (
+            '<a href="' +
+            escapeHtml(item.url) +
+            '" class="flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 transition hover:bg-slate-50">' +
+            '<div class="min-w-0">' +
+            '<p class="truncate text-sm font-semibold text-slate-900">' +
+            escapeHtml(item.title) +
+            '</p>' +
+            '<p class="truncate text-xs text-slate-500">' +
+            escapeHtml(item.subtitle) +
+            (item.meta ? ' &middot; ' + escapeHtml(item.meta) : '') +
+            '</p>' +
+            '</div>' +
+            '<span class="mt-0.5 shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ' +
+            badgeClass +
+            '">' +
+            escapeHtml(item.type) +
+            '</span>' +
+            '</a>'
+          );
+        })
+        .join('');
+
+      resultsBox.innerHTML = heading + '<div class="divide-y divide-slate-100">' + rows + '</div>';
+    }
+
+    function loadIndex() {
+      if (indexData || loadingIndex) {
+        renderResults(input ? input.value : '');
+        return;
+      }
+      loadingIndex = true;
+      renderResults(input ? input.value : '');
+      fetch('/search-index.json')
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          indexData = data;
+          loadingIndex = false;
+          renderResults(input ? input.value : '');
+        })
+        .catch(function () {
+          loadingIndex = false;
+          if (resultsBox) {
+            resultsBox.innerHTML =
+              '<p class="px-2 py-3 text-center text-xs text-red-600">Could not load search results. Please try again.</p>';
+          }
+        });
+    }
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setDrawerOpen(!isOpen);
+      });
+    });
+
+    closeBtn?.addEventListener('click', function () {
+      setDrawerOpen(false);
+    });
+
+    input?.addEventListener('input', function () {
+      renderResults(input.value);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        setDrawerOpen(false);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (isOpen && header && !header.contains(e.target)) {
+        setDrawerOpen(false);
+      }
+    });
   })();
 </script>
