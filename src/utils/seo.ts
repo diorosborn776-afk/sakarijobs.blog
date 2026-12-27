@@ -43,6 +43,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'rcfltd.com',
   'sugamyatra.up.in',
   'pspcl.in',
+  'icsil.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
