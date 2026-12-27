@@ -42,6 +42,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'cbri.res.in',
   'rcfltd.com',
   'sugamyatra.up.in',
+  'pspcl.in',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
