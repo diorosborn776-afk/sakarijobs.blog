@@ -2,7 +2,7 @@
 title: "Tech Mahindra Kolkata BPO Walk-In Recruitment 2026–27"
 seoTitle: "Tech Mahindra Kolkata BPO Walk-In 2026–27 (Voice, Chat, Blended & Backend): Salary, Rounds, Venues & Apply Guide"
 shortTitle: "Tech Mahindra Kolkata BPO 2026–27 (Freshers | WFO)"
-metaDescription: "Tech Mahindra Kolkata BPS walk-in drives (23 Dec 2026 – 15 Jan 2027) at Mani Casadona & DLF2 Rajarhat for 10+2, Diploma & Graduate freshers. Check ₹2.00L–₹2.90L PA salary, 5/6 working days, Versant VWT/VETI rounds & HR contacts."
+metaDescription: "Tech Mahindra Kolkata BPS walk-in drives (23 Dec 2026 – 15 Jan 2027) at Mani Casadona & DLF2 Rajarhat for 10+2, Diploma & Graduate freshers. Check ₹2.00L–₹2.90L PA salary, 5/6 working days, Versant VWT/VETI rounds & how to apply."
 heroImage: "../../assets/images/tech-mahindra-kolkata-bpo-2026-27.webp"
 heroImageAlt: "Tech Mahindra Kolkata BPO Walk-In Recruitment 2026-27 Voice Chat Blended Backend Roles"
 editorialHeading: "Tech Mahindra Kolkata BPO Recruitment 2026–27 (Voice, Chat, Blended & Backend Roles): Complete Selection Process, Job Profile, Working Days, Salary Breakup, Venues & How to Apply"
@@ -54,8 +54,8 @@ previousCycleComparison:
       currentCycle: "VWT-56 / VETI-4 & 25 WPM / 90%"
       impact: "Prepare both spoken clarity and error-free typing"
 applicationMistakesToAvoid:
-  - title: "Showing Up Without Calling the Listed HR Contact First"
-    detail: "Naukri walk-in slots update dynamically—always call the listed HR number before traveling to confirm same-day availability and get your campus entry code."
+  - title: "Showing Up Without Confirming With HR First"
+    detail: "Walk-in slots update dynamically—always call or message the active listing's listed HR number before traveling to confirm same-day availability and get your campus entry code."
   - title: "Refusing 24/7 Rotational Shifts or Early Leave Restriction"
     detail: "All active Kolkata BPO tracks are 100% WFO with night/rotational shifts (9 hrs work + 1 hr break) and no planned leave during the first 3 months."
   - title: "Paying Anyone or Trusting Gmail/WhatsApp Offer Letters"
@@ -67,9 +67,9 @@ officialLinks:
   - label: "Tech Mahindra Official Careers Portal"
     url: "https://careers.techmahindra.com/"
     note: "Official profiles & QR offer verification"
-  - label: "Tech Mahindra Kolkata Active Listings (Naukri)"
+  - label: "Active Tech Mahindra Kolkata Walk-In Listings"
     url: "https://www.naukri.com/tech-mahindra-jobs-in-kolkata"
-    note: "Live walk-in dates and HR contacts"
+    note: "View Active Recruitment Postings"
   - label: "Official Recruitment Fraud Warning PDF"
     url: "https://careers.techmahindra.com/images/IT_Fraud/Recruitment_Fraud.pdf"
     note: "Anti-fraud advisory & reporting emails"
@@ -130,8 +130,8 @@ vacancies:
     payLevel: "Not disclosed (comparable ₹1.0–1.5 LPA, WFO)"
     eligibility: "Any Graduate Fresher, Guj/Hindi reading + translation"
 applicationSteps:
-  - step: "Pick the Right Drive & Call HR First"
-    detail: "Choose your preferred track (Mani Casadona vs. DLF2) and call/message the listed HR contact before traveling to confirm slot availability and get your entry code."
+  - step: "Pick the Right Drive & Confirm With HR First"
+    detail: "Select your preferred drive from the table above (e.g., Mani Casadona Track A for permanent blended roles or DLF2 Track C open through 15 January 2027). Call or message the HR contact shown on the active walk-in listing's listed number before traveling to confirm slot availability and collect your appointment code (especially at Mani Casadona, where candidates typically call after reaching the office for entry clearance)."
   - step: "Tailor & Print 2–3 Copies of Your Resume"
     detail: "Highlight language fluency, typing speed, and MS Office skills. For DLF2 Backend, write your university name at the top; for Track D, note consultancy/HR if referred."
   - step: "Pack Every Mandatory Gate & Education Document"
@@ -163,15 +163,15 @@ faqs:
 
 ## Active Tech Mahindra Kolkata BPO Walk-In Drives (Dec 2026 – Jan 2027)
 
-| Track / Role Title | Walk-In Window & Timing | Kolkata Venue & HR Contact | Qualification & Exp. | CTC / Monthly Pay & Type |
+| Track / Role Title | Walk-In Window & Timing | Kolkata Venue & How to Reach HR | Qualification & Exp. | CTC / Monthly Pay & Type |
 | --- | --- | --- | --- | --- |
-| Associate Customer Support (Blended: Voice & Chat) | 23–31 Dec 2026 · 11:30 AM – 4:30 PM | Mani Casadona, East Tower, 15th Fl., Chakpachuria, Kolkata – 700160 · HR Shreya Ganguly (`6290450549`) | 10+2 / 3-yr Diploma · 0–5 yrs (Eng+Hindi, 25 WPM / 90%) | Voice: **₹2.10 LPA** (~₹14,478/mo) · Chat: **₹2.42 LPA** (~₹16,783/mo) · Permanent |
-| Customer Support Associate (Voice — ~70 seats) | 24–31 Dec 2026 · 10:30 AM – 2:30 PM | Mani Casadona, East Tower, 15th Fl., Opp. Ecospace, Kolkata – 700160 · Nabanita Chakraborty (`6291055422`) | 10+2 / Graduate · 0–1 yr (Eng+Hindi) | **₹2.40 – ₹2.90 LPA** · WFO |
-| Customer Support Associate (L2 Voice — ~200 seats) | 26 Dec 2026 – 15 Jan 2027 · 9:30 AM – 5:30 PM | DLF2, 1st Fl., Block C, Rajarhat, Kolkata – 700156 · Tanaya Saha (`8777858386` / `TS00686545@TechMahindra.com`) | HS (10+2) Passed · 0–1 yr (Excellent Hindi + Basic Eng) | **₹2.00 – ₹2.25 LPA** (~₹12,400–₹14,600/mo in-hand) · 3-mo Contractual |
-| Customer Support Associate (L2 Voice/Blended — ~20 seats) | 24–31 Dec 2026 · 11:00 AM – 4:00 PM | DLF2, 4th Fl., Block C, Opp. Geetanjali, Rajarhat, Kolkata – 700156 · Shalini (`7003193945`) | HS Pass · 0–2 yrs (Eng+Hindi, 30 WPM / 90%, no Flipkart int. in 3 mo) | Fresher: **₹2.06L** · 6–12 mo: **₹2.22L** · 12+ mo: **₹2.33L** · 3-mo Contract |
-| Backend Process Associate (Freshers — ~20 seats) | 23–31 Dec 2026 · 11:00 AM – 3:00 PM | DLF2, 4th Fl., Tower C, Opp. Geetanjali, Rajarhat, Kolkata – 700156 · Shalini (`7003193945`) | Any Graduate Fresher (Guj/Hindi reading + translation) | Not disclosed (comparable ₹1.0–1.5 LPA) · WFO |
+| Associate Customer Support (Blended: Voice & Chat) | 23–31 Dec 2026<br>11:30 AM – 4:30 PM (arrive 11:30 AM) | Mani Casadona, East Tower, 15th Floor, Chakpachuria, Kolkata – 700160 · Reach HR via the active listing's listed number | 10+2 or 3-yr Diploma \| 0–5 yrs (Eng + Hindi, 25 WPM / 90%) | Voice: **₹2.10 LPA** (~₹14,478/mo)<br>Chat: **₹2.42 LPA** (~₹16,783/mo) · Permanent |
+| Customer Support Associate (Voice — ~70 seats) | 24–31 Dec 2026<br>10:30 AM – 2:30 PM (desc.: 11 AM – 1:30 PM) | Mani Casadona, East Tower, 15th Floor, Opp. Ecospace, Kolkata – 700160 · Reach HR via the active listing's listed number | 10+2 / Graduate \| 0–1 yr (Eng + Hindi) | **₹2.40 – ₹2.90 LPA** (highlight: ₹2.50–2.75 LPA) · WFO |
+| Customer Support Associate (L2) (Voice — ~200 seats) | 26 Dec 2026 – 15 Jan 2027<br>9:30 AM – 5:30 PM | DLF2, 1st Floor, Block C, Rajarhat, Kolkata – 700156 · Reach HR via the active listing's listed number | HS (10+2) Passed \| 0–1 yr (Excellent Hindi + Basic Eng) | **₹2.00 – ₹2.25 LPA** (~₹12,400–₹14,600/mo in-hand) · 3-mo Contractual |
+| Customer Support Associate (L2) (Voice/Blended — ~20 seats) | 24–31 Dec 2026<br>11:00 AM – 4:00 PM | DLF2, 4th Floor, Block C, Opp. Geetanjali, Rajarhat, Kolkata – 700156 · Reach HR via the active listing's listed number | HS Pass \| 0–2 yrs (Eng + Hindi, 30 WPM / 90%, no Flipkart interview in 3 mo) | Fresher: **₹2.06L** (~₹12.4K) \| 6–12 mo: **₹2.22L** (~₹13.7K) \| 12+ mo: **₹2.33L** (~₹14.6K) · 3-mo Contract |
+| Backend Process Associate (Freshers — ~20 seats) | 23–31 Dec 2026<br>11:00 AM – 3:00 PM | DLF2, 4th Floor, Tower C, Opp. Geetanjali, Rajarhat, Kolkata – 700156 · Reach HR via the active listing's listed number | Any Graduate Fresher (0 Yrs) (Gujarati/Hindi reading + Eng-Hindi translation) | Not disclosed in listing (comparable backend drives list ₹1.0–1.5 LPA) · WFO |
 
-*(Always call the listed HR number once before traveling to confirm same-day slot availability.)*
+*(Always confirm same-day slot availability using the active listing's listed HR number before traveling.)*
 
 ## Role Responsibilities: Voice, Chat, Blended & Backend
 
