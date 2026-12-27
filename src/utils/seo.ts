@@ -44,6 +44,8 @@ const VERIFIED_BOARD_DOMAINS = [
   'sugamyatra.up.in',
   'pspcl.in',
   'icsil.in',
+  'techmahindra.com',
+  'naukri.com',
 ];
 
 export function isVerifiedOfficialUrl(rawUrl: string): boolean {
