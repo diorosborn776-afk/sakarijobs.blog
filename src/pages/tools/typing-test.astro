@@ -32,9 +32,9 @@ const faqs = [
       'The simulator runs on mobile devices, and you can connect a Bluetooth or OTG physical keyboard. However, official SSC, High Court, Police, State PSC, and BPO typing tests always use a desktop physical keyboard, so practise on a physical keyboard before exam day.',
   },
   {
-    question: 'Are my typed passages, results, or custom text uploaded to any server?',
+    question: 'Are my typed passages, results, or custom text stored or uploaded anywhere?',
     answer:
-      'Never. This tool runs 100% client-side inside your browser. Your typed text, custom passages, PNG scorecards, and last 25 history sessions stay strictly on your own device (in localStorage).',
+      'Never. This tool runs 100% client-side inside your browser with zero data collection and zero localStorage persistence. Your typed text, custom passages, and PNG scorecards exist only for your current session and disappear when you refresh or close the tab.',
   },
   {
     question: 'How can I go from 25 WPM to 35+ WPM with 90%+ accuracy in 30 days?',
@@ -58,7 +58,7 @@ const jsonLd = [
       priceCurrency: 'INR',
     },
     description:
-      'Free, distraction-free, client-side typing test simulator and practice tool with exam presets for PSPCL Clerk, Madras High Court, JKSSB Junior Assistant, UP Police Ministerial, and BPO roles.',
+      'Free, distraction-free, client-side typing test simulator and practice tool for SSC, RRB, High Court, Police, and BPO exams with zero data collection.',
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
@@ -91,7 +91,7 @@ const jsonLd = [
 
 <BaseLayout
   title="Free Typing Test & Practice Tool for Govt & BPO Exams"
-  description="Practice online typing tests free with zero uploads. Exam presets for PSPCL Clerk (30 WPM), Madras HC (45 WPM), JKSSB JA (35 WPM), UP Police Ministerial (85% accuracy), BPO Chat/Voice, weak-key drills, Unicode custom mode & PNG scorecard."
+  description="Practice online typing tests free with zero uploads and zero data collection. Timed Exam Mode, strict Backspace rules, weak-key drills, Unicode custom mode, and instant PNG scorecard."
   canonicalPath={canonicalPath}
   activeSection="student-tools"
   jsonLd={jsonLd}
@@ -116,7 +116,7 @@ const jsonLd = [
             Free Typing Test &amp; Practice Tool for Govt &amp; BPO Exams
           </h1>
           <p class="mt-1.5 text-sm leading-relaxed text-slate-200">
-            Distraction-free, 100% browser-based typing simulator with real exam presets, strict Backspace &amp; no-paste controls, Unicode custom mode, weak-key drills, and local progress tracking.
+            Distraction-free, 100% browser-based typing simulator with strict Backspace &amp; no-paste controls, Unicode custom mode, weak-key drills, and instant PNG scorecards — zero data collection.
           </p>
         </div>
         <div class="shrink-0 text-xs font-medium text-amber-300 sm:text-right">
@@ -161,18 +161,6 @@ const jsonLd = [
         class="typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100"
       >
         Practice &amp; Drills
-      </button>
-      <button
-        type="button"
-        role="tab"
-        id="tab-history"
-        aria-selected="false"
-        aria-controls="panel-history"
-        data-mode-tab="history"
-        class="typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100"
-      >
-        History &amp; Progress
-        <span id="history-count-badge" class="ml-1.5 hidden rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">0</span>
       </button>
     </div>
 
@@ -542,58 +530,6 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- ==================== HISTORY & PROGRESS TAB ==================== -->
-    <section id="panel-history" class="mt-5 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900">Local History &amp; Progress (Last 25 Sessions)</h2>
-          <p class="text-xs text-slate-600">Stored privately in your browser's localStorage — never uploaded.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            id="btn-export-csv"
-            class="rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
-          >
-            Export CSV
-          </button>
-          <button
-            type="button"
-            id="btn-clear-history"
-            class="rounded-lg border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
-          >
-            Clear History
-          </button>
-        </div>
-      </div>
-
-      <div id="history-trend-wrap" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3"></div>
-
-      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-        <table class="w-full min-w-[680px] border-collapse text-left text-xs">
-          <thead class="bg-slate-100 text-slate-800">
-            <tr>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Date</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Preset</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Mode</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Net WPM</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Gross</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Accuracy</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Backspaces</th>
-              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Verdict</th>
-            </tr>
-          </thead>
-          <tbody id="history-table-body" class="divide-y divide-slate-200 bg-white">
-            <tr>
-              <td colspan="8" class="px-4 py-6 text-center text-slate-500">
-                No completed typing sessions yet. Complete a test to track your progress here.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- ==================== COMPANION EDITORIAL GUIDE (BELOW TOOL) ==================== -->
     <article class="mt-12 space-y-8">
       <!-- General Government Exam Typing Speed Standards (WPM) -->
@@ -870,16 +806,11 @@ const jsonLd = [
       formatTimeMMSS,
       generateWeakKeyDrill,
       generateResultCardDataUrl,
-      loadHistory,
-      saveHistorySession,
-      clearHistory,
-      exportHistoryToCsv,
       playKeyClick,
       splitGraphemes,
       tokenizeWords,
       normalizePassage,
       type TimelineSample,
-      type HistorySession,
     } from '@/lib/typingEngine';
     import type { TypingPassage, TypingDrill } from '@/data/typingPassages';
 
@@ -888,8 +819,6 @@ const jsonLd = [
     const panelWorkspace = document.getElementById('panel-workspace')!;
     const controlsCard = document.getElementById('controls-card')!;
     const panelPracticeTools = document.getElementById('panel-practice-tools')!;
-    const panelHistory = document.getElementById('panel-history')!;
-    const historyCountBadge = document.getElementById('history-count-badge')!;
 
     const ctrlDuration = document.getElementById('ctrl-duration') as HTMLSelectElement;
     const ctrlTargetWpm = document.getElementById('ctrl-target-wpm') as HTMLInputElement;
@@ -946,15 +875,10 @@ const jsonLd = [
     const btnScWeakKeys = document.getElementById('btn-sc-weak-keys')!;
     const btnScRetry = document.getElementById('btn-sc-retry')!;
 
-    const historyTrendWrap = document.getElementById('history-trend-wrap')!;
-    const historyTableBody = document.getElementById('history-table-body')!;
-    const btnExportCsv = document.getElementById('btn-export-csv')!;
-    const btnClearHistory = document.getElementById('btn-clear-history')!;
-
     // App State
     let passagesData: TypingPassage[] = [];
     let drillsData: TypingDrill[] = [];
-    let activeTab: 'exam' | 'practice' | 'history' = 'exam';
+    let activeTab: 'exam' | 'practice' = 'exam';
     let isCustomPassageActive = false;
     let activePassageText = '';
     let activePassageLabel = '';
@@ -1123,7 +1047,7 @@ const jsonLd = [
       inputRuleHint.textContent = `${bsLabel} · spellcheck/autocorrect off · ${strictNoPaste ? 'paste/drop blocked in Exam Test Mode.' : 'paste allowed in Practice/Custom Mode.'}`;
     }
 
-    function setTab(mode: 'exam' | 'practice' | 'history'): void {
+    function setTab(mode: 'exam' | 'practice'): void {
       activeTab = mode;
       for (const t of tabs) {
         const isSelected = t.dataset.modeTab === mode;
@@ -1133,20 +1057,12 @@ const jsonLd = [
           : 'typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100';
       }
 
-      if (mode === 'history') {
-        panelWorkspace.classList.add('hidden');
-        panelHistory.classList.remove('hidden');
-        renderHistory();
-      } else {
-        panelHistory.classList.add('hidden');
-        panelWorkspace.classList.remove('hidden');
-        controlsCard.classList.toggle('hidden', mode !== 'exam');
-        panelPracticeTools.classList.toggle('hidden', mode !== 'practice');
-        if (mode === 'practice') {
-          void ensurePassagesLoaded();
-        }
-        updateInputRuleHint();
+      controlsCard.classList.toggle('hidden', mode !== 'exam');
+      panelPracticeTools.classList.toggle('hidden', mode !== 'practice');
+      if (mode === 'practice') {
+        void ensurePassagesLoaded();
       }
+      updateInputRuleHint();
     }
 
     function stopTimers(): void {
@@ -1327,39 +1243,6 @@ const jsonLd = [
         dateLabel,
       };
 
-      // Persist session in localStorage (skip empty 0-char accidental Finish Early)
-      if (metrics.totalCharsTyped > 0) {
-        const entry: HistorySession = {
-          id: `${Date.now()}`,
-          timestamp: new Date().toLocaleString('en-IN', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          }),
-          presetId: isDrillActive ? 'drill' : isCustomPassageActive ? 'custom' : 'general',
-          presetLabel: activePassageLabel || 'General Practice',
-          mode: isDrillActive ? 'drill' : activeTab === 'exam' ? 'exam' : 'practice',
-          durationMinutes: Math.round((durationSeconds / 60) * 10) / 10,
-          elapsedSeconds: metrics.elapsedSeconds,
-          targetWpm,
-          minAccuracy,
-          grossWpm: metrics.grossWpm,
-          netWpm: metrics.netWpm,
-          accuracy: metrics.accuracy,
-          projectedKdph: metrics.projectedKdph,
-          correctWords: metrics.correctWords,
-          wrongWords: metrics.wrongWords,
-          skippedWords: metrics.skippedWords,
-          extraWords: metrics.extraWords,
-          backspacesUsed,
-          passed,
-        };
-        const updated = saveHistorySession(entry);
-        updateHistoryBadge(updated.length);
-      }
-
       scorecardPanel.classList.remove('hidden');
       scorecardPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1432,72 +1315,6 @@ const jsonLd = [
       scDiffReview.appendChild(frag);
     }
 
-    function updateHistoryBadge(count: number): void {
-      if (count > 0) {
-        historyCountBadge.textContent = String(count);
-        historyCountBadge.classList.remove('hidden');
-      } else {
-        historyCountBadge.classList.add('hidden');
-      }
-    }
-
-    function renderHistory(): void {
-      const sessions = loadHistory();
-      updateHistoryBadge(sessions.length);
-
-      if (sessions.length === 0) {
-        historyTrendWrap.innerHTML = '<p class="text-xs text-slate-500">Complete a typing test to view your Net WPM trend line.</p>';
-        historyTableBody.innerHTML =
-          '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No completed typing sessions yet. Complete a test to track your progress here.</td></tr>';
-        return;
-      }
-
-      // Mini SVG trend line (oldest -> newest)
-      const ordered = [...sessions].reverse();
-      const w = 720;
-      const h = 110;
-      const padL = 32;
-      const padR = 14;
-      const padT = 14;
-      const padB = 22;
-      const maxY = Math.max(...ordered.map((s) => s.netWpm), 40);
-      const xPos = (i: number) =>
-        ordered.length === 1 ? w / 2 : padL + (i / (ordered.length - 1)) * (w - padL - padR);
-      const yPos = (v: number) => padT + (1 - v / maxY) * (h - padT - padB);
-      const dPath = ordered.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i).toFixed(1)} ${yPos(s.netWpm).toFixed(1)}`).join(' ');
-
-      historyTrendWrap.innerHTML = `
-        <div class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-600">Net WPM Trend (Oldest &rarr; Latest)</div>
-        <svg viewBox="0 0 ${w} ${h}" class="h-28 w-full" role="img" aria-label="Historical Net WPM trend">
-          <path d="${dPath}" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          ${ordered.map((s, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(s.netWpm).toFixed(1)}" r="3" fill="${s.passed ? '#059669' : '#d97706'}" />`).join('')}
-          <text x="4" y="${padT + 8}" font-size="10" fill="#64748b">${Math.round(maxY)}</text>
-          <text x="10" y="${h - padB}" font-size="10" fill="#64748b">0</text>
-        </svg>
-      `;
-
-      historyTableBody.innerHTML = sessions
-        .map(
-          (s) => `
-          <tr>
-            <td class="px-3 py-2 text-slate-600">${escapeHtml(s.timestamp)}</td>
-            <td class="px-3 py-2 font-medium text-slate-900">${escapeHtml(s.presetLabel)}</td>
-            <td class="px-3 py-2 capitalize text-slate-600">${escapeHtml(s.mode)}</td>
-            <td class="px-3 py-2 font-mono font-bold text-blue-900">${s.netWpm.toFixed(1)}</td>
-            <td class="px-3 py-2 font-mono text-slate-700">${s.grossWpm.toFixed(1)}</td>
-            <td class="px-3 py-2 font-mono text-slate-700">${s.accuracy.toFixed(1)}%</td>
-            <td class="px-3 py-2 font-mono text-slate-600">${s.backspacesUsed}</td>
-            <td class="px-3 py-2">
-              <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                s.passed ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-950'
-              }">${s.passed ? 'Pass' : 'Needs Practice'}</span>
-            </td>
-          </tr>
-        `
-        )
-        .join('');
-    }
-
     function launchWeakKeyDrill(): void {
       const { keys, text } = generateWeakKeyDrill(lastMissedChars);
       setTab('practice');
@@ -1506,10 +1323,10 @@ const jsonLd = [
       resetTest(true);
     }
 
-    // Event Listeners: Tabs & Presets
+    // Event Listeners: Tabs & Controls
     for (const t of tabs) {
       t.addEventListener('click', () => {
-        const mode = t.dataset.modeTab as 'exam' | 'practice' | 'history';
+        const mode = t.dataset.modeTab as 'exam' | 'practice';
         setTab(mode);
       });
     }
@@ -1658,8 +1475,8 @@ const jsonLd = [
       } else if (e.key === 'Enter' && Date.now() - tabPressedAt < 900) {
         e.preventDefault();
         tabPressedAt = 0;
-        if (activeTab !== 'history') resetTest(true);
-      } else if (e.key === 'Escape' && activeTab !== 'history' && document.activeElement !== customPassageInput) {
+        resetTest(true);
+      } else if (e.key === 'Escape' && document.activeElement !== customPassageInput) {
         resetTest(true);
       }
     });
@@ -1686,28 +1503,7 @@ const jsonLd = [
       a.click();
     });
 
-    btnExportCsv.addEventListener('click', () => {
-      const sessions = loadHistory();
-      if (sessions.length === 0) return;
-      const csv = exportHistoryToCsv(sessions);
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `sakarijobs-typing-history-${Date.now()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    btnClearHistory.addEventListener('click', () => {
-      if (window.confirm('Clear all saved typing sessions from this browser?')) {
-        clearHistory();
-        renderHistory();
-      }
-    });
-
     // Boot
-    updateHistoryBadge(loadHistory().length);
     applyFontSize();
     updateInputRuleHint();
     void ensurePassagesLoaded();

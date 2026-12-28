@@ -39,31 +39,6 @@ export interface TimelineSample {
   accuracy: number;
 }
 
-export interface HistorySession {
-  id: string;
-  timestamp: string;
-  presetId: string;
-  presetLabel: string;
-  mode: 'exam' | 'practice' | 'drill';
-  durationMinutes: number;
-  elapsedSeconds: number;
-  targetWpm: number;
-  minAccuracy: number;
-  grossWpm: number;
-  netWpm: number;
-  accuracy: number;
-  projectedKdph: number;
-  correctWords: number;
-  wrongWords: number;
-  skippedWords: number;
-  extraWords: number;
-  backspacesUsed: number;
-  passed: boolean;
-}
-
-export const HISTORY_STORAGE_KEY = 'sakarijobs_typing_history_v1';
-export const MAX_HISTORY_ENTRIES = 25;
-
 // Cached Intl.Segmenter instance for Unicode-safe grapheme counting
 const segmenter: Intl.Segmenter | null =
   typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
@@ -318,90 +293,6 @@ export function formatTimeMMSS(totalSeconds: number): string {
   const mins = Math.floor(s / 60);
   const secs = s % 60;
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
-/**
- * LocalStorage session history helpers (max 25 entries).
- */
-export function loadHistory(): HistorySession[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, MAX_HISTORY_ENTRIES) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveHistorySession(session: HistorySession): HistorySession[] {
-  const current = loadHistory();
-  const next = [session, ...current].slice(0, MAX_HISTORY_ENTRIES);
-  try {
-    window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // Ignore quota/storage errors gracefully
-  }
-  return next;
-}
-
-export function clearHistory(): void {
-  try {
-    window.localStorage.removeItem(HISTORY_STORAGE_KEY);
-  } catch {
-    // Ignore
-  }
-}
-
-export function exportHistoryToCsv(sessions: HistorySession[]): string {
-  const headers = [
-    'Date',
-    'Preset',
-    'Mode',
-    'Duration (min)',
-    'Elapsed (sec)',
-    'Target WPM',
-    'Min Accuracy (%)',
-    'Net WPM',
-    'Gross WPM',
-    'Accuracy (%)',
-    'Projected KDPH',
-    'Correct Words',
-    'Wrong Words',
-    'Skipped Words',
-    'Extra Words',
-    'Backspaces',
-    'Verdict',
-  ];
-  const escapeCsv = (val: string | number | boolean) => {
-    const s = String(val);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const rows = sessions.map((s) =>
-    [
-      s.timestamp,
-      s.presetLabel,
-      s.mode,
-      s.durationMinutes,
-      Math.round(s.elapsedSeconds),
-      s.targetWpm,
-      s.minAccuracy,
-      s.netWpm,
-      s.grossWpm,
-      s.accuracy,
-      s.projectedKdph,
-      s.correctWords,
-      s.wrongWords,
-      s.skippedWords,
-      s.extraWords,
-      s.backspacesUsed,
-      s.passed ? 'Pass' : 'Needs Practice',
-    ]
-      .map(escapeCsv)
-      .join(',')
-  );
-  return [headers.join(','), ...rows].join('\n');
 }
 
 /**
