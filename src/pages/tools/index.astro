@@ -3,17 +3,34 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Tools — Age Calculator & Photo Resizer"
-  description="Privacy-first, zero-upload browser tools for Indian government exam aspirants: Age Eligibility Calculator and Photo & Signature Resizer."
+  title="Tools — Typing Test, Age Calculator & Photo Resizer"
+  description="Privacy-first, zero-upload browser tools for Indian government exam aspirants: Typing Test Simulator, Age Eligibility Calculator, and Photo & Signature Resizer."
   canonicalPath="/tools"
 >
   <section class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
     <h1 class="text-3xl font-extrabold text-slate-900">Tools</h1>
     <p class="mt-2 max-w-2xl text-sm text-slate-600">
-      Built specifically for SSC, UPSC, IBPS, RRB, and State PSC applications. All calculations and image processing run locally in your browser—your personal documents are never uploaded to any server.
+      Built specifically for SSC, UPSC, IBPS, RRB, High Court, and State PSC applications. All calculations, typing evaluation, and image processing run locally in your browser—your personal data is never uploaded to any server.
     </p>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-2">
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">
+            Typing Test &amp; Practice Simulator
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Practice timed typing tests with exam presets (PSPCL, Madras HC, JKSSB, UP Police, BPO), strict Backspace rules, weak-key drills, Unicode custom passages, and local history.
+          </p>
+        </div>
+        <a
+          href="/tools/typing-test"
+          class="mt-6 inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+        >
+          Launch Typing Test
+        </a>
+      </article>
+
       <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div>
           <h2 class="text-xl font-bold text-slate-900">

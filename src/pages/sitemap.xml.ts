@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
     { path: '/tools', priority: '0.8' },
     { path: '/tools/age-calculator', priority: '0.8' },
     { path: '/tools/photo-resizer', priority: '0.8' },
+    { path: '/tools/typing-test', priority: '0.9' },
     { path: '/about', priority: '0.6' },
     { path: '/editorial-policy', priority: '0.5' },
     { path: '/contact', priority: '0.5' },

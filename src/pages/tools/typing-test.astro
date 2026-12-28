@@ -1,0 +1,1736 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/config/site';
+import {
+  TYPING_PRESETS,
+  PASSAGE_CATEGORIES,
+  DURATION_OPTIONS,
+  BACKSPACE_MODE_LABELS,
+} from '@/data/typingPresets';
+
+const canonicalPath = '/tools/typing-test';
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
+
+const faqs = [
+  {
+    question: 'How are Gross WPM, Net WPM, and Accuracy calculated in this typing simulator?',
+    answer:
+      'Gross WPM equals (Total Characters Typed ÷ 5) ÷ Minutes Elapsed. Net WPM subtracts uncorrected error words per minute: max(0, ((Total Characters Typed ÷ 5) − Uncorrected Error Words) ÷ Minutes Elapsed). Accuracy % equals (Correct Characters ÷ Total Characters Typed) × 100, clamped cleanly between 0% and 100%.',
+  },
+  {
+    question: 'How do Backspace rules work in Exam Test Mode vs. Custom Mode?',
+    answer:
+      'By default, presets allow normal Backspace correction where supported. In Custom Mode (or strict practice), you can switch to Current Word Only (blocks jumping back across a completed space) or Disabled (blocks Backspace, Delete, and Ctrl/Cmd+Backspace entirely).',
+  },
+  {
+    question: 'Does this tool emulate Hindi Inscript, Punjabi Gurmukhi, or Tamil MCL BHARATHI fonts?',
+    answer:
+      'No legacy desktop font is faked. For UP Police (Hindi Inscript Unicode), PSPCL (Punjabi probation typing), and Madras High Court (MCL BHARATHI Windows font), you can paste Unicode Devanagari, Gurmukhi, or Tamil passages in Custom Mode using your OS keyboard layout—with grapheme-safe character counting.',
+  },
+  {
+    question: 'Can I prepare effectively using a mobile phone touchscreen?',
+    answer:
+      'The simulator runs on mobile devices, and you can connect a Bluetooth or OTG physical keyboard. However, official SSC, High Court, Police, State PSC, and BPO typing tests always use a desktop physical keyboard, so practise on a physical keyboard before exam day.',
+  },
+  {
+    question: 'Are my typed passages, results, or custom text uploaded to any server?',
+    answer:
+      'Never. This tool runs 100% client-side inside your browser. Your typed text, custom passages, PNG scorecards, and last 25 history sessions stay strictly on your own device (in localStorage).',
+  },
+  {
+    question: 'How can I go from 25 WPM to 35+ WPM with 90%+ accuracy in 30 days?',
+    answer:
+      'Spend the first 10 days on accuracy-first drills (Home/Top/Bottom rows and punctuation) at steady rhythm without looking at keys. Spend days 11–20 running daily 5-minute weak-key and passage sessions targeting 92%+ accuracy. Spend days 21–30 doing full 10-minute Exam Mode simulations under strict no-paste rules.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Free Typing Test & Practice Tool for Govt & BPO Exams',
+    url: canonicalUrl,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any (Browser-based)',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR',
+    },
+    description:
+      'Free, distraction-free, client-side typing test simulator and practice tool with exam presets for PSPCL Clerk, Madras High Court, JKSSB Junior Assistant, UP Police Ministerial, and BPO roles.',
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_CONFIG.url}/tools` },
+      { '@type': 'ListItem', position: 3, name: 'Typing Test Simulator', item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Free Typing Test & Practice Tool for Govt & BPO Exams"
+  description="Practice online typing tests free with zero uploads. Exam presets for PSPCL Clerk (30 WPM), Madras HC (45 WPM), JKSSB JA (35 WPM), UP Police Ministerial (85% accuracy), BPO Chat/Voice, weak-key drills, Unicode custom mode & PNG scorecard."
+  canonicalPath={canonicalPath}
+  activeSection="student-tools"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-3 text-xs text-slate-600">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/tools" class="hover:text-blue-700 hover:underline">Tools</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-900">Typing Test &amp; Practice</li>
+      </ol>
+    </nav>
+
+    <!-- Hero Header (Navy + Gold brand accent) -->
+    <header class="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-blue-900 p-5 text-white shadow-sm sm:p-7">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-3xl">
+          <h1 class="text-2xl font-extrabold tracking-tight !text-white sm:text-3xl">
+            Free Typing Test &amp; Practice Tool for Govt &amp; BPO Exams
+          </h1>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-200">
+            Distraction-free, 100% browser-based typing simulator with real exam presets, strict Backspace &amp; no-paste controls, Unicode custom mode, weak-key drills, and local progress tracking.
+          </p>
+        </div>
+        <div class="shrink-0 text-xs font-medium text-amber-300 sm:text-right">
+          <div>Zero server uploads</div>
+          <div class="text-slate-300">Works offline once loaded</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-blocking Mobile Touch Notice -->
+    <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-950 sm:hidden" role="note">
+      <span class="mt-0.5 shrink-0 font-bold" aria-hidden="true">!</span>
+      <p>
+        <strong>Tip:</strong> Real typing exams use a desktop physical keyboard. You can still test here or connect a Bluetooth/OTG keyboard.
+      </p>
+    </div>
+
+    <!-- Primary Mode Tabs -->
+    <div
+      role="tablist"
+      aria-label="Typing simulator modes"
+      class="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-2"
+    >
+      <button
+        type="button"
+        role="tab"
+        id="tab-exam"
+        aria-selected="true"
+        aria-controls="panel-workspace"
+        data-mode-tab="exam"
+        class="typing-tab rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition"
+      >
+        Exam Test Mode
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-practice"
+        aria-selected="false"
+        aria-controls="panel-practice-tools"
+        data-mode-tab="practice"
+        class="typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100"
+      >
+        Practice &amp; Drills
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-history"
+        aria-selected="false"
+        aria-controls="panel-history"
+        data-mode-tab="history"
+        class="typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100"
+      >
+        History &amp; Progress
+        <span id="history-count-badge" class="ml-1.5 hidden rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">0</span>
+      </button>
+    </div>
+
+    <!-- ==================== EXAM / PRACTICE WORKSPACE ==================== -->
+    <section id="panel-workspace" class="mt-5 space-y-4">
+      <!-- Exam Presets Selector -->
+      <div id="preset-selector-card" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600">Select Exam Preset</h2>
+          <a
+            id="preset-article-link"
+            href={TYPING_PRESETS[0].articleHref}
+            class="text-xs font-semibold text-blue-700 hover:underline"
+          >
+            {TYPING_PRESETS[0].articleLabel} &rarr;
+          </a>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Exam preset choices">
+          {
+            TYPING_PRESETS.map((preset, idx) => (
+              <button
+                type="button"
+                data-preset-id={preset.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'preset-pill rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-blue-700 sm:text-[13px]',
+                  idx === 0
+                    ? 'bg-blue-900 text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-800 hover:bg-slate-200',
+                ]}
+              >
+                {preset.shortLabel}
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Preset Summary & Honest Caveats -->
+        <div id="preset-meta-box" class="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <strong id="preset-title-display" class="text-slate-900">{TYPING_PRESETS[0].examTitle}</strong>
+            <span id="preset-summary-display" class="font-medium text-blue-900">{TYPING_PRESETS[0].summaryText}</span>
+          </div>
+          <p id="preset-editable-note" class="mt-1 text-slate-600">{TYPING_PRESETS[0].editableNote}</p>
+          <p id="preset-language-note" class="mt-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 font-medium text-amber-950">
+            {TYPING_PRESETS[0].languageNote}
+          </p>
+        </div>
+
+        <!-- Controls Row -->
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <label class="block text-xs font-semibold text-slate-700">
+            Duration
+            <select
+              id="ctrl-duration"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            >
+              {DURATION_OPTIONS.map((m) => (
+                <option value={String(m)} selected={m === 10}>{m} min</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="block text-xs font-semibold text-slate-700">
+            Target WPM
+            <input
+              id="ctrl-target-wpm"
+              type="number"
+              min="15"
+              max="80"
+              value="30"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            />
+          </label>
+
+          <label class="block text-xs font-semibold text-slate-700">
+            Min. Accuracy %
+            <input
+              id="ctrl-min-acc"
+              type="number"
+              min="80"
+              max="100"
+              value="90"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            />
+          </label>
+
+          <label class="block text-xs font-semibold text-slate-700">
+            Backspace Rule
+            <select
+              id="ctrl-backspace"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            >
+              {Object.entries(BACKSPACE_MODE_LABELS).map(([k, label]) => (
+                <option value={k}>{label}</option>
+              ))}
+            </select>
+          </label>
+
+          <label class="block text-xs font-semibold text-slate-700">
+            Font Size
+            <select
+              id="ctrl-font-size"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            >
+              <option value="sm">Small (S)</option>
+              <option value="md" selected>Medium (M)</option>
+              <option value="lg">Large (L)</option>
+            </select>
+          </label>
+
+          <label class="block text-xs font-semibold text-slate-700">
+            Word Highlighting
+            <select
+              id="ctrl-highlight"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            >
+              <option value="on" selected>On (Guided)</option>
+              <option value="off">Off (Strict CBT)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Passage Category + Specific Passage Picker -->
+        <div id="passage-picker-row" class="mt-3 grid gap-3 sm:grid-cols-2">
+          <label class="block text-xs font-semibold text-slate-700">
+            Passage Category
+            <select
+              id="ctrl-passage-category"
+              class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+            >
+              {PASSAGE_CATEGORIES.map((cat) => (
+                <option value={cat}>{cat}</option>
+              ))}
+            </select>
+          </label>
+          <div class="flex items-end gap-2">
+            <label class="block flex-1 text-xs font-semibold text-slate-700">
+              Passage
+              <select
+                id="ctrl-passage-select"
+                class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900"
+              >
+                <option value="">Loading passages...</option>
+              </select>
+            </label>
+            <button
+              type="button"
+              id="btn-random-passage"
+              class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              Shuffle
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Unicode Passage Box -->
+        <div id="custom-passage-wrap" class="mt-3 hidden rounded-xl border border-blue-200 bg-blue-50/50 p-3">
+          <label for="custom-passage-input" class="block text-xs font-semibold text-slate-800">
+            Paste Custom Passage (Supports English, हिंदी Devanagari, ਪੰਜਾਬੀ Gurmukhi, தமிழ் Tamil)
+          </label>
+          <textarea
+            id="custom-passage-input"
+            rows="3"
+            placeholder="Paste any Unicode passage here and click Load Custom Passage..."
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900"
+          ></textarea>
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btn-load-custom"
+              class="rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+            >
+              Load Custom Passage
+            </button>
+            <span class="text-[11px] text-slate-600">Uses grapheme-safe counting (<code>Intl.Segmenter</code>) for Indic scripts.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided Drills Panel (shown in Practice & Drills tab) -->
+      <div id="panel-practice-tools" class="hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Guided Keyboard &amp; Accuracy Drills</h2>
+            <p class="text-xs text-slate-600">Build muscle memory before taking full timed exam simulations.</p>
+          </div>
+          <button
+            type="button"
+            id="btn-weak-key-drill"
+            class="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+          >
+            Practice Missed Keys (60s)
+          </button>
+        </div>
+
+        <div id="drill-cards-grid" class="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          <!-- Populated lazily from typingPassages.ts -->
+          <p class="text-xs text-slate-500">Loading guided drills...</p>
+        </div>
+      </div>
+
+      <!-- Distraction-Free Typing Workspace (ZERO ADS ANYWHERE NEAR) -->
+      <div
+        id="typing-workspace-card"
+        class="rounded-2xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+      >
+        <!-- Live Metrics Strip -->
+        <div class="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
+          <div class="rounded-xl bg-slate-900 px-3 py-2 text-center text-white">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Time Left</div>
+            <div id="stat-timer" class="font-mono text-lg font-extrabold tabular-nums sm:text-xl">10:00</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Net WPM</div>
+            <div id="stat-net-wpm" class="font-mono text-lg font-extrabold text-blue-900 tabular-nums sm:text-xl">0.0</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Gross WPM</div>
+            <div id="stat-gross-wpm" class="font-mono text-lg font-extrabold text-slate-800 tabular-nums sm:text-xl">0.0</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Accuracy</div>
+            <div id="stat-accuracy" class="font-mono text-lg font-extrabold text-emerald-700 tabular-nums sm:text-xl">100%</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Live Errors</div>
+            <div id="stat-errors" class="font-mono text-lg font-extrabold text-rose-700 tabular-nums sm:text-xl">0</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Backspaces</div>
+            <div id="stat-backspaces" class="font-mono text-lg font-extrabold text-slate-700 tabular-nums sm:text-xl">0</div>
+          </div>
+        </div>
+
+        <!-- Status Announcement Bar -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <p id="typing-status-msg" aria-live="polite" class="font-semibold text-blue-900">
+            Start typing below to begin the timer.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 text-slate-500">
+            <span id="active-passage-title" class="font-medium text-slate-700"></span>
+            <span class="hidden sm:inline">&middot; Esc: Reset &middot; Tab + Enter: Retry</span>
+          </div>
+        </div>
+
+        <!-- Auto-Scrolling Passage Box (scrolls internally ONLY) -->
+        <div
+          id="passage-display"
+          tabindex="-1"
+          aria-label="Reference passage to type"
+          class="mt-3 h-48 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans text-lg leading-9 tracking-normal text-slate-700 select-none sm:h-52 sm:p-5"
+        >
+          Loading passage...
+        </div>
+
+        <!-- Strict Typing Input Box -->
+        <div class="mt-3">
+          <label for="typing-input" class="sr-only">Type the passage text here</label>
+          <textarea
+            id="typing-input"
+            rows="4"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            data-gramm="false"
+            placeholder="Start typing the passage above here..."
+            class="w-full resize-none rounded-xl border-2 border-slate-300 bg-white p-4 font-sans text-lg leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"
+          ></textarea>
+          <p id="input-rule-hint" class="mt-1.5 text-[11px] text-slate-500">
+            Exam hygiene active: spellcheck/autocorrect disabled · paste blocked in Exam Test Mode.
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btn-finish-early"
+              class="rounded-lg bg-blue-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-800 sm:text-sm"
+            >
+              Finish Early &amp; Score
+            </button>
+            <button
+              type="button"
+              id="btn-reset-test"
+              class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 sm:text-sm"
+            >
+              Reset (Esc)
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-sound-toggle"
+            aria-pressed="false"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            Sound: Off
+          </button>
+        </div>
+      </div>
+
+      <!-- End-of-Test Scorecard & Diff Review -->
+      <div
+        id="scorecard-panel"
+        class="hidden rounded-2xl border-2 border-blue-200 bg-white p-5 shadow-sm sm:p-7"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span id="sc-verdict-badge" class="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-900">
+              Target Met · Pass
+            </span>
+            <h2 id="sc-title" class="mt-2 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Test Results Scorecard
+            </h2>
+            <p class="mt-0.5 text-xs text-slate-500">
+              Practice simulation only — official evaluation rules and software vary by exam board.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-download-png"
+              class="rounded-lg bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+            >
+              Download Result Card (PNG)
+            </button>
+            <button
+              type="button"
+              id="btn-sc-weak-keys"
+              class="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+            >
+              Practice Missed Keys (60s)
+            </button>
+            <button
+              type="button"
+              id="btn-sc-retry"
+              class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-100"
+            >
+              Retry Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Scorecard Grid -->
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl bg-slate-900 p-4 text-white">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Net WPM</div>
+            <div id="sc-net-wpm" class="mt-1 font-mono text-3xl font-extrabold tabular-nums">0</div>
+            <div id="sc-target-cmp" class="mt-1 text-[11px] text-slate-300">Target: 30 WPM</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Gross WPM</div>
+            <div id="sc-gross-wpm" class="mt-1 font-mono text-3xl font-extrabold text-slate-900 tabular-nums">0</div>
+            <div id="sc-elapsed" class="mt-1 text-[11px] text-slate-500">Elapsed: 00:00</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Accuracy</div>
+            <div id="sc-accuracy" class="mt-1 font-mono text-3xl font-extrabold text-emerald-700 tabular-nums">0%</div>
+            <div id="sc-acc-cmp" class="mt-1 text-[11px] text-slate-500">Min: 90%</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Projected KDPH</div>
+            <div id="sc-kdph" class="mt-1 font-mono text-3xl font-extrabold text-blue-900 tabular-nums">0</div>
+            <div id="sc-backspaces" class="mt-1 text-[11px] text-slate-500">Backspaces: 0</div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-700">
+          <span>Correct Words: <strong id="sc-correct-words" class="text-emerald-800">0</strong></span>
+          <span>Wrong Words: <strong id="sc-wrong-words" class="text-rose-800">0</strong></span>
+          <span>Skipped Words: <strong id="sc-skipped-words" class="text-amber-800">0</strong></span>
+          <span>Extra Words: <strong id="sc-extra-words" class="text-purple-800">0</strong></span>
+          <span id="sc-missed-keys-summary">Top Missed Keys: <strong>None</strong></span>
+        </div>
+
+        <!-- Inline SVG WPM-Over-Time Chart -->
+        <div class="mt-5">
+          <h3 class="text-sm font-bold text-slate-900">WPM Over Time (5-Second Samples)</h3>
+          <div id="sc-chart-wrap" class="mt-2 rounded-xl border border-slate-200 bg-slate-50 p-3"></div>
+        </div>
+
+        <!-- Word-by-Word Diff Review -->
+        <div class="mt-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Word-by-Word Diff Review</h3>
+            <div class="flex flex-wrap gap-3 text-[11px] text-slate-600">
+              <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-900">Correct</span>
+              <span class="rounded bg-rose-100 px-1.5 py-0.5 text-rose-900 line-through">Wrong (Expected → Typed)</span>
+              <span class="rounded bg-amber-100 px-1.5 py-0.5 text-amber-950 underline decoration-dotted">Skipped / Extra</span>
+            </div>
+          </div>
+          <div
+            id="sc-diff-review"
+            class="mt-2 flex max-h-60 flex-wrap gap-1.5 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HISTORY & PROGRESS TAB ==================== -->
+    <section id="panel-history" class="mt-5 hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Local History &amp; Progress (Last 25 Sessions)</h2>
+          <p class="text-xs text-slate-600">Stored privately in your browser's localStorage — never uploaded.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            id="btn-export-csv"
+            class="rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-800"
+          >
+            Export CSV
+          </button>
+          <button
+            type="button"
+            id="btn-clear-history"
+            class="rounded-lg border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+          >
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <div id="history-trend-wrap" class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3"></div>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+        <table class="w-full min-w-[680px] border-collapse text-left text-xs">
+          <thead class="bg-slate-100 text-slate-800">
+            <tr>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Date</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Preset</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Mode</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Net WPM</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Gross</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Accuracy</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Backspaces</th>
+              <th class="border-b border-slate-200 px-3 py-2.5 font-semibold">Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body" class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td colspan="8" class="px-4 py-6 text-center text-slate-500">
+                No completed typing sessions yet. Complete a test to track your progress here.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== COMPANION EDITORIAL GUIDE (BELOW TOOL) ==================== -->
+    <article class="mt-12 space-y-8">
+      <!-- Exam-Wise Typing Requirements Table -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
+        <h2 class="text-xl font-bold text-slate-900">Exam-Wise Typing Requirements Comparison</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Verified speed, accuracy, and language rules from active recruitment hubs published on {SITE_CONFIG.name}.
+        </p>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="table-sticky-col w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Exam / Drive</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">English Speed</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Accuracy / Passing</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Regional Language Note</th>
+                <th class="border-b border-slate-200 px-4 py-3 font-semibold">Full Guide</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">PSPCL Clerk (CRA 319/2026)</td>
+                <td class="px-4 py-3">30 WPM</td>
+                <td class="px-4 py-3">Qualifying (probation)</td>
+                <td class="px-4 py-3">Punjabi 30 WPM also required during 3-yr probation</td>
+                <td class="px-4 py-3">
+                  <a href="/jobs/pspcl-clerk-recruitment-2026-27-cra-319-450-posts" class="font-semibold text-blue-700 hover:underline">View Guide &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">Madras HC Jr. Transcriptor (212/2026)</td>
+                <td class="px-4 py-3">45 WPM (10 min)</td>
+                <td class="px-4 py-3">Min. 45 / 100 marks</td>
+                <td class="px-4 py-3">Tamil 45 WPM strictly on <code>MCL BHARATHI</code> font</td>
+                <td class="px-4 py-3">
+                  <a href="/jobs/madras-high-court-recruitment-2026-27-notification-212-143-posts" class="font-semibold text-blue-700 hover:underline">View Guide &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">JKSSB Junior Assistant (Advt. 13/2026)</td>
+                <td class="px-4 py-3">35 WPM</td>
+                <td class="px-4 py-3">&ge; 90% Accuracy (20 M)</td>
+                <td class="px-4 py-3">English computer type test (duration editable in preset)</td>
+                <td class="px-4 py-3">
+                  <a href="/jobs/jkssb-junior-assistant-recruitment-2026-27-advt-13-409-posts" class="font-semibold text-blue-700 hover:underline">View Guide &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">UP Police SI/ASI Ministerial (01/2026)</td>
+                <td class="px-4 py-3">30 WPM</td>
+                <td class="px-4 py-3">&ge; 85% Accuracy</td>
+                <td class="px-4 py-3">Hindi 25 WPM Inscript Unicode (15 WPM ASI Accounts)</td>
+                <td class="px-4 py-3">
+                  <a href="/jobs/up-police-si-confidential-asi-clerk-accounts-recruitment-2026" class="font-semibold text-blue-700 hover:underline">View Guide &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-slate-900">BPO / Chat Support (Tech Mahindra style)</td>
+                <td class="px-4 py-3">25–30 WPM</td>
+                <td class="px-4 py-3">&ge; 90% Accuracy (5 min)</td>
+                <td class="px-4 py-3">Blended / chat email clarity (Versant VWT/VETI paired)</td>
+                <td class="px-4 py-3">
+                  <a href="/jobs/tech-mahindra-kolkata-bpo-walk-in-recruitment-2026-27" class="font-semibold text-blue-700 hover:underline">View Guide &rarr;</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Formulas & Worked Example -->
+      <section class="grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 class="text-lg font-bold text-slate-900">WPM, KDPH &amp; Accuracy Formulas</h2>
+          <ul class="mt-3 space-y-2 text-sm text-slate-700">
+            <li><strong>Gross WPM</strong> = <code>(Total Characters Typed ÷ 5) ÷ Minutes Elapsed</code></li>
+            <li><strong>Net WPM</strong> = <code>max(0, ((Total Chars ÷ 5) − Uncorrected Error Words) ÷ Minutes)</code></li>
+            <li><strong>Accuracy %</strong> = <code>(Correct Characters ÷ Total Characters Typed) × 100</code></li>
+            <li><strong>Projected KDPH</strong> = <code>(Total Characters Typed ÷ Minutes Elapsed) × 60</code></li>
+          </ul>
+          <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 p-3.5 text-xs leading-relaxed text-slate-800">
+            <strong>Worked Example (10-minute test):</strong> Suppose you type <strong>1,800 characters</strong> (360 standard 5-character words) with <strong>10 uncorrected error words</strong> and <strong>1,710 correct characters</strong>:
+            <ul class="mt-1.5 list-disc space-y-0.5 pl-4">
+              <li>Gross WPM = <code>(1,800 ÷ 5) ÷ 10 = 36.0 WPM</code></li>
+              <li>Net WPM = <code>((1,800 ÷ 5) − 10) ÷ 10 = 35.0 WPM</code></li>
+              <li>Accuracy = <code>(1,710 ÷ 1,800) × 100 = 95.0%</code></li>
+              <li>Projected KDPH = <code>(1,800 ÷ 10) × 60 = 10,800 key depressions/hr</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 class="text-lg font-bold text-slate-900">Practice Mode vs. Strict CBT Exam Mode</h2>
+          <div class="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full border-collapse text-left text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-slate-800">
+                <tr>
+                  <th class="border-b border-slate-200 px-3 py-2 font-semibold">Feature</th>
+                  <th class="border-b border-slate-200 px-3 py-2 font-semibold">Practice &amp; Drills</th>
+                  <th class="border-b border-slate-200 px-3 py-2 font-semibold">Exam Test Mode</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="px-3 py-2 font-medium text-slate-900">Paste / Drop</td>
+                  <td class="px-3 py-2 text-slate-600">Allowed for Custom text</td>
+                  <td class="px-3 py-2 font-medium text-rose-700">Strictly blocked</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium text-slate-900">Word Highlight</td>
+                  <td class="px-3 py-2 text-slate-600">On (guided)</td>
+                  <td class="px-3 py-2 text-slate-700">Preset / Off option</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium text-slate-900">Backspace Control</td>
+                  <td class="px-3 py-2 text-slate-600">Allowed</td>
+                  <td class="px-3 py-2 text-slate-700">Allowed / Word / Disabled</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium text-slate-900">Weak-Key Drills</td>
+                  <td class="px-3 py-2 text-slate-600">Built-in 60s generator</td>
+                  <td class="px-3 py-2 text-slate-700">Offered post-test</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Practical Accuracy Tips -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
+        <h2 class="text-xl font-bold text-slate-900">5 Practical Accuracy Tips That Beat Raw Bursts</h2>
+        <ol class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <li class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+            <strong class="block text-slate-900">1. Chase Rhythm, Not Speed</strong>
+            A calm 36 WPM beats frantic 45 WPM bursts followed by pauses and heavy Backspace fixing.
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+            <strong class="block text-slate-900">2. Never Skip Punctuation</strong>
+            High Court and UP Police exams count missing commas, periods, and capitals as full errors.
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+            <strong class="block text-slate-900">3. Lock Eyes on the Passage</strong>
+            Train with Word Highlighting off during the final week so exam-day plain screens feel natural.
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+            <strong class="block text-slate-900">4. Fix Weak Keys First</strong>
+            Use the post-test 60-second missed-key drill right away—5 error keys often cause 60% of drops.
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
+            <strong class="block text-slate-900">5. Practise on Exam Hardware</strong>
+            Switch to a standard wired membrane desktop keyboard at least 2 weeks before your skill test.
+          </li>
+        </ol>
+      </section>
+
+      <!-- 6 Concise FAQs -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-7">
+        <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="mt-3 divide-y divide-slate-200">
+          {
+            faqs.map((faq) => (
+              <details class="group py-3.5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+                  <span>{faq.question}</span>
+                  <span class="shrink-0 text-slate-500 transition group-open:rotate-180" aria-hidden="true">▾</span>
+                </summary>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Cross-links to other tools -->
+      <section class="grid gap-4 sm:grid-cols-2">
+        <a
+          href="/tools/age-calculator"
+          class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-400 hover:bg-blue-50/40"
+        >
+          <h3 class="text-base font-bold text-slate-900">Government Exam Age Eligibility Calculator</h3>
+          <p class="mt-1 text-xs text-slate-600">Check your exact age in Years, Months, and Days with category relaxations.</p>
+          <span class="mt-2 inline-block text-xs font-semibold text-blue-700">Open Age Calculator &rarr;</span>
+        </a>
+        <a
+          href="/tools/photo-resizer"
+          class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-400 hover:bg-blue-50/40"
+        >
+          <h3 class="text-base font-bold text-slate-900">Exam Photo &amp; Signature Resizer</h3>
+          <p class="mt-1 text-xs text-slate-600">Resize passport photos (20–50 KB) and signatures (10–20 KB) locally.</p>
+          <span class="mt-2 inline-block text-xs font-semibold text-blue-700">Open Photo Resizer &rarr;</span>
+        </a>
+      </section>
+    </article>
+  </div>
+
+  <script>
+    import { TYPING_PRESETS, type TypingPreset, type BackspaceMode, type PassageCategory } from '@/data/typingPresets';
+    import {
+      evaluateTypingSession,
+      evaluatePassStatus,
+      formatTimeMMSS,
+      generateWeakKeyDrill,
+      generateResultCardDataUrl,
+      loadHistory,
+      saveHistorySession,
+      clearHistory,
+      exportHistoryToCsv,
+      playKeyClick,
+      splitGraphemes,
+      tokenizeWords,
+      normalizePassage,
+      type TimelineSample,
+      type HistorySession,
+    } from '@/lib/typingEngine';
+    import type { TypingPassage, TypingDrill } from '@/data/typingPassages';
+
+    // DOM References
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mode-tab]'));
+    const panelWorkspace = document.getElementById('panel-workspace')!;
+    const presetSelectorCard = document.getElementById('preset-selector-card')!;
+    const panelPracticeTools = document.getElementById('panel-practice-tools')!;
+    const panelHistory = document.getElementById('panel-history')!;
+    const historyCountBadge = document.getElementById('history-count-badge')!;
+
+    const presetPills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-preset-id]'));
+    const presetArticleLink = document.getElementById('preset-article-link') as HTMLAnchorElement;
+    const presetTitleDisplay = document.getElementById('preset-title-display')!;
+    const presetSummaryDisplay = document.getElementById('preset-summary-display')!;
+    const presetEditableNote = document.getElementById('preset-editable-note')!;
+    const presetLanguageNote = document.getElementById('preset-language-note')!;
+
+    const ctrlDuration = document.getElementById('ctrl-duration') as HTMLSelectElement;
+    const ctrlTargetWpm = document.getElementById('ctrl-target-wpm') as HTMLInputElement;
+    const ctrlMinAcc = document.getElementById('ctrl-min-acc') as HTMLInputElement;
+    const ctrlBackspace = document.getElementById('ctrl-backspace') as HTMLSelectElement;
+    const ctrlFontSize = document.getElementById('ctrl-font-size') as HTMLSelectElement;
+    const ctrlHighlight = document.getElementById('ctrl-highlight') as HTMLSelectElement;
+    const ctrlPassageCategory = document.getElementById('ctrl-passage-category') as HTMLSelectElement;
+    const ctrlPassageSelect = document.getElementById('ctrl-passage-select') as HTMLSelectElement;
+    const passagePickerRow = document.getElementById('passage-picker-row')!;
+    const btnRandomPassage = document.getElementById('btn-random-passage')!;
+
+    const customPassageWrap = document.getElementById('custom-passage-wrap')!;
+    const customPassageInput = document.getElementById('custom-passage-input') as HTMLTextAreaElement;
+    const btnLoadCustom = document.getElementById('btn-load-custom')!;
+    const drillCardsGrid = document.getElementById('drill-cards-grid')!;
+    const btnWeakKeyDrill = document.getElementById('btn-weak-key-drill')!;
+
+    const statTimer = document.getElementById('stat-timer')!;
+    const statNetWpm = document.getElementById('stat-net-wpm')!;
+    const statGrossWpm = document.getElementById('stat-gross-wpm')!;
+    const statAccuracy = document.getElementById('stat-accuracy')!;
+    const statErrors = document.getElementById('stat-errors')!;
+    const statBackspaces = document.getElementById('stat-backspaces')!;
+    const typingStatusMsg = document.getElementById('typing-status-msg')!;
+    const activePassageTitle = document.getElementById('active-passage-title')!;
+    const passageDisplay = document.getElementById('passage-display')!;
+    const typingInput = document.getElementById('typing-input') as HTMLTextAreaElement;
+    const inputRuleHint = document.getElementById('input-rule-hint')!;
+
+    const btnFinishEarly = document.getElementById('btn-finish-early')!;
+    const btnResetTest = document.getElementById('btn-reset-test')!;
+    const btnSoundToggle = document.getElementById('btn-sound-toggle')!;
+
+    const scorecardPanel = document.getElementById('scorecard-panel')!;
+    const scVerdictBadge = document.getElementById('sc-verdict-badge')!;
+    const scTitle = document.getElementById('sc-title')!;
+    const scNetWpm = document.getElementById('sc-net-wpm')!;
+    const scTargetCmp = document.getElementById('sc-target-cmp')!;
+    const scGrossWpm = document.getElementById('sc-gross-wpm')!;
+    const scElapsed = document.getElementById('sc-elapsed')!;
+    const scAccuracy = document.getElementById('sc-accuracy')!;
+    const scAccCmp = document.getElementById('sc-acc-cmp')!;
+    const scKdph = document.getElementById('sc-kdph')!;
+    const scBackspaces = document.getElementById('sc-backspaces')!;
+    const scCorrectWords = document.getElementById('sc-correct-words')!;
+    const scWrongWords = document.getElementById('sc-wrong-words')!;
+    const scSkippedWords = document.getElementById('sc-skipped-words')!;
+    const scExtraWords = document.getElementById('sc-extra-words')!;
+    const scMissedKeysSummary = document.getElementById('sc-missed-keys-summary')!;
+    const scChartWrap = document.getElementById('sc-chart-wrap')!;
+    const scDiffReview = document.getElementById('sc-diff-review')!;
+    const btnDownloadPng = document.getElementById('btn-download-png')!;
+    const btnScWeakKeys = document.getElementById('btn-sc-weak-keys')!;
+    const btnScRetry = document.getElementById('btn-sc-retry')!;
+
+    const historyTrendWrap = document.getElementById('history-trend-wrap')!;
+    const historyTableBody = document.getElementById('history-table-body')!;
+    const btnExportCsv = document.getElementById('btn-export-csv')!;
+    const btnClearHistory = document.getElementById('btn-clear-history')!;
+
+    // App State
+    let passagesData: TypingPassage[] = [];
+    let drillsData: TypingDrill[] = [];
+    let activeTab: 'exam' | 'practice' | 'history' = 'exam';
+    let activePreset: TypingPreset = TYPING_PRESETS[0];
+    let activePassageText = '';
+    let activePassageLabel = '';
+    let isDrillActive = false;
+    let durationSeconds = 600;
+    let soundEnabled = false;
+    let backspacesUsed = 0;
+    let isRunning = false;
+    let isFinished = false;
+    let startPerfMs = 0;
+    let rafId: number | null = null;
+    let tickIntervalId: number | null = null;
+    let lastSampleSec = 0;
+    let samples: TimelineSample[] = [];
+    let lastMissedChars: Record<string, number> = {};
+    let lastResultForPng: Parameters<typeof generateResultCardDataUrl>[0] | null = null;
+    let tabPressedAt = 0;
+    let lastTypedLen = 0;
+    let lastErrorCount = 0;
+
+    // Lazy-load passages & drills module
+    async function ensurePassagesLoaded(): Promise<void> {
+      if (passagesData.length > 0) return;
+      const mod = await import('@/data/typingPassages');
+      passagesData = mod.TYPING_PASSAGES;
+      drillsData = mod.GUIDED_DRILLS;
+      populatePassageSelect(activePreset.defaultCategory);
+      renderDrillCards();
+    }
+
+    function populatePassageSelect(category: PassageCategory, preferredId?: string): void {
+      const filtered = passagesData.filter((p) => p.category === category);
+      ctrlPassageSelect.innerHTML = '';
+      for (const p of filtered) {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.title;
+        ctrlPassageSelect.appendChild(opt);
+      }
+      if (filtered.length > 0) {
+        const chosen = filtered.find((p) => p.id === preferredId) ?? filtered[0];
+        ctrlPassageSelect.value = chosen.id;
+        setPassage(chosen.text, chosen.title, false);
+      }
+    }
+
+    function renderDrillCards(): void {
+      drillCardsGrid.innerHTML = '';
+      for (const d of drillsData) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'rounded-xl border border-slate-200 bg-slate-50 p-3 text-left transition hover:border-blue-400 hover:bg-blue-50/50';
+        btn.innerHTML = `
+          <div class="text-xs font-bold text-slate-900">${escapeHtml(d.label)}</div>
+          <p class="mt-1 text-[11px] leading-snug text-slate-600">${escapeHtml(d.description)}</p>
+          <span class="mt-2 inline-block text-[11px] font-semibold text-blue-700">Start (${d.durationSeconds}s) &rarr;</span>
+        `;
+        btn.addEventListener('click', () => {
+          setTab('practice');
+          durationSeconds = d.durationSeconds;
+          setPassage(d.text, d.label, true);
+          resetTest(false);
+          typingInput.focus();
+        });
+        drillCardsGrid.appendChild(btn);
+      }
+    }
+
+    function escapeHtml(s: string): string {
+      return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setPassage(text: string, label: string, drill: boolean): void {
+      activePassageText = normalizePassage(text);
+      activePassageLabel = label;
+      isDrillActive = drill;
+      activePassageTitle.textContent = label;
+      renderPassageDisplay('');
+    }
+
+    function applyFontSize(): void {
+      const size = ctrlFontSize.value;
+      const cls = size === 'sm' ? 'text-base leading-8' : size === 'lg' ? 'text-xl leading-10' : 'text-lg leading-9';
+      passageDisplay.className =
+        `mt-3 h-48 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-sans tracking-normal text-slate-700 select-none sm:h-52 sm:p-5 ${cls}`;
+      const inputCls = size === 'sm' ? 'text-base' : size === 'lg' ? 'text-xl' : 'text-lg';
+      typingInput.className =
+        `w-full resize-none rounded-xl border-2 border-slate-300 bg-white p-4 font-sans leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100 ${inputCls}`;
+    }
+
+    function renderPassageDisplay(typedValue: string): void {
+      const expectedWords = tokenizeWords(activePassageText);
+      const rawTyped = typedValue.replace(/\r\n/g, '\n').replace(/\s+/g, ' ');
+      const endsWithSpace = rawTyped.endsWith(' ');
+      const typedWords = rawTyped.trim() ? rawTyped.trim().split(' ') : [];
+      const currentIdx = endsWithSpace ? typedWords.length : Math.max(0, typedWords.length - 1);
+      const highlightOn = ctrlHighlight.value === 'on';
+
+      if (expectedWords.length === 0) {
+        passageDisplay.textContent = 'Select or paste a passage to start typing.';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      expectedWords.forEach((word, i) => {
+        const span = document.createElement('span');
+        span.dataset.wordIdx = String(i);
+        span.textContent = word;
+
+        if (!highlightOn) {
+          span.className = 'inline-block mr-1.5 px-0.5';
+        } else if (i < currentIdx) {
+          const t = typedWords[i] ?? '';
+          if (t === word) {
+            span.className = 'inline-block mr-1.5 rounded px-0.5 text-emerald-800 bg-emerald-50/80';
+          } else {
+            span.className =
+              'inline-block mr-1.5 rounded px-0.5 text-rose-900 bg-rose-100/90 line-through decoration-rose-600 decoration-2';
+          }
+        } else if (i === currentIdx) {
+          const t = endsWithSpace ? '' : typedWords[i] ?? '';
+          const eG = splitGraphemes(word);
+          const tG = splitGraphemes(t);
+          const prefixMatch = tG.every((ch, j) => eG[j] === ch);
+          if (t.length > 0 && !prefixMatch) {
+            span.className =
+              'inline-block mr-1.5 rounded px-1 bg-rose-100 text-rose-950 font-semibold underline decoration-wavy decoration-rose-600 decoration-2';
+          } else {
+            span.className =
+              'inline-block mr-1.5 rounded px-1 bg-blue-100 text-blue-950 font-semibold underline decoration-blue-700 decoration-2';
+          }
+        } else {
+          span.className = 'inline-block mr-1.5 px-0.5 text-slate-600';
+        }
+
+        frag.appendChild(span);
+      });
+
+      passageDisplay.innerHTML = '';
+      passageDisplay.appendChild(frag);
+
+      // Internal auto-scroll keeping active line centered WITHOUT scrolling window
+      if (highlightOn) {
+        const activeEl = passageDisplay.querySelector<HTMLElement>(`[data-word-idx="${currentIdx}"]`);
+        if (activeEl) {
+          const targetTop = activeEl.offsetTop - passageDisplay.clientHeight / 2 + activeEl.offsetHeight / 2;
+          passageDisplay.scrollTop = Math.max(0, targetTop);
+        }
+      }
+    }
+
+    function updateInputRuleHint(): void {
+      const strictNoPaste = activeTab === 'exam' && activePreset.strictExam && activePreset.id !== 'custom';
+      const bsMode = ctrlBackspace.value as BackspaceMode;
+      const bsLabel =
+        bsMode === 'disabled'
+          ? 'Backspace disabled (incl. Ctrl+Backspace)'
+          : bsMode === 'word'
+          ? 'Backspace allowed inside current word only'
+          : 'Backspace allowed';
+      inputRuleHint.textContent = `${bsLabel} · spellcheck/autocorrect off · ${strictNoPaste ? 'paste/drop blocked in Exam Test Mode.' : 'paste allowed in Practice/Custom Mode.'}`;
+    }
+
+    function applyPreset(presetId: string): void {
+      const found = TYPING_PRESETS.find((p) => p.id === presetId) ?? TYPING_PRESETS[0];
+      activePreset = found;
+
+      for (const pill of presetPills) {
+        const active = pill.dataset.presetId === found.id;
+        pill.setAttribute('aria-pressed', String(active));
+        pill.className = active
+          ? 'preset-pill rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-blue-700 sm:text-[13px] bg-blue-900 text-white shadow-xs'
+          : 'preset-pill rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-blue-700 sm:text-[13px] bg-slate-100 text-slate-800 hover:bg-slate-200';
+      }
+
+      presetTitleDisplay.textContent = found.examTitle;
+      presetSummaryDisplay.textContent = found.summaryText;
+
+      if (found.editableNote) {
+        presetEditableNote.textContent = found.editableNote;
+        presetEditableNote.classList.remove('hidden');
+      } else {
+        presetEditableNote.classList.add('hidden');
+      }
+
+      if (found.languageNote) {
+        presetLanguageNote.textContent = found.languageNote;
+        presetLanguageNote.classList.remove('hidden');
+      } else {
+        presetLanguageNote.classList.add('hidden');
+      }
+
+      if (found.articleHref && found.articleLabel) {
+        presetArticleLink.href = found.articleHref;
+        presetArticleLink.textContent = `${found.articleLabel} →`;
+        presetArticleLink.classList.remove('hidden');
+      } else {
+        presetArticleLink.classList.add('hidden');
+      }
+
+      ctrlDuration.value = String(found.durationMinutes);
+      durationSeconds = found.durationMinutes * 60;
+      ctrlTargetWpm.value = String(found.targetWpm);
+      ctrlMinAcc.value = String(found.minAccuracy);
+      ctrlBackspace.value = found.backspaceMode;
+      ctrlHighlight.value = found.wordHighlighting ? 'on' : 'off';
+
+      const isCustom = found.id === 'custom';
+      customPassageWrap.classList.toggle('hidden', !isCustom);
+      passagePickerRow.classList.toggle('hidden', false);
+
+      if (passagesData.length > 0 && !isCustom) {
+        ctrlPassageCategory.value = found.defaultCategory;
+        populatePassageSelect(found.defaultCategory);
+      }
+
+      updateInputRuleHint();
+      resetTest(false);
+    }
+
+    function setTab(mode: 'exam' | 'practice' | 'history'): void {
+      activeTab = mode;
+      for (const t of tabs) {
+        const isSelected = t.dataset.modeTab === mode;
+        t.setAttribute('aria-selected', String(isSelected));
+        t.className = isSelected
+          ? 'typing-tab rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition'
+          : 'typing-tab rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-100';
+      }
+
+      if (mode === 'history') {
+        panelWorkspace.classList.add('hidden');
+        panelHistory.classList.remove('hidden');
+        renderHistory();
+      } else {
+        panelHistory.classList.add('hidden');
+        panelWorkspace.classList.remove('hidden');
+        presetSelectorCard.classList.toggle('hidden', mode !== 'exam');
+        panelPracticeTools.classList.toggle('hidden', mode !== 'practice');
+        if (mode === 'practice') {
+          void ensurePassagesLoaded();
+        }
+        updateInputRuleHint();
+      }
+    }
+
+    function stopTimers(): void {
+      if (tickIntervalId !== null) {
+        window.clearInterval(tickIntervalId);
+        tickIntervalId = null;
+      }
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function resetTest(focusInput = true): void {
+      stopTimers();
+      isRunning = false;
+      isFinished = false;
+      startPerfMs = 0;
+      backspacesUsed = 0;
+      lastSampleSec = 0;
+      samples = [];
+      lastTypedLen = 0;
+      lastErrorCount = 0;
+
+      if (!isDrillActive) {
+        durationSeconds = Math.max(1, Number(ctrlDuration.value) || 10) * 60;
+      }
+
+      typingInput.disabled = false;
+      typingInput.value = '';
+      statTimer.textContent = formatTimeMMSS(durationSeconds);
+      statNetWpm.textContent = '0.0';
+      statGrossWpm.textContent = '0.0';
+      statAccuracy.textContent = '100%';
+      statErrors.textContent = '0';
+      statBackspaces.textContent = '0';
+      typingStatusMsg.textContent = 'Start typing below to begin the timer.';
+      scorecardPanel.classList.add('hidden');
+      passageDisplay.scrollTop = 0;
+      renderPassageDisplay('');
+      if (focusInput) typingInput.focus();
+    }
+
+    function startTest(): void {
+      if (isRunning || isFinished) return;
+      isRunning = true;
+      startPerfMs = performance.now();
+      typingStatusMsg.textContent = 'Test running — keep steady rhythm and accuracy.';
+
+      tickIntervalId = window.setInterval(() => {
+        if (!isRunning || isFinished) return;
+        const elapsedMs = performance.now() - startPerfMs;
+        const elapsedSec = elapsedMs / 1000;
+        const remaining = durationSeconds - elapsedSec;
+
+        if (remaining <= 0) {
+          statTimer.textContent = '00:00';
+          finishTest(durationSeconds * 1000);
+          return;
+        }
+
+        statTimer.textContent = formatTimeMMSS(remaining);
+        const evalResult = evaluateTypingSession(activePassageText, typingInput.value, elapsedMs, {
+          includeTrailingCurrentWord: true,
+        });
+        updateLiveMetricDom(evalResult.metrics);
+
+        // Sample WPM every 5 seconds for SVG chart
+        const bucket = Math.floor(elapsedSec / 5) * 5;
+        if (bucket >= 5 && bucket > lastSampleSec) {
+          lastSampleSec = bucket;
+          samples.push({
+            second: bucket,
+            grossWpm: evalResult.metrics.grossWpm,
+            netWpm: evalResult.metrics.netWpm,
+            accuracy: evalResult.metrics.accuracy,
+          });
+        }
+      }, 100);
+    }
+
+    function updateLiveMetricDom(m: ReturnType<typeof evaluateTypingSession>['metrics']): void {
+      statNetWpm.textContent = m.netWpm.toFixed(1);
+      statGrossWpm.textContent = m.grossWpm.toFixed(1);
+      statAccuracy.textContent = `${m.accuracy.toFixed(1)}%`;
+      statErrors.textContent = String(m.liveErrors);
+      statBackspaces.textContent = String(backspacesUsed);
+    }
+
+    function finishTest(forcedElapsedMs?: number): void {
+      if (isFinished) return;
+      stopTimers();
+      isFinished = true;
+      isRunning = false;
+      typingInput.disabled = true;
+
+      const elapsedMs =
+        forcedElapsedMs ?? (startPerfMs > 0 ? Math.min(durationSeconds * 1000, performance.now() - startPerfMs) : 0);
+
+      const { metrics, wordDiffs, missedChars } = evaluateTypingSession(
+        activePassageText,
+        typingInput.value,
+        elapsedMs,
+        { includeTrailingCurrentWord: true }
+      );
+      lastMissedChars = missedChars;
+
+      // Always record final sample point
+      const finalSec = Math.max(1, Math.round(metrics.elapsedSeconds));
+      if (samples.length === 0 || samples[samples.length - 1].second < finalSec) {
+        samples.push({
+          second: finalSec,
+          grossWpm: metrics.grossWpm,
+          netWpm: metrics.netWpm,
+          accuracy: metrics.accuracy,
+        });
+      }
+
+      const targetWpm = Math.max(15, Number(ctrlTargetWpm.value) || activePreset.targetWpm);
+      const minAccuracy = Math.max(80, Math.min(100, Number(ctrlMinAcc.value) || activePreset.minAccuracy));
+      const passed = evaluatePassStatus(metrics.netWpm, metrics.accuracy, targetWpm, minAccuracy);
+
+      updateLiveMetricDom(metrics);
+      typingStatusMsg.textContent = passed
+        ? `Completed! Target met: ${metrics.netWpm} Net WPM at ${metrics.accuracy}% accuracy.`
+        : `Completed! Needs practice: ${metrics.netWpm} Net WPM at ${metrics.accuracy}% accuracy (target ${targetWpm} WPM / ${minAccuracy}%).`;
+
+      // Render Scorecard
+      scVerdictBadge.textContent = passed ? 'Target Met · Pass' : 'Needs Practice';
+      scVerdictBadge.className = passed
+        ? 'inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-emerald-900'
+        : 'inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-amber-950';
+      scTitle.textContent = isDrillActive ? activePassageLabel : activePreset.examTitle;
+      scNetWpm.textContent = metrics.netWpm.toFixed(1);
+      scTargetCmp.textContent = `Target: ${targetWpm} WPM`;
+      scGrossWpm.textContent = metrics.grossWpm.toFixed(1);
+      scElapsed.textContent = `Elapsed: ${formatTimeMMSS(metrics.elapsedSeconds)}`;
+      scAccuracy.textContent = `${metrics.accuracy.toFixed(1)}%`;
+      scAccCmp.textContent = `Min: ${minAccuracy}%`;
+      scKdph.textContent = metrics.projectedKdph.toLocaleString('en-IN');
+      scBackspaces.textContent = `Backspaces: ${backspacesUsed}`;
+      scCorrectWords.textContent = String(metrics.correctWords);
+      scWrongWords.textContent = String(metrics.wrongWords);
+      scSkippedWords.textContent = String(metrics.skippedWords);
+      scExtraWords.textContent = String(metrics.extraWords);
+
+      const topMissed = Object.entries(missedChars)
+        .filter(([k]) => k !== 'Space')
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([k, c]) => `${k} (${c})`);
+      scMissedKeysSummary.innerHTML =
+        topMissed.length > 0
+          ? `Top Missed Keys: <strong>${escapeHtml(topMissed.join(', '))}</strong>`
+          : `Top Missed Keys: <strong>None</strong>`;
+
+      renderWpmSvgChart(samples, targetWpm);
+      renderDiffReview(wordDiffs);
+
+      const dateLabel = new Date().toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+      lastResultForPng = {
+        presetTitle: isDrillActive ? activePassageLabel : activePreset.examTitle,
+        netWpm: metrics.netWpm,
+        grossWpm: metrics.grossWpm,
+        accuracy: metrics.accuracy,
+        kdph: metrics.projectedKdph,
+        correctWords: metrics.correctWords,
+        wrongWords: metrics.wrongWords + metrics.skippedWords + metrics.extraWords,
+        backspaces: backspacesUsed,
+        elapsedSeconds: metrics.elapsedSeconds,
+        passed,
+        targetWpm,
+        minAccuracy,
+        dateLabel,
+      };
+
+      // Persist session in localStorage (skip empty 0-char accidental Finish Early)
+      if (metrics.totalCharsTyped > 0) {
+        const entry: HistorySession = {
+          id: `${Date.now()}`,
+          timestamp: new Date().toLocaleString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+          presetId: activePreset.id,
+          presetLabel: isDrillActive ? activePassageLabel : activePreset.shortLabel,
+          mode: isDrillActive ? 'drill' : activeTab === 'exam' ? 'exam' : 'practice',
+          durationMinutes: Math.round((durationSeconds / 60) * 10) / 10,
+          elapsedSeconds: metrics.elapsedSeconds,
+          targetWpm,
+          minAccuracy,
+          grossWpm: metrics.grossWpm,
+          netWpm: metrics.netWpm,
+          accuracy: metrics.accuracy,
+          projectedKdph: metrics.projectedKdph,
+          correctWords: metrics.correctWords,
+          wrongWords: metrics.wrongWords,
+          skippedWords: metrics.skippedWords,
+          extraWords: metrics.extraWords,
+          backspacesUsed,
+          passed,
+        };
+        const updated = saveHistorySession(entry);
+        updateHistoryBadge(updated.length);
+      }
+
+      scorecardPanel.classList.remove('hidden');
+      scorecardPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderWpmSvgChart(data: TimelineSample[], targetWpm: number): void {
+      if (data.length === 0) {
+        scChartWrap.innerHTML = '<p class="text-xs text-slate-500">Type a few words to generate a WPM timeline chart.</p>';
+        return;
+      }
+      const w = 720;
+      const h = 180;
+      const padL = 40;
+      const padR = 16;
+      const padT = 18;
+      const padB = 28;
+      const maxX = Math.max(...data.map((d) => d.second), 5);
+      const maxY = Math.max(targetWpm + 10, ...data.map((d) => Math.max(d.grossWpm, d.netWpm)), 20);
+
+      const xPos = (sec: number) => padL + (sec / maxX) * (w - padL - padR);
+      const yPos = (val: number) => padT + (1 - val / maxY) * (h - padT - padB);
+
+      const netPath = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(d.second).toFixed(1)} ${yPos(d.netWpm).toFixed(1)}`).join(' ');
+      const grossPath = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xPos(d.second).toFixed(1)} ${yPos(d.grossWpm).toFixed(1)}`).join(' ');
+      const targetY = yPos(targetWpm);
+
+      scChartWrap.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="h-44 w-full" role="img" aria-label="WPM over time chart">
+          <line x1="${padL}" y1="${targetY.toFixed(1)}" x2="${w - padR}" y2="${targetY.toFixed(1)}" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1.5" />
+          <text x="${w - padR}" y="${(targetY - 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#b45309">Target ${targetWpm} WPM</text>
+          <path d="${grossPath}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3" />
+          <path d="${netPath}" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${data.map((d) => `<circle cx="${xPos(d.second).toFixed(1)}" cy="${yPos(d.netWpm).toFixed(1)}" r="3.5" fill="#1e3a8a" />`).join('')}
+          <text x="6" y="${padT + 8}" font-size="10" fill="#64748b">${Math.round(maxY)}</text>
+          <text x="12" y="${h - padB}" font-size="10" fill="#64748b">0</text>
+          <text x="${padL}" y="${h - 8}" font-size="10" fill="#64748b">0s</text>
+          <text x="${w - padR}" y="${h - 8}" text-anchor="end" font-size="10" fill="#64748b">${maxX}s</text>
+        </svg>
+        <div class="mt-1 flex flex-wrap gap-4 text-[11px] text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="h-0.5 w-4 bg-blue-900"></span> Net WPM</span>
+          <span class="inline-flex items-center gap-1.5"><span class="h-0.5 w-4 border-t-2 border-dashed border-slate-400"></span> Gross WPM</span>
+          <span class="inline-flex items-center gap-1.5"><span class="h-0.5 w-4 border-t-2 border-dashed border-amber-600"></span> Target (${targetWpm} WPM)</span>
+        </div>
+      `;
+    }
+
+    function renderDiffReview(diffs: ReturnType<typeof evaluateTypingSession>['wordDiffs']): void {
+      if (diffs.length === 0) {
+        scDiffReview.innerHTML = '<span class="text-xs text-slate-500">No words submitted yet.</span>';
+        return;
+      }
+      scDiffReview.innerHTML = '';
+      const frag = document.createDocumentFragment();
+      for (const d of diffs) {
+        const span = document.createElement('span');
+        if (d.status === 'correct') {
+          span.className = 'rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-900';
+          span.textContent = d.expected;
+        } else if (d.status === 'wrong') {
+          span.className = 'rounded bg-rose-100 px-1.5 py-0.5 text-rose-950 font-medium';
+          span.innerHTML = `<span class="line-through decoration-rose-600">${escapeHtml(d.expected)}</span> &rarr; <strong>${escapeHtml(d.typed)}</strong>`;
+        } else if (d.status === 'skipped') {
+          span.className = 'rounded bg-amber-100 px-1.5 py-0.5 text-amber-950 underline decoration-dotted';
+          span.textContent = d.expected;
+        } else {
+          span.className = 'rounded bg-purple-100 px-1.5 py-0.5 text-purple-950 underline decoration-dotted';
+          span.textContent = `+${d.typed}`;
+        }
+        frag.appendChild(span);
+      }
+      scDiffReview.appendChild(frag);
+    }
+
+    function updateHistoryBadge(count: number): void {
+      if (count > 0) {
+        historyCountBadge.textContent = String(count);
+        historyCountBadge.classList.remove('hidden');
+      } else {
+        historyCountBadge.classList.add('hidden');
+      }
+    }
+
+    function renderHistory(): void {
+      const sessions = loadHistory();
+      updateHistoryBadge(sessions.length);
+
+      if (sessions.length === 0) {
+        historyTrendWrap.innerHTML = '<p class="text-xs text-slate-500">Complete a typing test to view your Net WPM trend line.</p>';
+        historyTableBody.innerHTML =
+          '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">No completed typing sessions yet. Complete a test to track your progress here.</td></tr>';
+        return;
+      }
+
+      // Mini SVG trend line (oldest -> newest)
+      const ordered = [...sessions].reverse();
+      const w = 720;
+      const h = 110;
+      const padL = 32;
+      const padR = 14;
+      const padT = 14;
+      const padB = 22;
+      const maxY = Math.max(...ordered.map((s) => s.netWpm), 40);
+      const xPos = (i: number) =>
+        ordered.length === 1 ? w / 2 : padL + (i / (ordered.length - 1)) * (w - padL - padR);
+      const yPos = (v: number) => padT + (1 - v / maxY) * (h - padT - padB);
+      const dPath = ordered.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xPos(i).toFixed(1)} ${yPos(s.netWpm).toFixed(1)}`).join(' ');
+
+      historyTrendWrap.innerHTML = `
+        <div class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-600">Net WPM Trend (Oldest &rarr; Latest)</div>
+        <svg viewBox="0 0 ${w} ${h}" class="h-28 w-full" role="img" aria-label="Historical Net WPM trend">
+          <path d="${dPath}" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          ${ordered.map((s, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yPos(s.netWpm).toFixed(1)}" r="3" fill="${s.passed ? '#059669' : '#d97706'}" />`).join('')}
+          <text x="4" y="${padT + 8}" font-size="10" fill="#64748b">${Math.round(maxY)}</text>
+          <text x="10" y="${h - padB}" font-size="10" fill="#64748b">0</text>
+        </svg>
+      `;
+
+      historyTableBody.innerHTML = sessions
+        .map(
+          (s) => `
+          <tr>
+            <td class="px-3 py-2 text-slate-600">${escapeHtml(s.timestamp)}</td>
+            <td class="px-3 py-2 font-medium text-slate-900">${escapeHtml(s.presetLabel)}</td>
+            <td class="px-3 py-2 capitalize text-slate-600">${escapeHtml(s.mode)}</td>
+            <td class="px-3 py-2 font-mono font-bold text-blue-900">${s.netWpm.toFixed(1)}</td>
+            <td class="px-3 py-2 font-mono text-slate-700">${s.grossWpm.toFixed(1)}</td>
+            <td class="px-3 py-2 font-mono text-slate-700">${s.accuracy.toFixed(1)}%</td>
+            <td class="px-3 py-2 font-mono text-slate-600">${s.backspacesUsed}</td>
+            <td class="px-3 py-2">
+              <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                s.passed ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-950'
+              }">${s.passed ? 'Pass' : 'Needs Practice'}</span>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function launchWeakKeyDrill(): void {
+      const { keys, text } = generateWeakKeyDrill(lastMissedChars);
+      setTab('practice');
+      durationSeconds = 60;
+      setPassage(text, `Weak-Key Drill (${keys.join(', ')})`, true);
+      resetTest(true);
+    }
+
+    // Event Listeners: Tabs & Presets
+    for (const t of tabs) {
+      t.addEventListener('click', () => {
+        const mode = t.dataset.modeTab as 'exam' | 'practice' | 'history';
+        setTab(mode);
+      });
+    }
+
+    for (const pill of presetPills) {
+      pill.addEventListener('click', () => {
+        const id = pill.dataset.presetId;
+        if (id) applyPreset(id);
+      });
+    }
+
+    ctrlDuration.addEventListener('change', () => {
+      isDrillActive = false;
+      durationSeconds = Math.max(1, Number(ctrlDuration.value) || 10) * 60;
+      resetTest(false);
+    });
+    ctrlBackspace.addEventListener('change', updateInputRuleHint);
+    ctrlFontSize.addEventListener('change', applyFontSize);
+    ctrlHighlight.addEventListener('change', () => renderPassageDisplay(typingInput.value));
+    ctrlPassageCategory.addEventListener('change', () => {
+      populatePassageSelect(ctrlPassageCategory.value as PassageCategory);
+      resetTest(false);
+    });
+    ctrlPassageSelect.addEventListener('change', () => {
+      const found = passagesData.find((p) => p.id === ctrlPassageSelect.value);
+      if (found) {
+        setPassage(found.text, found.title, false);
+        resetTest(false);
+      }
+    });
+    btnRandomPassage.addEventListener('click', () => {
+      const cat = ctrlPassageCategory.value as PassageCategory;
+      const list = passagesData.filter((p) => p.category === cat);
+      if (list.length > 0) {
+        const pick = list[Math.floor(Math.random() * list.length)];
+        ctrlPassageSelect.value = pick.id;
+        setPassage(pick.text, pick.title, false);
+        resetTest(false);
+      }
+    });
+    btnLoadCustom.addEventListener('click', () => {
+      const txt = customPassageInput.value.trim();
+      if (!txt) return;
+      setPassage(txt, 'Custom Unicode Passage', false);
+      resetTest(true);
+    });
+
+    // Strict Input Hygiene & Backspace Control
+    typingInput.addEventListener('paste', (e) => {
+      if (activeTab === 'exam' && activePreset.strictExam && activePreset.id !== 'custom') {
+        e.preventDefault();
+        typingStatusMsg.textContent = 'Paste is disabled in Exam Test Mode.';
+      }
+    });
+    typingInput.addEventListener('drop', (e) => {
+      if (activeTab === 'exam' && activePreset.strictExam && activePreset.id !== 'custom') {
+        e.preventDefault();
+      }
+    });
+    typingInput.addEventListener('contextmenu', (e) => {
+      if (activeTab === 'exam' && activePreset.strictExam && activePreset.id !== 'custom') {
+        e.preventDefault();
+      }
+    });
+
+    typingInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        resetTest(true);
+        return;
+      }
+
+      const bsMode = ctrlBackspace.value as BackspaceMode;
+      const isCtrlOrMetaBs = (e.ctrlKey || e.metaKey) && (e.key === 'Backspace' || e.key === 'Delete');
+
+      if (e.key === 'Backspace' || e.key === 'Delete' || isCtrlOrMetaBs) {
+        if (bsMode === 'disabled') {
+          e.preventDefault();
+          typingStatusMsg.textContent = 'Backspace is disabled under the current strict rule.';
+          return;
+        }
+        if (bsMode === 'word') {
+          const pos = typingInput.selectionStart ?? typingInput.value.length;
+          const endPos = typingInput.selectionEnd ?? pos;
+          if (isCtrlOrMetaBs) {
+            const before = typingInput.value.slice(0, pos);
+            if (before.includes(' ')) {
+              e.preventDefault();
+              typingStatusMsg.textContent = 'Current Word Only: cannot delete past a completed space.';
+              return;
+            }
+          } else if (e.key === 'Backspace') {
+            if (pos === endPos && pos > 0 && typingInput.value[pos - 1] === ' ') {
+              e.preventDefault();
+              typingStatusMsg.textContent = 'Current Word Only: cannot jump back past the previous word.';
+              return;
+            }
+            if (pos !== endPos && typingInput.value.slice(pos, endPos).includes(' ')) {
+              e.preventDefault();
+              return;
+            }
+          } else if (e.key === 'Delete') {
+            e.preventDefault();
+            return;
+          }
+        }
+        if (e.key === 'Backspace' || isCtrlOrMetaBs) {
+          backspacesUsed++;
+          statBackspaces.textContent = String(backspacesUsed);
+        }
+      }
+    });
+
+    typingInput.addEventListener('input', () => {
+      if (isFinished) return;
+      if (!isRunning && typingInput.value.length > 0) {
+        startTest();
+      }
+      renderPassageDisplay(typingInput.value);
+
+      const elapsedMs = startPerfMs > 0 ? performance.now() - startPerfMs : 0;
+      const res = evaluateTypingSession(activePassageText, typingInput.value, elapsedMs, {
+        includeTrailingCurrentWord: true,
+      });
+      updateLiveMetricDom(res.metrics);
+
+      if (soundEnabled && typingInput.value.length > lastTypedLen) {
+        playKeyClick(res.metrics.liveErrors > lastErrorCount);
+      }
+      lastTypedLen = typingInput.value.length;
+      lastErrorCount = res.metrics.liveErrors;
+    });
+
+    // Global Quick Retry Shortcuts (Esc, Tab + Enter)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        tabPressedAt = Date.now();
+      } else if (e.key === 'Enter' && Date.now() - tabPressedAt < 900) {
+        e.preventDefault();
+        tabPressedAt = 0;
+        if (activeTab !== 'history') resetTest(true);
+      } else if (e.key === 'Escape' && activeTab !== 'history' && document.activeElement !== customPassageInput) {
+        resetTest(true);
+      }
+    });
+
+    btnFinishEarly.addEventListener('click', () => finishTest());
+    btnResetTest.addEventListener('click', () => resetTest(true));
+    btnScRetry.addEventListener('click', () => resetTest(true));
+    btnScWeakKeys.addEventListener('click', launchWeakKeyDrill);
+    btnWeakKeyDrill.addEventListener('click', launchWeakKeyDrill);
+
+    btnSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSoundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      btnSoundToggle.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+    });
+
+    btnDownloadPng.addEventListener('click', () => {
+      if (!lastResultForPng) return;
+      const url = generateResultCardDataUrl(lastResultForPng);
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sakarijobs-typing-scorecard-${Date.now()}.png`;
+      a.click();
+    });
+
+    btnExportCsv.addEventListener('click', () => {
+      const sessions = loadHistory();
+      if (sessions.length === 0) return;
+      const csv = exportHistoryToCsv(sessions);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sakarijobs-typing-history-${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    btnClearHistory.addEventListener('click', () => {
+      if (window.confirm('Clear all saved typing sessions from this browser?')) {
+        clearHistory();
+        renderHistory();
+      }
+    });
+
+    // Boot
+    updateHistoryBadge(loadHistory().length);
+    applyFontSize();
+    updateInputRuleHint();
+    void ensurePassagesLoaded();
+  </script>
+</BaseLayout>
