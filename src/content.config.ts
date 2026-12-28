@@ -12,6 +12,7 @@ const authors = defineCollection({
     expertise: z.array(z.string().min(2)).min(2),
     bio: z.string().min(80),
     avatarInitials: z.string().min(2).max(3),
+    avatarImage: z.string().optional(),
     location: z.string().min(2),
     verifiedReviewer: z.boolean().default(true),
     sameAs: z.array(z.string().url()).optional(),

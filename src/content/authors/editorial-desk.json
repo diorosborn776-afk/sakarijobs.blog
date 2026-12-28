@@ -1,16 +1,17 @@
 {
-  "name": "Editorial Desk, SakariJobs.blog",
-  "role": "Verified Recruitment Research Team",
-  "credentials": "Central & State Notification Audit Team, 7th CPC & DoPT Policy Specialists",
-  "experienceYears": 8,
+  "name": "Priya Singh",
+  "role": "Content Writer & Social Media Manager",
+  "credentials": "10 Years Experience · Content Writing, Digital Media & Recruitment Research",
+  "experienceYears": 10,
   "expertise": [
-    "Central & Autonomous Institute Recruitments",
-    "7th CPC Pay & Allowance Calculations",
-    "Offline & Online Application Compliance",
-    "State PSC & Group C Exam Guidance"
+    "Content Writing & Editorial Strategy",
+    "Social Media Management",
+    "Recruitment & Career Guides",
+    "Digital Audience Outreach"
   ],
-  "bio": "The SakariJobs.blog Editorial Desk audits official .gov.in and .nic.in recruitment notifications, verifies category-wise vacancy tables and fee rules, and publishes practical preparation strategies so aspirants avoid preventable screening rejections.",
-  "avatarInitials": "SJ",
-  "location": "New Delhi & Bengaluru, India",
+  "bio": "Priya Singh is a content writer and social media manager with 10 years of experience turning complex information into clear, reader-friendly guides. At SakariJobs.blog, she oversees editorial clarity and digital outreach to help students and job seekers navigate notifications, eligibility rules, and deadlines with confidence. Her focus is accurate, jargon-free coverage across government recruitments, private-sector drives, and career preparation.",
+  "avatarInitials": "PS",
+  "avatarImage": "/images/authors/priya-singh.webp",
+  "location": "New Delhi, India",
   "verifiedReviewer": true
 }

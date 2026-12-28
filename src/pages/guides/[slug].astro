@@ -158,9 +158,20 @@ const faqJsonLd = {
     {
       author && (
         <aside class="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-start">
-          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-700 text-lg font-bold text-white">
-            {author.data.avatarInitials}
-          </div>
+          {author.data.avatarImage ? (
+            <img
+              src={author.data.avatarImage}
+              alt={author.data.name}
+              width="56"
+              height="56"
+              loading="lazy"
+              class="h-14 w-14 shrink-0 rounded-full border border-slate-200 object-cover object-top"
+            />
+          ) : (
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-700 text-lg font-bold text-white">
+              {author.data.avatarInitials}
+            </div>
+          )}
           <div class="flex-1">
             <h2 class="text-base font-bold text-slate-900">
               <a href={`/author/${author.id}`} class="hover:text-blue-700 hover:underline">
