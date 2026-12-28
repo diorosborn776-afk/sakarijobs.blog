@@ -9,7 +9,7 @@ const breadcrumbJsonLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_CONFIG.url },
-    { '@type': 'ListItem', position: 2, name: 'Student Tools', item: `${SITE_CONFIG.url}/tools` },
+    { '@type': 'ListItem', position: 2, name: 'Tools', item: `${SITE_CONFIG.url}/tools` },
     { '@type': 'ListItem', position: 3, name: 'Age Eligibility Calculator', item: `${SITE_CONFIG.url}${canonicalPath}` },
   ],
 };
@@ -26,7 +26,7 @@ const breadcrumbJsonLd = {
       <ol class="flex items-center gap-1.5">
         <li><a href="/" class="hover:text-blue-700 hover:underline">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/tools" class="hover:text-blue-700 hover:underline">Student Tools</a></li>
+        <li><a href="/tools" class="hover:text-blue-700 hover:underline">Tools</a></li>
         <li aria-hidden="true">/</li>
         <li class="font-medium text-slate-900">Age Eligibility Calculator</li>
       </ol>
