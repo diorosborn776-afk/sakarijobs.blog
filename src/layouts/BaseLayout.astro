@@ -72,6 +72,16 @@ const fullTitle = title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_
       });
     </script>
 
+    <!-- Google Tag Manager / Google Analytics -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9MKPW9F"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+    </script>
+
     {
       SITE_CONFIG.adsenseEnabled && (
         <script
