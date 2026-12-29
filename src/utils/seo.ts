@@ -37,6 +37,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'uiic.co.in',
   'orientalinsurance.org.in',
   'rrc-wr.com',
+  'rrcer.org',
   'upprpb.in',
   'mahatransco.in',
   'cbri.res.in',
