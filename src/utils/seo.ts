@@ -40,6 +40,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'upprpb.in',
   'mahatransco.in',
   'cbri.res.in',
+  'neist.res.in',
   'rcfltd.com',
   'sugamyatra.up.in',
   'pspcl.in',
