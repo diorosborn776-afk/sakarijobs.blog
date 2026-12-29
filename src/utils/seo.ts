@@ -47,6 +47,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'pspcl.in',
   'icsil.in',
   'techmahindra.com',
+  'hcltech.com',
   'naukri.com',
 ];
 
