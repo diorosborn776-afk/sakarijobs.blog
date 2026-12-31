@@ -111,5 +111,99 @@ const fullTitle = title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_
 
     <Footer />
     <ConsentBanner />
+
+    <script is:inline>
+      (function () {
+        var shells = document.querySelectorAll('.sj-table-shell');
+        if (!shells.length) return;
+
+        shells.forEach(function (shell) {
+          var bar = shell.querySelector('.sj-table-bar');
+          var topScroll = shell.querySelector('.sj-top-scroll');
+          var topInner = shell.querySelector('.sj-top-scroll-inner');
+          var wrap = shell.querySelector('.sj-table-wrap');
+          var table = wrap && wrap.querySelector('table');
+          var fade = shell.querySelector('.sj-table-fade');
+          var prevBtn = shell.querySelector('.sj-scroll-btn[data-dir="-1"]');
+          var nextBtn = shell.querySelector('.sj-scroll-btn[data-dir="1"]');
+          if (!wrap || !table) return;
+
+          var syncing = null;
+
+          function updateControls() {
+            var atStart = wrap.scrollLeft <= 2;
+            var atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+            var overflows = wrap.scrollWidth - wrap.clientWidth > 2;
+
+            shell.classList.toggle('is-scrollable', overflows);
+            shell.classList.toggle('is-at-end', atEnd);
+
+            if (bar) bar.hidden = !overflows;
+            if (topScroll) topScroll.hidden = !overflows;
+            if (topInner) topInner.style.width = wrap.scrollWidth + 'px';
+
+            if (fade && wrap) {
+              fade.style.top = wrap.offsetTop + 'px';
+              fade.style.height = wrap.clientHeight + 'px';
+            }
+
+            if (prevBtn) prevBtn.disabled = atStart;
+            if (nextBtn) nextBtn.disabled = atEnd;
+          }
+
+          wrap.addEventListener(
+            'scroll',
+            function () {
+              if (syncing === 'top') return;
+              syncing = 'wrap';
+              if (topScroll) topScroll.scrollLeft = wrap.scrollLeft;
+              updateControls();
+              syncing = null;
+            },
+            { passive: true }
+          );
+
+          if (topScroll) {
+            topScroll.addEventListener(
+              'scroll',
+              function () {
+                if (syncing === 'wrap') return;
+                syncing = 'top';
+                wrap.scrollLeft = topScroll.scrollLeft;
+                updateControls();
+                syncing = null;
+              },
+              { passive: true }
+            );
+          }
+
+          function stepScroll(dir) {
+            var delta = Math.max(200, Math.round(wrap.clientWidth * 0.65)) * dir;
+            wrap.scrollBy({ left: delta, behavior: 'smooth' });
+          }
+
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              stepScroll(-1);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              stepScroll(1);
+            });
+          }
+
+          if (typeof ResizeObserver !== 'undefined') {
+            var ro = new ResizeObserver(updateControls);
+            ro.observe(wrap);
+            ro.observe(table);
+          } else {
+            window.addEventListener('resize', updateControls, { passive: true });
+          }
+
+          updateControls();
+        });
+      })();
+    </script>
   </body>
 </html>
