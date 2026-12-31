@@ -44,6 +44,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'neist.res.in',
   'optcl.co.in',
   'nlcindia.in',
+  'cpcl.co.in',
   'rcfltd.com',
   'sugamyatra.up.in',
   'pspcl.in',
