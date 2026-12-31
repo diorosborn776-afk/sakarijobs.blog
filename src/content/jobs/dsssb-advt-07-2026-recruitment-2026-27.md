@@ -171,34 +171,34 @@ The **Delhi Subordinate Services Selection Board (DSSSB)** issued **Advertisemen
 
 *(Vacancies are tentative; **`PwBD`**, **`ESM`**, and **`MSP`** [Meritorious Sports Person] are horizontal reservations included within row totals.)*
 
-| Post | UR | OBC | SC | ST | EWS | Total | Horiz. |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Assistant Teacher (Nursery)**<br><small>48/26 · DoE (Grp. B)</small> | 38 | 11 | 18 | 16 | 10 | **93** | PwBD: `4` |
-| **PGT (Computer Science)**<br><small>49/26 · DoE (Grp. B)</small> | 6 | 0 | 0 | 0 | 1 | **7** | PwBD: `1` |
-| **Music Teacher**<br><small>50/26 · DoE (Grp. B)</small> | 14 | 4 | 3 | 0 | 2 | **23** | PwBD: `1` |
-| **Librarian**<br><small>51/26 · DoE (Grp. B)</small> | 62 | 2 | 13 | 6 | 13 | **96** | PwBD: `4` |
-| **Drawing Teacher**<br><small>52/26 · DoE (Grp. B)</small> | 39 | 8 | 7 | 1 | 8 | **63** | PwBD: `3` |
-| **Labour Welfare Supt.**<br><small>53/26 · MCD (Grp. B)</small> | 6 | 2 | 1 | 0 | 1 | **10** | — |
-| **Junior Engineer (Horticulture)**<br><small>54/26 · NSUT (Grp. B)</small> | 0 | 1 | 0 | 0 | 0 | **1** | — |
-| **Food Safety Officer**<br><small>55/26 · Food Safety (Grp. B)</small> | 6 | 2 | 1 | 1 | 3 | **13** | — |
-| **Chemist**<br><small>56/26 · Food Safety (Grp. B)</small> | 1 | 0 | 0 | 0 | 1 | **2** | — |
-| **Forest Ranger**<br><small>57/26 · Forests & Wildlife (Grp. B)</small> | 2 | 0 | 1 | 0 | 0 | **3** | — |
-| **Asstt. Electric Fitter**<br><small>58/26 · DTL (Grp. C)</small> | 26 | 7 | 8 | 2 | 4 | **47** | PwBD `2`, ESM `1`, MSP `1` |
-| **Asstt. Gr. III**<br><small>59/26 · DTL (Grp. C)</small> | 13 | 7 | 6 | 2 | 5 | **33** | PwBD: `1` |
-| **Scientific Assistant**<br><small>60/26 · DPCC (Grp. B)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Senior Laboratory Assistant**<br><small>61/26 · DPCC (Grp. C)</small> | 3 | 0 | 0 | 0 | 0 | **3** | — |
-| **Section Officer**<br><small>62/26 · SKP (Grp. B)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Public Relation Officer**<br><small>63/26 · SKP (Grp. B)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Asst. Section Officer (Accounts)**<br><small>64/26 · SKP (Grp. B)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Programme Assistant (Dance)**<br><small>65/26 · SKP (Grp. C)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Programme Assistant (Fine Arts)**<br><small>66/26 · SKP (Grp. C)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Programme Assistant (Music)**<br><small>67/26 · SKP (Grp. C)</small> | 1 | 0 | 0 | 0 | 0 | **1** | — |
-| **Patwari**<br><small>68/26 · DJB (Grp. C)</small> | 3 | 1 | 0 | 0 | 0 | **4** | — |
-| **Statistical Assistant**<br><small>69/26 · Planning (Grp. B)</small> | 75 | 33 | 15 | 3 | 14 | **140** | PwBD: `15` |
-| **Nursing Officer**<br><small>70/26 · H&FW (Grp. B)</small> | 551 | 365 | 203 | 101 | 135 | **1,355** | PwBD: `55` |
-| **Jr. Personal Assistant (E)**<br><small>71/26 · DTL (Grp. C)</small> | 4 | 1 | 0 | 1 | 1 | **7** | PwBD `1`, MSP `1` |
-| **Sub Station Attendant Gr.-II**<br><small>72/26 · DTL (Grp. C)</small> | 27 | 35 | 9 | 3 | 13 | **87** | PwBD: `2` |
-| **Grand Total**<br><small>25 Post Codes · Grp. B & C</small> | **883** | **479** | **285** | **136** | **211** | **1,994** | **PwBD `89` · ESM `1` · MSP `2`** |
+| Code | Post Name | Department / Body | Grp. | UR | OBC | SC | ST | EWS | Total | Horiz. *(Incl.)* |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `48/26` | **Assistant Teacher (Nursery)** | Directorate of Education | B | 38 | 11 | 18 | 16 | 10 | **93** | PwBD: `4` |
+| `49/26` | **PGT (Computer Science)** | Directorate of Education | B | 6 | 0 | 0 | 0 | 1 | **7** | PwBD: `1` |
+| `50/26` | **Music Teacher** | Directorate of Education | B | 14 | 4 | 3 | 0 | 2 | **23** | PwBD: `1` |
+| `51/26` | **Librarian** | Directorate of Education | B | 62 | 2 | 13 | 6 | 13 | **96** | PwBD: `4` |
+| `52/26` | **Drawing Teacher** | Directorate of Education | B | 39 | 8 | 7 | 1 | 8 | **63** | PwBD: `3` |
+| `53/26` | **Labour Welfare Superintendent** | Municipal Corporations of Delhi | B | 6 | 2 | 1 | 0 | 1 | **10** | — |
+| `54/26` | **Junior Engineer (Horticulture)** | NSUT | B | 0 | 1 | 0 | 0 | 0 | **1** | — |
+| `55/26` | **Food Safety Officer** | Dept. of Food Safety | B | 6 | 2 | 1 | 1 | 3 | **13** | — |
+| `56/26` | **Chemist** | Dept. of Food Safety | B | 1 | 0 | 0 | 0 | 1 | **2** | — |
+| `57/26` | **Forest Ranger** | Dept. of Forests & Wildlife | B | 2 | 0 | 1 | 0 | 0 | **3** | — |
+| `58/26` | **Asstt. Electric Fitter** | Delhi Transco Limited (`DTL`) | C | 26 | 7 | 8 | 2 | 4 | **47** | PwBD `2`, ESM `1`, MSP `1` |
+| `59/26` | **Asstt. Gr. III** | Delhi Transco Limited (`DTL`) | C | 13 | 7 | 6 | 2 | 5 | **33** | PwBD: `1` |
+| `60/26` | **Scientific Assistant** | Delhi Pollution Control Committee | B | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `61/26` | **Senior Laboratory Assistant** | Delhi Pollution Control Committee | C | 3 | 0 | 0 | 0 | 0 | **3** | — |
+| `62/26` | **Section Officer** | Sahitya Kala Parishad | B | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `63/26` | **Public Relation Officer** | Sahitya Kala Parishad | B | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `64/26` | **Asst. Section Officer (Accounts)** | Sahitya Kala Parishad | B | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `65/26` | **Programme Assistant (Dance)** | Sahitya Kala Parishad | C | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `66/26` | **Programme Assistant (Fine Arts)** | Sahitya Kala Parishad | C | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `67/26` | **Programme Assistant (Music)** | Sahitya Kala Parishad | C | 1 | 0 | 0 | 0 | 0 | **1** | — |
+| `68/26` | **Patwari** | Delhi Jal Board (`DJB`) | C | 3 | 1 | 0 | 0 | 0 | **4** | — |
+| `69/26` | **Statistical Assistant** | Planning Department | B | 75 | 33 | 15 | 3 | 14 | **140** | PwBD: `15` |
+| `70/26` | **Nursing Officer** | Dept. of Health & Family Welfare | B | 551 | 365 | 203 | 101 | 135 | **1,355** | PwBD: `55` |
+| `71/26` | **Jr. Personal Assistant (E)** | Delhi Transco Limited (`DTL`) | C | 4 | 1 | 0 | 1 | 1 | **7** | PwBD `1`, MSP `1` |
+| `72/26` | **Sub Station Attendant Gr.-II** | Delhi Transco Limited (`DTL`) | C | 27 | 35 | 9 | 3 | 13 | **87** | PwBD: `2` |
+| — | **Grand Total (`25` Post Codes)** | — | **B & C** | **883** | **479** | **285** | **136** | **211** | **1,994** | **PwBD `89` · ESM `1` · MSP `2`** |
 
 ## Eligibility Criteria, Age & Physical Standards (`As on 05 Feb 2027`)
 
