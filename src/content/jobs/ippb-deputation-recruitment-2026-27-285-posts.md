@@ -66,8 +66,12 @@ officialLinks:
   - label: "Official Notification PDF (IPPB/CO/HR/RECT/2026-27/03)"
     url: "https://ippbonline.bank.in/documents/20133/133019/1797669188153.pdf"
   - label: "IPPB Current Openings & Online Apply Link"
-    url: "https://ippbonline.bank.in/en/web/ippb/current-openings"
-verifiedAt: "2026-12-24"
+    url: "https://ippbonline.bank.in/web/ippb/current-openings"
+    note: "Active 285-post deputation drive (closes 10 Jan 2027) & all 2026–27 notices"
+  - label: "IBPS Print Portal — Cyber Security Experts (2026-27/02)"
+    url: "https://ibpsreg.ibps.in/ippbcsenov26/"
+    note: "Closed 25 Dec 2026 · Print available till 09 Jan 2027"
+verifiedAt: "2026-12-31"
 publishedAt: "2026-12-24"
 authorId: "editorial-desk"
 importantDates:
@@ -142,7 +146,7 @@ faqs:
 
 **India Post Payments Bank (IPPB)**—a wholly-owned Government of India Undertaking under the Department of Posts, Ministry of Communications, operating across **650 Branches/Banking Outlets (B.O.s)**, **1.65 lakh post offices**, and over **3 lakh Postmen and Gramin Dak Sewaks (GDS)**—has released **Advertisement No. `IPPB/CO/HR/RECT/2026-27/03`** dated **15 December 2026** inviting online applications for **285 deputation vacancies**. The recruitment covers **176 Junior Associates (No Scale)** and **109 Assistant Managers (Scale-I)** to drive direct sales, Business Correspondent (BC) network management, and related banking operations across designated Banking Outlets nationwide.
 
-Online registration is live from **21 December 2026 to 10 January 2027** via `[https://ippbonline.bank.in/en/web/ippb/current-openings](https://ippbonline.bank.in/en/web/ippb/current-openings)` (redirecting to the IBPS registration portal). Before paying the non-refundable **₹750 fee**, review **six crucial rules and restrictions** in the notification that directly affect eligibility, posting, and deputation terms:
+Online registration is live from **21 December 2026 to 10 January 2027** via [ippbonline.bank.in/web/ippb/current-openings](https://ippbonline.bank.in/web/ippb/current-openings) (redirecting to the IBPS registration portal). Before paying the non-refundable **₹750 fee**, review **six crucial rules and restrictions** in the notification that directly affect eligibility, posting, and deputation terms:
 
 1. **Special Restriction for Department of Posts (India Post) Employees:** Serving Department of Posts staff working in **CDA Pay Level-4** are eligible to apply **only for Junior Associate (No Scale)**—Department of Posts employees are **not eligible for Assistant Manager (Scale-I)**.
 2. **One Post, One Banking Outlet Preference & Zero Transfers:** You can submit **only one application** and pick **one distinct Banking Outlet (B.O.)** from Annexure-I (each listed B.O. carries 1 vacancy). You are evaluated solely for that outlet (IPPB may offer another outlet in the same circle if you qualify but miss your chosen outlet's top spot), and **no transfer requests within IPPB are permitted** during the entire deputation tenure.
@@ -150,6 +154,20 @@ Online registration is live from **21 December 2026 to 10 January 2027** via `[h
 4. **No Regular Absorption & Mandatory 2-Year Cooling-Off Period:** Initial deputation runs for **3 years**, extendable year-to-year up to a **maximum of 5 years**, with **zero regular absorption** in IPPB. Candidates who previously served IPPB on deputation cannot apply if they are still inside the mandatory **2-year cooling-off period**.
 5. **Employer Clearances Must Be Started Early:** You must bring a **No Objection Certificate (NOC)** from your parent organisation to the interview, alongside **Vigilance Clearance** and a **5-year Major/Minor Penalty Statement** when sought. Employees on non-CDA/IDA pay structures must also upload an **Equivalency Certificate (Annexure-II)** from their competent authority.
 6. **Zero Age Relaxation Printed & Strict `01.10.2026` Cutoff:** Age (**20–32 yrs** for Junior Associate; **20–35 yrs** for Assistant Manager), graduation, and pay-level experience are all calculated strictly as on **01 October 2026**, and the advertisement prints **no upper-age relaxation** for any category.
+
+---
+
+## All 2026–27 IPPB Notifications Status (Verified 31 Dec 2026)
+
+As of **31 December 2026**, there is **no new fresher-level IPPB notification** beyond the three `2026–27` advertisements listed on the official Current Openings page — only **`2026-27/03`** (`285` deputation posts) is still accepting applications (**10 days left**, closing **10 January 2027**).
+
+| Advt. No. & Post *(Date)* | Vacancies | Status / Window | Link |
+| --- | --- | --- | --- |
+| **Jr. Associate & Asst. Manager**<br><small>`2026-27/03` · `15 Dec 2026` · Deputation</small> | **285** | **Open** · `21 Dec 2026 – 10 Jan 2027`<br><small>Print till `25 Jan 2027`</small> | [IPPB Current Openings](https://ippbonline.bank.in/web/ippb/current-openings) |
+| **Cyber Security Experts**<br><small>`2026-27/02` · `01 Dec 2026` · Contract</small> | **7** | **Closed** · `05 – 25 Dec 2026 (11:59 PM)`<br><small>Print till `09 Jan 2027`</small> | [IBPS Print Portal](https://ibpsreg.ibps.in/ippbcsenov26/) |
+| **Chief Operating Officer (COO)**<br><small>`2026-27/01` · `30 Apr 2026`</small> | — | **Closed** · `01 – 21 May 2026`<br><small>Result published</small> | [IPPB Current Openings](https://ippbonline.bank.in/web/ippb/current-openings) |
+
+> **Closed Recent Drive — `IPPB/CO/HR/RECT/2026-27/02` (7 Cyber Security Experts):** Registration closed on **25 December 2026 (`11:59 PM`)** (application printing remains open until **09 January 2027**). Contract tenure: 3 years (extendable up to 2 more years, max 5 yrs), ages **25–45 years** as on `01 Oct 2026`, **6 years' experience**, B.Sc./M.Sc. (`Electronics/Physics/Applied Electronics/CS/IT`), BE/B.Tech/ME/M.Tech (`Electronics/IT/CS`), or MCA, with CTC finalized during negotiation.
 
 ---
 
@@ -334,6 +352,7 @@ With no written exam, your **100-mark Personal Interview** is the entire competi
 | Resource | Official Details / Link |
 | --- | --- |
 | **Official Notification PDF (`IPPB/CO/HR/RECT/2026-27/03`)** | [Download IPPB 285-Post Deputation PDF](https://ippbonline.bank.in/documents/20133/133019/1797669188153.pdf) |
-| **IPPB Current Openings & Online Apply Link** | [Apply via ippbonline.bank.in Current Openings](https://ippbonline.bank.in/en/web/ippb/current-openings) |
+| **IPPB Current Openings & Online Apply Link** | [Apply via ippbonline.bank.in Current Openings](https://ippbonline.bank.in/web/ippb/current-openings) |
+| **Print Link — Cyber Security Experts (`2026-27/02`, Till `09 Jan 2027`)** | [Open ibpsreg.ibps.in/ippbcsenov26/](https://ibpsreg.ibps.in/ippbcsenov26/) |
 | **Official Recruitment Query Email** | `careers@ippbonline.in` |
 | **Corporate Office Address** | India Post Payments Bank, Corporate Office, 2nd Floor, Speed Post Center, Bhai Vir Singh Marg, Gole Market, New Delhi – 110001 |
