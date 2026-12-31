@@ -52,6 +52,9 @@ const VERIFIED_BOARD_DOMAINS = [
   'techmahindra.com',
   'hcltech.com',
   'accenture.com',
+  'tcs.com',
+  'tcsion.com',
+  'tcsapps.com',
   'naukri.com',
 ];
 
