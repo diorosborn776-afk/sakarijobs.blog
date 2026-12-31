@@ -51,6 +51,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'icsil.in',
   'techmahindra.com',
   'hcltech.com',
+  'accenture.com',
   'naukri.com',
 ];
 
