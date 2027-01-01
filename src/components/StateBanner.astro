@@ -1,0 +1,253 @@
+---
+import type { StateBannerConfig } from '@/data/stateBanners';
+
+interface Props {
+  banner: StateBannerConfig;
+  showSignOverlay?: boolean;
+}
+
+const { banner, showSignOverlay = false } = Astro.props;
+const upperState = banner.stateName.toUpperCase();
+---
+
+{
+  banner.imageSrc ? (
+    <figure class="state-banner state-banner--photo" aria-label={banner.alt}>
+      <img
+        src={banner.imageSrc}
+        alt={banner.alt}
+        width="1200"
+        height="240"
+        loading="lazy"
+        decoding="async"
+        class="state-banner__img"
+      />
+      <div class="state-banner__scrim" aria-hidden="true"></div>
+
+      {showSignOverlay && (
+        <div class="state-banner__sign" aria-hidden="true">
+          <span class="state-banner__sign-label">WELCOME TO {upperState}</span>
+        </div>
+      )}
+
+      <figcaption class="state-banner__meta">
+        <div class="state-banner__caption-wrap">
+          <span class="state-banner__caption">{banner.caption}</span>
+          {banner.highwayTag && (
+            <span class="state-banner__tag">{banner.highwayTag}</span>
+          )}
+        </div>
+        {banner.credit && (
+          <div class="state-banner__credit">
+            {banner.creditUrl ? (
+              <a
+                href={banner.creditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="state-banner__credit-link"
+              >
+                {banner.credit}
+              </a>
+            ) : (
+              <span>{banner.credit}</span>
+            )}
+          </div>
+        )}
+      </figcaption>
+    </figure>
+  ) : (
+    <div
+      class="state-banner state-banner--fallback"
+      role="img"
+      aria-label={`Welcome to ${banner.stateName} — Government Jobs & Recruitment Updates`}
+    >
+      <div class="state-banner__grid" aria-hidden="true"></div>
+      <div class="state-banner__fallback-inner">
+        <span class="state-banner__fallback-eyebrow">SakariJobs State Portal</span>
+        <p class="state-banner__fallback-title">WELCOME TO {upperState}</p>
+        <p class="state-banner__fallback-sub">
+          {banner.stateName} Government Jobs &amp; Recruitment Updates
+        </p>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .state-banner {
+    position: relative;
+    width: 100%;
+    height: clamp(135px, 16vw, 210px);
+    margin: 0 0 1.25rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background-color: #0f294a;
+  }
+
+  @media (max-width: 639px) {
+    .state-banner {
+      height: 132px;
+    }
+  }
+
+  .state-banner__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .state-banner__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(15, 23, 42, 0.25) 45%,
+      transparent 100%
+    );
+  }
+
+  .state-banner__sign {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .state-banner__sign-label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    background-color: #0b6b43;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+  }
+
+  .state-banner__meta {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+  }
+
+  .state-banner__caption-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .state-banner__caption {
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-shadow: 0 1px 3px rgba(15, 23, 42, 0.7);
+  }
+
+  .state-banner__tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: rgba(15, 41, 74, 0.88);
+    border: 1px solid rgba(212, 175, 55, 0.75);
+    color: #fde68a;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .state-banner__credit {
+    flex-shrink: 0;
+    font-size: 0.625rem;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: right;
+    max-width: 45%;
+  }
+
+  .state-banner__credit-link {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .state-banner__credit-link:hover {
+    color: #ffffff;
+  }
+
+  /* Navy + gold CSS fallback when no verified local WebP exists */
+  .state-banner--fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0b1f3a 0%, #0f294a 55%, #163a66 100%);
+    border-color: #1e3a5f;
+    border-bottom: 3px solid #d4af37;
+  }
+
+  .state-banner__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.14;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, #d4af37 1px, transparent 1px),
+      linear-gradient(to bottom, #d4af37 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+  }
+
+  .state-banner__fallback-inner {
+    position: relative;
+    z-index: 1;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .state-banner__fallback-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.3rem;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background-color: rgba(212, 175, 55, 0.12);
+    color: #fde68a;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .state-banner__fallback-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.1rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+  }
+
+  .state-banner__fallback-sub {
+    margin: 0.25rem 0 0 0;
+    color: rgba(226, 232, 240, 0.9);
+    font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+    font-weight: 500;
+  }
+</style>

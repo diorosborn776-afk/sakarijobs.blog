@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import JobCard from '@/components/JobCard.astro';
+import StateBanner from '@/components/StateBanner.astro';
+import { getStateBanner } from '@/data/stateBanners';
 import { getStateProfile, INDIAN_STATES, toStateSlug } from '@/config/states';
 import { shouldNoIndexArchive } from '@/utils/seo';
 
@@ -24,6 +26,8 @@ export async function getStaticPaths() {
 const { stateName, jobs } = Astro.props;
 const noindex = shouldNoIndexArchive(jobs.length);
 const profile = getStateProfile(stateName);
+const stateSlug = Astro.params.state ?? toStateSlug(stateName);
+const banner = getStateBanner(stateSlug, stateName);
 ---
 
 <BaseLayout
@@ -70,8 +74,13 @@ const profile = getStateProfile(stateName);
       )
     }
 
+    <!-- State Panoramic Banner directly above About card -->
+    <div class="mt-12">
+      <StateBanner banner={banner} />
+    </div>
+
     <!-- State Editorial Overview Below Job Cards -->
-    <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <h2 class="text-xl font-bold text-slate-900">
         About Government Jobs in {stateName}
       </h2>
