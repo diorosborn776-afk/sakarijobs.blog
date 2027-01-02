@@ -59,6 +59,8 @@ const VERIFIED_BOARD_DOMAINS = [
   'girhfwt.org',
   'bankurachristiancollege.in',
   'onlineadmissionbcc.in',
+  'flipkartacademy.com',
+  'flipkartcareers.com',
   'naukri.com',
 ];
 
