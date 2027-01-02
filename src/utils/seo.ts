@@ -57,6 +57,8 @@ const VERIFIED_BOARD_DOMAINS = [
   'tcsapps.com',
   'edcil.co.in',
   'girhfwt.org',
+  'bankurachristiancollege.in',
+  'onlineadmissionbcc.in',
   'naukri.com',
 ];
 
