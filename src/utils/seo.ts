@@ -56,6 +56,7 @@ const VERIFIED_BOARD_DOMAINS = [
   'tcsion.com',
   'tcsapps.com',
   'edcil.co.in',
+  'girhfwt.org',
   'naukri.com',
 ];
 
